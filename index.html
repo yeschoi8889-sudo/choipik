@@ -117,7 +117,14 @@ button.sm{min-height:2.2rem;padding:.3rem .7rem;font-size:.85rem;font-weight:600
 .mx th,.mx td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:center;white-space:nowrap}
 .mx th:first-child,.mx td:first-child{text-align:left;position:sticky;left:0;background:#fff;max-width:9rem;overflow:hidden;text-overflow:ellipsis}
 .mx th button{background:none;color:var(--plum);padding:0;min-height:0;font-weight:800;text-decoration:underline}
+.mx td .pk{display:grid;gap:3px;justify-items:center;min-width:92px;white-space:normal}
+.pk .img{width:76px;height:76px;border-radius:10px;background:#fff center/contain no-repeat;border:1px solid var(--line);cursor:zoom-in}
+.pk .pn{font-weight:700;font-size:.78rem;line-height:1.2;max-width:110px}
+.zoom{max-width:100%;max-height:85vh;border-radius:12px;background:#fff}
 .setup{max-width:460px;margin:40px auto;text-align:center}
+.pick{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:.55rem .7rem;background:#fff;cursor:pointer;font-size:.95rem}.pick input{width:auto;margin:0;flex:none}
+.b-tpl{background:var(--amber-t);color:var(--amber)}
+.eopt.lib{cursor:pointer;padding:6px}.eopt.lib .img{aspect-ratio:1;cursor:pointer}
 </style>
 </head>
 <body>
@@ -142,6 +149,34 @@ const label = o => o ? o.name || (o.rank ? `${o.rank}순위` : '선택지') : ''
 const pickOf = (it, r) => it.opts.find(o => o.id === (r.picks || {})[it.id]);
 const qaOf = (r, k) => (r.qa || {})[k] || [];
 const newQ = r => Object.values(r.qa || {}).flat().filter(q => q.who === 'c' && q.at > (r.seenAt || 0)).length;
+// 장소별 기본 항목: 한 번에 넣고 안 쓰는 건 지우는 게 빠름. 템플릿을 만들 때 장소가 맞으면 자동으로 들어감
+const PRESETS = { '욕실': ['변기', '세면대', '세면 수전', '샤워 수전', '욕조 수전', '거울', '수건걸이·휴지걸이', '코너선반', '세면대 장', '변기 상부장', '스프레이건', '타일'],
+  '주방': ['싱크볼', '주방 수전', '상판', '후드', '쿡탑(인덕션)', '식기세척기', '상·하부장 도어', '손잡이', '벽 타일·패널', '주방 조명'],
+  '거실·방': ['바닥재', '벽지·도장', '몰딩', '조명', '방문·손잡이', '붙박이장', '커튼·블라인드'], '현관': ['중문', '신발장', '현관 타일', '센서등', '도어락'] };
+const presetItems = place => (PRESETS[place] || []).map(n => ({ ...blankItem(), name: n }));
+// 전에 쓴 제품: 모든 선택표·템플릿의 선택지를 사진 주소로 모음. 같은 항목 이름 → 고객이 고른 수 → 쓴 횟수 순
+function library(itemName) {
+  const m = new Map(), q = (itemName || '').trim();
+  MEM.forEach(b => { const picked = {}; (b.recips || []).forEach(r => Object.values(r.picks || {}).forEach(id => picked[id] = (picked[id] || 0) + 1));
+    b.items.forEach(it => it.opts.forEach(o => { if (!o.img) return; const e = m.get(o.img) || { img: o.img, name: '', price: '', why: '', inst: '', n: 0, picked: 0, items: new Set() };
+      e.n++; e.picked += picked[o.id] || 0; e.items.add(it.name.trim()); ['name', 'price', 'why', 'inst'].forEach(k => { if (!e[k] && o[k]) e[k] = o[k]; }); m.set(o.img, e); })); });
+  return [...m.values()].sort((a, b) => (b.items.has(q) - a.items.has(q)) || b.picked - a.picked || b.n - a.n);
+}
+function libDialog(i) {
+  const it = cur.items[i], L = library(it.name); if (!L.length) return toast('아직 넣어 둔 제품이 없어요. 사진을 넣으면 다음부터 여기서 고를 수 있어요');
+  const sel = new Set(), have = new Set(it.opts.map(o => o.img));
+  const render = q => `<div class="grid2" id="lib" style="max-height:52vh;overflow:auto;padding:4px">${L.filter(o => !have.has(o.img) && (!q || (o.name || '').includes(q) || [...o.items].some(n => n.includes(q)))).slice(0, 60)
+    .map(o => `<div class="eopt lib ${sel.has(o.img) ? 'r1' : ''}" data-img="${esc(o.img)}"><div class="img" style="background-image:url('${o.img}')"></div><div style="font-size:.82rem;font-weight:700;line-height:1.2">${esc(o.name || [...o.items][0] || '')}</div><div class="muted" style="font-size:.76rem">${[won(o.price), o.picked ? `고객 ${o.picked}명 선택` : '', !o.picked && o.n > 1 ? `${o.n}번 씀` : ''].filter(Boolean).join(' · ') || '&nbsp;'}</div></div>`).join('') || '<div class="muted">없어요</div>'}</div>`;
+  $('#layer').innerHTML = `<div class="ov"><div class="card"><h2 style="font-size:1.1rem">전에 쓴 제품 넣기 <span class="muted" style="font-weight:600">· ${esc(it.name || '이 항목')}</span></h2>
+    <div class="muted">눌러서 여러 개 고르고 '넣기' · 사진·제품명·가격이 같이 들어가요</div><input id="lib_q" placeholder="제품명·항목으로 찾기" style="margin:8px 0">${render('')}
+    <div class="grid2" style="margin-top:10px"><button class="sub" data-l="x">취소</button><button class="rose" data-l="ok">넣기 <span id="lib_n">0</span>개</button></div></div></div>`;
+  $('#lib_q').oninput = e => { $('#lib').outerHTML = render(e.target.value.trim()); };
+  $('#layer').onclick = e => { const c = e.target.closest('.lib'); if (c) { const k = c.dataset.img; sel.has(k) ? sel.delete(k) : sel.add(k); c.classList.toggle('r1', sel.has(k)); $('#lib_n').textContent = sel.size; return; }
+    const l = e.target.closest('[data-l]')?.dataset.l; if (!l) return; $('#layer').onclick = null;
+    if (l === 'ok') { L.filter(o => sel.has(o.img)).forEach(o => { pushOpt(i, o.img); Object.assign(it.opts[it.opts.length - 1], { name: o.name, price: o.price, why: o.why, inst: o.inst || undefined }); }); saveBoard(); toast(`${sel.size}개 넣었어요`); }
+    draw(); };
+}
+const cloneItems = items => items.map(it => ({ ...it, id: uid(), opts: it.opts.map(o => ({ ...o, id: uid() })) })); // 템플릿 → 고객용 복사 (사진 주소는 그대로)
 const stat = (b, r) => { const n = b.items.length, p = b.items.filter(it => pickOf(it, r)).length; return { n, p, q: newQ(r), done: n && p === n }; };
 
 // ── 서버 ── 최고집 시트 주소를 넣어 둬서 링크가 짧음 (대표님: 주소만 열기 / 고객: ?c=고객키)
@@ -166,8 +201,9 @@ function queue(fn, ...args) {
 }
 function badge(t) { let el = $('#sync'); if (!el) { el = document.createElement('div'); el.id = 'sync'; document.body.append(el); } el.textContent = t || (pending ? '저장 중…' : ''); el.style.display = el.textContent ? '' : 'none'; }
 const boardOnly = b => { const c = JSON.parse(JSON.stringify(b)); delete c.recips; return c; };
-let saveT = 0;
-const saveBoard = (now) => { clearTimeout(saveT); const go = () => queue('saveBoard', boardOnly(cur)); return now ? go() : (saveT = setTimeout(go, 600)); };
+let saveT = 0, dirty = false;
+const saveBoard = (now) => { dirty = true; clearTimeout(saveT); const b = cur, go = () => { dirty = false; return queue('saveBoard', boardOnly(b)); }; return now ? go() : (saveT = setTimeout(go, 600)); }; // 편집 중이던 선택표를 붙잡아 둠 (20초 갱신이 cur 를 바꿔도 수정이 안 사라짐)
+const flush = () => { if (dirty) saveBoard(true); };
 
 let MEM = [], cur = null, curR = null, view = 'home', tab = 'prep';
 const recip = () => cur && cur.recips.find(r => r.key === curR);
@@ -196,42 +232,70 @@ async function loadAdmin() {
 // ═════════ 대표: 현황 ═════════
 function home() {
   view = 'home'; cur = null; curR = null;
-  const list = MEM.slice().sort((a, b) => Math.max(b.createdAt || 0, ...b.recips.map(r => r.cAt || r.sentAt || 0)) - Math.max(a.createdAt || 0, ...a.recips.map(r => r.cAt || r.sentAt || 0)));
+  const tpls = MEM.filter(b => b.tpl), places = [...new Set(tpls.map(b => b.place || '기타'))];
+  const list = MEM.filter(b => !b.tpl).sort((a, b) => Math.max(b.createdAt || 0, ...b.recips.map(r => r.cAt || r.sentAt || 0)) - Math.max(a.createdAt || 0, ...a.recips.map(r => r.cAt || r.sentAt || 0)));
   $('#app').innerHTML = `
     <div class="top"><div style="flex:1"><div class="kicker">최고집</div><h1>고객 선택 현황</h1></div><button class="rose" data-a="new">＋ 새 선택표</button></div>
     ${list.length ? '' : '<div class="card muted">아직 없어요. ‘＋ 새 선택표’로 시작하세요.</div>'}
     ${list.map(b => { const q = b.recips.reduce((a, r) => a + newQ(r), 0);
       return `<div class="card" data-a="board" data-id="${b.id}" style="cursor:pointer">
-        <div style="display:flex;gap:6px;align-items:center"><b style="flex:1;font-size:1.15rem">${esc(b.title) || '(제목 없음)'}</b>${q ? `<span class="badge b-new">새 질문 ${q}</span>` : ''}</div>
+        <div style="display:flex;gap:6px;align-items:center"><b style="flex:1;font-size:1.15rem">${esc(b.title) || '(제목 없음)'}</b>${q ? `<span class="badge b-new">새 질문 ${q}</span>` : ''}<button class="sub sm" data-a="edit" data-id="${b.id}">✎ 수정</button><button class="sub sm" data-a="delboard" data-id="${b.id}">삭제</button></div>
         <div class="muted">항목 ${b.items.length}개 · 사진 ${b.items.reduce((a, it) => a + it.opts.length, 0)}장</div>
         ${b.recips.length ? `<div class="chips">${b.recips.map(r => { const s = stat(b, r); return `<button class="rchip ${s.done ? 'done' : ''}" data-a="recip" data-id="${b.id}" data-k="${r.key}">${s.q ? '<span class="dot"></span>' : ''}${esc(r.name)} ${s.done ? '✓' : s.p + '/' + s.n}</button>`; }).join('')}</div>`
           : '<div class="muted" style="margin-top:6px">아직 아무에게도 안 보냄</div>'}
       </div>`; }).join('')}
     ${list.some(b => b.recips.length) ? '<div style="text-align:center"><span class="live">고객이 고르면 20초 안에 바뀌어요</span></div>' : ''}
+    <div class="card" style="margin-top:18px"><div style="display:flex;align-items:center;gap:6px"><b style="flex:1;font-size:1.05rem">템플릿 · 장소별 기본 선택표</b><button class="sub sm" data-a="newtpl">＋ 템플릿</button></div>
+      <div class="muted">자주 시공한 제품을 1순위로 미리 넣어 두면, 새 선택표를 여기서 시작해 고객마다 요구사항만 더하면 돼요</div>
+      ${places.map(p => `<div style="margin-top:10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap"><b style="min-width:3rem">${esc(p)}</b>${tpls.filter(b => (b.place || '기타') === p).sort((x, y) => (x.grade || 'Z').localeCompare(y.grade || 'Z')).map(t => `<button class="rchip" data-a="board" data-id="${t.id}">${esc(t.grade ? t.grade + '안' : t.title)} · ${t.items.length}개</button>`).join('')}</div>`).join('')}</div>
     <div style="text-align:center;margin-top:30px"><button class="sub sm" data-a="setup">서버 주소 바꾸기</button></div>`;
   $('#layer').innerHTML = '';
 }
-function newDialog() {
+function newDialog(fromId) { // fromId: 이 템플릿을 미리 골라 둠
+  const tpls = MEM.filter(b => b.tpl).sort((x, y) => ((x.place || '') + (x.grade || '')).localeCompare((y.place || '') + (y.grade || '')));
   $('#layer').innerHTML = `<div class="ov"><div class="card">
     <h2 style="font-size:1.2rem;margin-bottom:12px">새 선택표</h2>
-    <div class="muted">무엇을 고르나요?</div><input id="n_title" placeholder="예) 욕실 수전 추천">
-    <div class="muted" style="margin-top:6px">한 번 만들면 여러 고객에게 따로 보낼 수 있어요</div>
+    <div class="muted">무엇을 고르나요? (고객 이름을 넣어도 좋아요)</div><input id="n_title" placeholder="예) 김종태 선생님 욕실">
+    ${tpls.length ? `<div class="muted" style="margin-top:10px">어디서 시작할까요?</div><div class="stack" style="gap:6px;margin-top:4px">
+      <label class="pick"><input type="radio" name="from" value="" ${fromId ? '' : 'checked'}> 빈 선택표</label>
+      ${tpls.map(t => `<label class="pick"><input type="radio" name="from" value="${t.id}" ${t.id === fromId ? 'checked' : ''}> <b>${esc(t.place || '기타')} ${esc(t.grade ? t.grade + '안' : '')}</b> <span class="muted">${esc(t.title)} · 항목 ${t.items.length}</span></label>`).join('')}</div>`
+      : '<div class="muted" style="margin-top:6px">한 번 만들면 여러 고객에게 따로 보낼 수 있어요 · 템플릿을 만들어 두면 여기서 고를 수 있어요</div>'}
     <div class="grid2" style="margin-top:14px"><button class="sub" data-a="close">취소</button><button class="rose" data-a="create">만들기</button></div></div></div>`;
   $('#n_title').focus();
 }
 function create() {
-  const b = { id: uid(), title: $('#n_title').value.trim() || '제품 선택', intro: '', items: [blankItem()], createdAt: Date.now(), recips: [] };
-  MEM.unshift(b); cur = b; saveBoard(true); openBoard(b.id, 'prep');
+  const fromId = document.querySelector('input[name="from"]:checked')?.value, t = fromId && MEM.find(b => b.id === fromId);
+  const b = { id: uid(), title: $('#n_title').value.trim() || (t ? t.title : '제품 선택'), intro: t ? t.intro : '', items: t ? cloneItems(t.items) : [blankItem()], createdAt: Date.now(), recips: [] };
+  MEM.unshift(b); cur = b; saveBoard(true); openBoard(b.id, 'prep'); if (t) toast(`'${t.place} ${t.grade}안' 템플릿에서 시작했어요 · 이 고객에 맞게 고치세요`);
+}
+// 템플릿: 장소(욕실·주방…) + A·B·C안. 선택표와 같은 자료인데 tpl 표시만 붙음 (서버 변경 없음)
+function tplDialog(src) { // src 있으면 그 선택표를 복사해 템플릿으로
+  const places = [...new Set(['욕실', '주방', '거실', '안방', '현관', ...MEM.filter(b => b.tpl).map(b => b.place)])].filter(Boolean);
+  $('#layer').innerHTML = `<div class="ov"><div class="card">
+    <h2 style="font-size:1.2rem;margin-bottom:4px">${src ? '템플릿으로 저장' : '새 템플릿'}</h2>
+    <div class="muted" style="margin-bottom:10px">자주 시공한 제품을 1순위로 넣어 두고, 고객마다 여기서 시작해요</div>
+    <div class="muted">장소</div><input id="t_place" list="places" placeholder="예) 욕실" value="${esc(src?.place || '')}"><datalist id="places">${places.map(p => `<option value="${esc(p)}">`).join('')}</datalist>
+    <div class="muted" style="margin-top:8px">등급 · 뜻은 대표님이 정해요 (예: A 프리미엄 · B 표준 · C 가성비)</div>
+    <div class="seg" id="t_grade">${['A', 'B', 'C'].map(g => `<button class="${(src?.grade || 'A') === g ? 'on1' : ''}" data-a="grade" data-g="${g}">${g}안</button>`).join('')}</div>
+    <div class="muted" style="margin-top:8px">이름 (선택)</div><input id="t_title" placeholder="예) 욕실 A안 · 프리미엄" value="${esc(src?.tpl ? src.title : '')}">
+    <div class="grid2" style="margin-top:14px"><button class="sub" data-a="close">취소</button><button class="rose" data-a="mktpl" data-src="${src ? src.id : ''}">${src ? '저장' : '만들기'}</button></div></div></div>`;
+  $('#t_place').focus();
+}
+function mkTpl(srcId) {
+  const place = $('#t_place').value.trim(); if (!place) return toast('장소를 적어주세요 (예: 욕실)');
+  const grade = $('#t_grade .on1')?.dataset.g || '', src = srcId && MEM.find(b => b.id === srcId);
+  const b = { id: uid(), tpl: true, place, grade, title: $('#t_title').value.trim() || `${place} ${grade}안`, intro: src ? src.intro : '', items: src ? cloneItems(src.items) : (PRESETS[place] ? presetItems(place) : [blankItem()]), createdAt: Date.now(), recips: [] };
+  MEM.unshift(b); cur = b; saveBoard(true); toast(src ? '템플릿으로 저장했어요' : PRESETS[place] ? `${place} 기본 항목 ${PRESETS[place].length}개를 넣었어요 · 사진은 '전에 쓴 제품'에서 고르면 빨라요` : '템플릿을 만들었어요 · 자주 시공한 제품을 1순위로 넣어 두세요'); openBoard(b.id, 'prep');
 }
 const blankItem = () => ({ id: uid(), name: '', opts: [] });
 
 // ═════════ 대표: 선택표 ═════════
-function openBoard(id, t) { cur = MEM.find(b => b.id === id); if (!cur) return home(); view = 'board'; tab = t || (cur.recips.length ? 'recips' : 'prep'); draw(); scrollTo(0, 0); }
+function openBoard(id, t) { cur = MEM.find(b => b.id === id); if (!cur) return home(); view = 'board'; tab = cur.tpl ? 'prep' : (t || (cur.recips.length ? 'recips' : 'prep')); draw(); scrollTo(0, 0); }
 function draw() { view === 'home' ? home() : view === 'recip' ? drawRecip() : tab === 'prep' ? drawPrep() : drawRecips(); }
 function boardHead() {
   const q = cur.recips.reduce((a, r) => a + newQ(r), 0);
-  return `<div class="top"><button class="sub sm" data-a="home">← 현황</button><div style="flex:1;min-width:0;font-weight:800">${esc(cur.title)}</div></div>
-    <div class="tabs"><button class="${tab === 'prep' ? 'on' : ''}" data-a="tab" data-t="prep">① 사진 · 순위</button><button class="${tab === 'recips' ? 'on' : ''}" data-a="tab" data-t="recips">② 보낸 고객 ${cur.recips.length} ${q ? `<span class="badge b-new">${q}</span>` : ''}</button></div>`;
+  return `<div class="top"><button class="sub sm" data-a="home">← 현황</button><div style="flex:1;min-width:0;font-weight:800">${cur.tpl ? '<span class="badge b-tpl">템플릿</span> ' : ''}${esc(cur.title)}</div><button class="sub sm" data-a="delboard" data-id="${cur.id}">삭제</button></div>
+    ` + (cur.tpl ? '' : `<div class="tabs"><button class="${tab === 'prep' ? 'on' : ''}" data-a="tab" data-t="prep">① 사진 · 순위</button><button class="${tab === 'recips' ? 'on' : ''}" data-a="tab" data-t="recips">② 보낸 고객 ${cur.recips.length} ${q ? `<span class="badge b-new">${q}</span>` : ''}</button></div>`);
 }
 function drawPrep() {
   $('#app').innerHTML = boardHead() + `
@@ -240,7 +304,7 @@ function drawPrep() {
     ${cur.items.map((it, i) => `<div class="card" data-item="${i}">
       <div class="ihead" style="--ic:${ic(i)}"><span class="num">${i + 1}</span><input data-f="name" data-i="${i}" placeholder="고를 것 (예: 변기)" value="${esc(it.name)}" style="font-weight:800;font-size:1.1rem"></div>
       <div class="drop" data-a="add" data-i="${i}"><b>📷 사진 넣기</b>여러 장 한 번에 · 끌어오기 · ⌘V · 사진 주소 붙여넣기<br><small>넣은 순서대로 1·2·3순위가 붙어요</small>
-        <div style="margin-top:8px"><button class="sub sm" data-a="url" data-i="${i}">🔗 사진 주소로 넣기</button></div></div>
+        <div style="margin-top:8px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap"><button class="sub sm" data-a="lib" data-i="${i}">📚 전에 쓴 제품</button><button class="sub sm" data-a="url" data-i="${i}">🔗 사진 주소로 넣기</button></div></div>
       <div class="grid2">${it.opts.map((o, j) => `<div class="eopt ${o.rank ? 'r' + o.rank : ''}" data-i="${i}" data-o="${j}">
         <button class="del" data-a="delopt">×</button>
         <div class="img" data-a="swap" style="background-image:url('${o.img}')" title="사진 바꾸기"></div>
@@ -253,16 +317,18 @@ function drawPrep() {
       <div class="irow"><button class="sub sm" data-a="up" data-i="${i}">↑</button><button class="sub sm" data-a="dn" data-i="${i}">↓</button><button class="sub sm" data-a="delitem" data-i="${i}">항목 삭제</button></div>
     </div>`).join('')}
     <button class="sub" style="width:100%" data-a="additem">＋ 고를 것 추가</button>
-    <div style="text-align:center;margin-top:24px"><button class="sub sm" data-a="delboard">이 선택표 삭제</button></div>`;
-  $('#layer').innerHTML = `<div class="bar"><div class="in"><button class="sub" data-a="preview">고객 화면 보기</button><button class="rose" data-a="send">고객에게 보내기</button></div></div>`;
+    <div class="card" style="margin-top:10px"><div class="muted">항목 한 번에 넣기 (이미 있는 건 건너뛰어요 · 안 쓰는 건 '항목 삭제')</div><div class="chips" style="margin-top:6px">${Object.keys(PRESETS).map(p => `<button class="rchip" data-a="preset" data-p="${esc(p)}">${esc(p)} ${PRESETS[p].length}개</button>`).join('')}</div></div>
+    <div style="text-align:center;margin-top:24px;display:flex;gap:8px;justify-content:center">${cur.tpl ? '' : '<button class="sub sm" data-a="astpl">템플릿으로 저장</button>'}<button class="sub sm" data-a="delboard">이 ${cur.tpl ? '템플릿' : '선택표'} 삭제</button></div>`;
+  $('#layer').innerHTML = `<div class="bar"><div class="in"><button class="sub" data-a="preview">고객 화면 보기</button>${cur.tpl ? `<button class="rose" data-a="fromtpl" data-id="${cur.id}">이 템플릿으로 고객 선택표</button>` : '<button class="rose" data-a="send">고객에게 보내기</button>'}</div></div>`;
   growAll();
 }
 // ② 보낸 고객: 취합표(항목 × 고객) + 고객별 카드
 function drawRecips() {
   const R = cur.recips;
-  const cell = (it, r) => { const o = pickOf(it, r); return o ? `<span class="${o.rank ? 'rk rk' + o.rank : 'badge b-done'}">${o.rank ? o.rank + '순위' : '선택'}</span>${(r.ordered || {})[it.id] ? ' ✓' : ''}` : '<span class="muted">—</span>'; };
+  const cell = (it, r) => { const o = pickOf(it, r); if (!o) return '<span class="muted">—</span>';
+    return `<div class="pk"><div class="img" data-a="zoom" data-src="${esc(o.img || '')}" style="${o.img ? `background-image:url('${o.img}')` : ''}"></div>${o.name ? `<div class="pn">${esc(o.name)}</div>` : ''}<div><span class="${o.rank ? 'rk rk' + o.rank : 'badge b-done'}">${o.rank ? o.rank + '순위' : '선택'}</span>${(r.ordered || {})[it.id] ? ' <b style="color:var(--green)">✓</b>' : ''}</div>${won(o.price) ? `<div class="muted">${won(o.price)}</div>` : ''}</div>`; };
   $('#app').innerHTML = boardHead() + (!R.length ? '<div class="card muted" style="text-align:center">아직 안 보냈어요.<br>아래 ‘고객에게 보내기’에서 <b>고객 이름만</b> 넣으면 그 고객 링크가 생겨요.</div>' : `
-    <div class="card"><b>한눈에 취합</b><span class="live" style="float:right">20초마다</span>
+    <div class="card"><b>한눈에 취합</b><span class="live" style="float:right">20초마다</span><div class="muted" style="margin-top:4px">사진을 누르면 크게 · 제목·사진·순위 수정은 ① 탭</div>
       <div class="mx" style="margin-top:8px"><table><tr><th>항목</th>${R.map(r => `<th><button data-a="recip" data-id="${cur.id}" data-k="${r.key}">${esc(r.name)}</button>${newQ(r) ? ' <span class="badge b-new">' + newQ(r) + '</span>' : ''}</th>`).join('')}</tr>
         ${cur.items.map((it, i) => `<tr><td><span class="tagc" style="--ic:${ic(i)}">${esc(it.name) || '(이름 없음)'}</span></td>${R.map(r => `<td>${cell(it, r)}</td>`).join('')}</tr>`).join('')}
         <tr><td><b>진행</b></td>${R.map(r => { const s = stat(cur, r); return `<td><b style="color:${s.done ? 'var(--green)' : 'var(--ink)'}">${s.p}/${s.n}</b></td>`; }).join('')}</tr></table></div></div>
@@ -270,7 +336,8 @@ function drawRecips() {
       <div style="display:flex;gap:6px;align-items:center"><b style="flex:1;font-size:1.1rem">${esc(r.name)}</b>${s.q ? `<span class="badge b-new">새 질문 ${s.q}</span>` : ''}<span class="badge ${s.done ? 'b-done' : 'b-wait'}">${s.done ? '다 골랐어요' : s.p ? '고르는 중' : '아직 안 봄'}</span></div>
       <div class="prog"><i style="width:${s.n ? s.p / s.n * 100 : 0}%"></i></div>
       <div class="muted">${s.p}/${s.n} 골랐어요${last ? ` · ${ago(last.at)} ${esc(last.text)}` : ` · ${ago(r.sentAt)} 보냄`}</div></div>`; }).join('')}`);
-  $('#layer').innerHTML = `<div class="bar"><div class="in">${R.length ? '<button class="sub" data-a="copyall">취합 복사</button>' : ''}<button class="rose" data-a="send">＋ 고객에게 보내기</button></div></div>`;
+  $('#layer').innerHTML = `<div class="bar"><div class="in">${R.length ? '<button class="sub" data-a="copyall">취합 복사 + 이미지</button>' : ''}<button class="rose" data-a="send">＋ 고객에게 보내기</button></div></div>`;
+  retryImgs($('#app'));
 }
 const linkFor = key => location.origin + location.pathname.replace(/index\.html$/, '') + (API_URL === SERVER ? '?c=' : `?api=${encodeURIComponent(API_URL)}&c=`) + key;
 function sendDialog() {
@@ -278,12 +345,14 @@ function sendDialog() {
   $('#layer').innerHTML = `<div class="ov"><div class="card">
     <h2 style="font-size:1.2rem;margin-bottom:8px">누구에게 보낼까요?</h2>
     <input id="r_name" placeholder="고객 이름 (예: 김종태 선생님)" list="names"><datalist id="names">${allNames().map(n => `<option value="${esc(n)}">`).join('')}</datalist>
-    <div class="muted" style="margin-top:6px">고객마다 따로 링크가 생기고, 답도 따로 모여요</div>
+    <div class="muted" style="margin-top:6px">고객마다 따로 링크가 생기고, 답도 따로 모여요 · 이미 보낸 이름이면 그 링크를 다시 보여줘요</div>
     <div class="grid2" style="margin-top:14px"><button class="sub" data-a="close">취소</button><button class="rose" data-a="mkrecip">링크 만들기</button></div></div></div>`;
   $('#r_name').focus();
 }
 function mkRecip() {
   const name = $('#r_name').value.trim(); if (!name) return toast('고객 이름을 적어주세요');
+  const old = cur.recips.find(r => r.name === name); // 같은 이름이면 새 줄을 또 만들지 않고 그 링크를 다시 보여줌 (한 고객이 줄 세 개가 되던 문제)
+  if (old) { toast('이미 보낸 고객이에요 · 같은 링크를 다시 보여드려요 (다른 분이면 이름 뒤에 동·호수를 붙여 주세요)'); return shareDialog(old); }
   const r = { key: uid().slice(0, 8), name, sentAt: Date.now(), picks: {}, qa: {}, log: [], ordered: {} };
   cur.recips.push(r); saveBoard(true); queue('addRecip', cur.id, r.key, name);
   shareDialog(r);
@@ -302,8 +371,53 @@ function shareDialog(r) {
   };
 }
 function copyAll() {
-  const t = cur.recips.map(r => `■ ${r.name}\n` + cur.items.map((it, i) => { const o = pickOf(it, r); return `${i + 1}. ${it.name}: ${o ? [label(o), won(o.price)].filter(Boolean).join(' · ') : '(미선택)'}`; }).join('\n')).join('\n\n');
-  navigator.clipboard.writeText(`[${cur.title}] 고객 선택 취합\n\n` + t).then(() => toast('취합을 복사했어요'), () => toast('복사가 안 됐어요'));
+  const text = `[${cur.title}] 고객 선택 취합\n\n` + cur.recips.map(r => `■ ${r.name}\n` + cur.items.map((it, i) => { const o = pickOf(it, r); return `${i + 1}. ${it.name}: ${o ? [label(o), won(o.price)].filter(Boolean).join(' · ') : '(미선택)'}`; }).join('\n')).join('\n\n');
+  navigator.clipboard.writeText(text).then(() => toast('글은 복사했어요 · 이미지 만드는 중…'), () => toast('이미지 만드는 중…'));
+  const b = cur; summaryImage(b, b.recips).then(blob => imageDialog(blob, `${b.title}_취합.png`), e => toast('이미지를 못 만들었어요: ' + e.message));
+}
+// 취합 이미지(카톡용): 고객마다 [고른 사진 · 항목 · 제품명 · 순위 · 가격 · 발주] 를 한 장으로 그림
+if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r); this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath(); };
+const loadImg = u => new Promise(res => { if (!u) return res(null); const im = new Image(); if (!u.startsWith('data:')) im.crossOrigin = 'anonymous'; // 드라이브 사진은 허용됨. 외부 쇼핑몰 사진은 못 그리면 빈칸
+  const t = setTimeout(() => res(null), 8000); im.onload = () => { clearTimeout(t); res(im); }; im.onerror = () => { clearTimeout(t); res(null); }; im.src = u; });
+const clipText = (g, s, w) => { s = String(s || ''); if (g.measureText(s).width <= w) return s; while (s.length > 1 && g.measureText(s + '…').width > w) s = s.slice(0, -1); return s + '…'; };
+async function summaryImage(b, R) {
+  const W = 1080, P = 40, RH = 150, TH = 120, F = '-apple-system,"Apple SD Gothic Neo",sans-serif';
+  const picks = R.map(r => b.items.map(it => pickOf(it, r))), imgs = await Promise.all(picks.flat().map(o => loadImg(o && o.img)));
+  const H = 180 + R.length * 130 + R.length * b.items.length * RH + 20;
+  const sc = Math.min(1, 14000 / H); // ponytail: 아이폰 캔버스 한도(약 1.6천만 px) 안쪽으로 줄여 그림. 고객이 아주 많으면 고객별로 나누기
+  const c = document.createElement('canvas'); c.width = Math.round(W * sc); c.height = Math.round(H * sc); const g = c.getContext('2d'); g.scale(sc, sc);
+  const rr = (x, y, w, h, r, fill) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fillStyle = fill; g.fill(); };
+  const txt = (s, x, y, font, fill, align) => { g.font = font + ' ' + F; g.fillStyle = fill; g.textAlign = align || 'left'; g.fillText(s, x, y); g.textAlign = 'left'; };
+  g.fillStyle = '#F6F4F7'; g.fillRect(0, 0, W, H);
+  txt('최고집', P, 62, '800 26px', '#D9487A'); g.font = '800 44px ' + F; txt(clipText(g, b.title, W - 2 * P), P, 114, '800 44px', '#1a1a1a');
+  txt(`고객 선택 취합 · ${new Date().toLocaleDateString('ko-KR')}`, P, 150, '500 26px', '#5c5460');
+  let y = 180, k = 0;
+  R.forEach((r, ri) => { const s = stat(b, r);
+    rr(P, y, W - 2 * P, 64, 16, '#3A1C33'); txt(r.name, P + 24, y + 43, '800 32px', '#fff'); txt(`${s.p}/${s.n} 골랐어요`, W - P - 24, y + 42, '700 26px', '#fff', 'right'); y += 80;
+    rr(P, y, W - 2 * P, b.items.length * RH + 20, 20, '#fff'); let yy = y + 10;
+    b.items.forEach((it, i) => { const o = picks[ri][i], im = imgs[k++], x0 = P + 16, tx = x0 + TH + 24, tw = W - P - tx - 16;
+      rr(x0, yy + 15, TH, TH, 14, o ? '#fff' : '#EEE8F2');
+      if (im) { g.save(); g.beginPath(); g.roundRect(x0, yy + 15, TH, TH, 14); g.clip(); const z = Math.min(TH / im.width, TH / im.height), dw = im.width * z, dh = im.height * z; g.drawImage(im, x0 + (TH - dw) / 2, yy + 15 + (TH - dh) / 2, dw, dh); g.restore(); }
+      else txt(o ? '사진' : '—', x0 + TH / 2, yy + 15 + TH / 2 + 8, '700 22px', '#8E7CC3', 'center');
+      g.font = '800 24px ' + F; const tag = clipText(g, `${i + 1}. ${it.name || '(이름 없음)'}`, tw - 24); rr(tx, yy + 20, g.measureText(tag).width + 24, 40, 10, ic(i)); txt(tag, tx + 12, yy + 48, '800 24px', '#fff');
+      if (!o) txt('아직 안 골랐어요', tx, yy + 102, '800 30px', '#B26A00');
+      else { g.font = '800 32px ' + F; txt(clipText(g, o.name || '제품명 없음', tw), tx, yy + 102, '800 32px', o.name ? '#1a1a1a' : '#8A8290'); let x2 = tx;
+        if (o.rank) { rr(x2, yy + 112, 86, 34, 8, { 1: '#D9487A', 2: '#6B4A8C', 3: '#8A8290' }[o.rank]); txt(`${o.rank}순위`, x2 + 43, yy + 137, '800 22px', '#fff', 'center'); x2 += 98; }
+        const pr = won(o.price); if (pr) { txt(pr, x2, yy + 137, '600 24px', '#5c5460'); g.font = '600 24px ' + F; x2 += g.measureText(pr).width + 16; }
+        if ((r.ordered || {})[it.id]) txt('✓ 발주', x2, yy + 137, '800 24px', '#1E7F4C'); }
+      if (i < b.items.length - 1) { g.fillStyle = '#E4DEE3'; g.fillRect(x0, yy + RH - 1, W - 2 * P - 32, 1); }
+      yy += RH; });
+    y += b.items.length * RH + 50; });
+  return new Promise((res, rej) => c.toBlob(bl => bl ? res(bl) : rej(new Error('그림 변환 실패')), 'image/png'));
+}
+function imageDialog(blob, name) {
+  const url = URL.createObjectURL(blob), file = new File([blob], name, { type: 'image/png' }), canShare = !!(navigator.canShare && navigator.canShare({ files: [file] }));
+  $('#layer').innerHTML = `<div class="ov"><div class="card" style="text-align:center;max-height:92vh;overflow:auto"><b style="font-size:1.1rem">취합 이미지</b><div class="muted" style="margin:2px 0 8px">글은 복사됐어요 · 이미지는 아래 버튼으로 보내거나 저장</div>
+    <img src="${url}" style="width:100%;border-radius:12px;border:1px solid var(--line)">
+    <div style="display:grid;gap:8px;margin-top:10px">${canShare ? '<button class="rose" data-s="share">카톡으로 보내기</button>' : ''}<a style="display:block;text-decoration:none;border-radius:12px;padding:.7rem 1rem;font-weight:700;${canShare ? 'background:#fff;color:var(--ink);border:1px solid var(--line)' : 'background:var(--rose);color:#fff'}" href="${url}" download="${esc(name)}">이미지 저장</a><button class="sub" data-s="x">닫기</button></div></div></div>`;
+  $('#layer').onclick = async e => { const s = e.target.closest('[data-s]')?.dataset.s; if (!s) return;
+    if (s === 'share') { try { await navigator.share({ files: [file], title: name }); } catch {} return; }
+    $('#layer').onclick = null; setTimeout(() => URL.revokeObjectURL(url), 60000); draw(); };
 }
 
 // ═════════ 대표: 고객 한 명 ═════════
@@ -323,7 +437,7 @@ function drawRecip() {
       <div class="log">${(r.log || []).slice(-4).reverse().map(l => `<div>· ${ago(l.at)} ${esc(l.text)}</div>`).join('') || `<div>${ago(r.sentAt)} 보냄 · 아직 안 골랐어요</div>`}</div></div>
     ${cur.items.map((it, i) => { const o = pickOf(it, r), hasNew = qaOf(r, it.id).some(q => q.who === 'c' && q.at > seen);
       return `<div class="card ${hasNew ? 'newq' : ''}"><div class="srow">
-        <div class="img" style="${o?.img ? `background-image:url('${o.img}')` : ''}"></div>
+        <div class="img" ${o?.img ? `data-a="zoom" data-src="${esc(o.img)}"` : ''} style="${o?.img ? `background-image:url('${o.img}')` : ''}"></div>
         <div><div class="tagc" style="--ic:${ic(i)}">${i + 1}. ${esc(it.name)}</div>${o ? `<div style="font-weight:800">${esc(label(o))}</div><div>${o.rank ? `<span class="rk rk${o.rank}">${o.rank}순위</span> ` : ''}<span class="muted">${won(o.price)}</span></div>` : '<div style="font-weight:700;color:var(--amber)">아직 안 고름</div>'}</div>
         ${o ? `<button class="ck ${(r.ordered || {})[it.id] ? 'on' : ''}" data-a="ord" data-k="${it.id}" title="발주함">✓</button>` : '<span></span>'}</div>
         ${thread(it.id)}</div>`; }).join('')}
@@ -331,6 +445,7 @@ function drawRecip() {
     <div class="card" style="display:flex;justify-content:space-between;font-weight:800"><span>고른 것 합계</span><span>${won(total) || '0만원'}</span></div>
     <div style="text-align:center"><button class="sub sm" data-a="delrecip">이 고객 빼기</button></div>`;
   $('#layer').innerHTML = `<div class="bar"><div class="in"><button class="sub" data-a="relink">링크 다시 보내기</button><button data-a="copyone">발주 목록 복사</button></div></div>`;
+  retryImgs($('#app'));
 }
 function copyOne() {
   const r = recip(), L = cur.items.map((it, i) => { const o = pickOf(it, r); return `${i + 1}. ${it.name}: ${o ? [label(o), won(o.price)].filter(Boolean).join(' · ') : '(미선택)'}`; });
@@ -431,18 +546,25 @@ document.addEventListener('click', e => {
   const re = () => { saveBoard(); draw(); };
   const pick = (multi, t) => { fileTarget = t; $('#file').multiple = multi; $('#file').value = ''; $('#file').click(); };
   ({
-    setup: () => setupScreen(), connect, new: newDialog, close: () => { $('#layer').innerHTML = ''; draw(); }, create, home,
+    setup: () => setupScreen(), connect, new: () => newDialog(), newtpl: () => tplDialog(), astpl: () => tplDialog(cur), fromtpl: () => { flush(); newDialog(a.dataset.id); }, mktpl: () => mkTpl(a.dataset.src),
+    grade: () => { a.parentElement.querySelectorAll('button').forEach(x => x.classList.remove('on1')); a.classList.add('on1'); }, close: () => { $('#layer').innerHTML = ''; draw(); }, create, home: () => { flush(); home(); },
     board: () => openBoard(a.dataset.id), recip: () => { e.stopPropagation(); openRecip(a.dataset.id, k); },
-    tab: () => { tab = a.dataset.t; draw(); scrollTo(0, 0); },
+    edit: () => openBoard(a.dataset.id, 'prep'),
+    zoom: () => { if (a.dataset.src) $('#layer').innerHTML = `<div class="ov" data-a="close"><img class="zoom" src="${esc(a.dataset.src)}"></div>`; },
+    tab: () => { flush(); tab = a.dataset.t; draw(); scrollTo(0, 0); },
     add: () => pick(true, { i }),
     url: () => { e.stopPropagation(); lastItem = i; const t = prompt('사진 주소를 붙여넣으세요\n(사진에 오른쪽 클릭 → 이미지 주소 복사 · 폰은 사진 길게 눌러 복사)'); if (t) addUrls(i, t.split(/\s+/)); }, swap: () => pick(false, { i: oi, swap: oj }), inst: () => pick(false, { i: oi, swap: oj, inst: true }),
     rank: () => { const os = cur.items[oi].opts, o = os[oj], r = +a.dataset.r; if (o.rank === r) o.rank = 0; else { const other = os.find(x => x.rank === r); if (other) other.rank = o.rank || 0; o.rank = r; } re(); },
     delopt: () => { if (confirm('이 사진을 뺄까요?')) { cur.items[oi].opts.splice(oj, 1); re(); } },
+    lib: () => libDialog(i),
+    preset: () => { const have = new Set(cur.items.map(it => it.name.trim())), add = presetItems(a.dataset.p).filter(it => !have.has(it.name));
+      if (cur.items.length === 1 && !cur.items[0].name.trim() && !cur.items[0].opts.length) cur.items = []; cur.items.push(...add); re(); toast(add.length ? `${add.length}개 항목을 넣었어요` : '이미 다 있어요'); },
     additem: () => { cur.items.push(blankItem()); re(); setTimeout(() => { scrollTo(0, document.body.scrollHeight); document.querySelector(`[data-item="${cur.items.length - 1}"] input`)?.focus(); }, 0); },
     delitem: () => { if (confirm(`'${cur.items[i].name || i + 1 + '번'}' 항목을 지울까요?`)) { cur.items.splice(i, 1); re(); } },
     up: () => { if (i > 0) { [cur.items[i - 1], cur.items[i]] = [cur.items[i], cur.items[i - 1]]; re(); } },
     dn: () => { if (i < cur.items.length - 1) { [cur.items[i + 1], cur.items[i]] = [cur.items[i], cur.items[i + 1]]; re(); } },
-    delboard: () => { if (confirm('이 선택표를 지울까요? 보낸 고객 링크도 모두 열리지 않게 됩니다.')) { MEM = MEM.filter(b => b.id !== cur.id); clearTimeout(saveT); queue('removeBoard', cur.id); home(); } },
+    delboard: () => { const id = a.dataset.id || cur.id, b = MEM.find(x => x.id === id); if (!b) return;
+      if (confirm(`'${b.title || '제목 없음'}' 선택표를 지울까요? 보낸 고객 링크도 모두 열리지 않게 됩니다.`)) { MEM = MEM.filter(x => x.id !== id); clearTimeout(saveT); dirty = false; queue('removeBoard', id); home(); } },
     preview: () => { CB = { title: cur.title, intro: cur.intro, items: cur.items, name: '고객 이름', picks: {}, qa: {} }; customer(true); scrollTo(0, 0); },
     back: () => { if (view === 'recip') { view = 'board'; tab = 'recips'; } draw(); scrollTo(0, 0); },
     send: sendDialog, mkrecip: mkRecip, copyall: copyAll, copyone: copyOne, relink: () => shareDialog(recip()),
@@ -456,7 +578,7 @@ document.addEventListener('click', e => {
       cWrite(b => { b.qa = b.qa || {}; (b.qa[k] = b.qa[k] || []).push({ who: 'c', text: t, at: Date.now() }); }, '대표님께 전달됐어요', ['cask', CID, k === '_' ? null : k, t]); },
   })[act]?.();
 });
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { if (e.target.matches('[data-cask],[data-reply]')) e.target.nextElementSibling.click(); else if (e.target.id === 'api_in') connect(); else if (e.target.id === 'r_name') mkRecip(); else if (e.target.id === 'n_title') create(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { if (e.target.matches('[data-cask],[data-reply]')) e.target.nextElementSibling.click(); else if (e.target.id === 'api_in') connect(); else if (e.target.id === 'r_name') mkRecip(); else if (e.target.id === 'n_title') create(); else if (e.target.id === 't_place' || e.target.id === 't_title') document.querySelector('[data-a="mktpl"]')?.click(); } });
 
 // ═════════ 20초마다 새로 확인 ═════════
 const typing = () => { const a = document.activeElement; return a && a.matches('input,textarea') && a.value && !a.readOnly; };

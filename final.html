@@ -1,0 +1,299 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F5F5F7">
+<title>최고집 · 정한 것</title>
+<style>
+:root{--bg:#F5F5F7;--ink:#1D1D1F;--sub:#6E6E73;--line:#E5E5EA;--fill:#E8E8ED;--blue:#0071E3;--green:#34C759;--gtx:#248A3D;--otx:#B25000;--red:#D70015}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:18px/1.4 -apple-system,"SF Pro Text","Apple SD Gothic Neo",Pretendard,sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+#app{max-width:520px;margin:0 auto;padding:10px 20px 150px;min-height:100vh}
+#app.tall{padding-bottom:200px}
+.page.in>:not(.dock){animation:in .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:inherit;padding:0}
+.nav{display:flex;justify-content:space-between;align-items:center;height:44px;margin:0 -4px 4px}
+.nav button{display:flex;align-items:center;gap:6px;color:var(--blue);font-size:18px;padding:8px 4px}
+.brand{font-size:15px;font-weight:600;color:var(--sub);padding:14px 0 0}
+h1{font-size:34px;line-height:1.14;font-weight:700;letter-spacing:-.024em;margin:10px 0 8px}
+.lead{font-size:19px;color:var(--sub);margin-bottom:22px}
+.sec{font-size:15px;font-weight:600;color:var(--sub);margin:26px 4px 8px}
+.group{background:#fff;border-radius:20px;overflow:hidden}
+.group+.group{margin-top:12px}
+.cell{display:flex;gap:14px;align-items:center;width:100%;padding:13px 16px;min-height:72px;position:relative}
+.cell+.cell::before{content:"";position:absolute;top:0;left:16px;right:0;height:1px;background:var(--line)}
+.th,.ic{width:52px;height:52px;border-radius:13px;flex:none}
+.th{object-fit:cover;background:var(--fill)}
+.ic{display:grid;place-items:center;background:#F2F2F7;font-size:25px}
+.ic.av{border-radius:50%;font-size:20px;font-weight:600;color:var(--sub)}
+.tx{flex:1;min-width:0;display:block}
+.tx b{display:block;font-size:19px;font-weight:600;letter-spacing:-.01em}
+.s{display:block;font-size:16px;color:var(--sub)}
+.s.was{text-decoration:line-through;font-size:15px}
+.s.o{color:var(--otx)}.s.g{color:var(--gtx)}.s.r{color:var(--red)}
+.x{flex:none;display:flex;align-items:center;gap:10px;font-size:15px;color:var(--sub)}
+.ck{width:24px;height:24px;border-radius:50%;background:var(--green);display:grid;place-items:center;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{display:inline-block;padding:5px 11px;border-radius:980px;background:#F2F2F7;font-size:14px;font-weight:600;color:var(--sub);white-space:nowrap}
+.chip.o{background:#FFF1DE;color:var(--otx)}.chip.b{background:#E5F0FD;color:var(--blue)}
+.pill{display:block;width:100%;min-height:56px;border-radius:980px;background:var(--blue);color:#fff;font-size:19px;font-weight:600;text-align:center;padding:14px 20px;transition:transform .12s,opacity .2s}
+.pill:active{transform:scale(.97)}
+.pill:disabled{background:var(--fill);color:#A1A1A6}
+.pill.gray{background:var(--fill);color:var(--ink)}
+.link{color:var(--blue);font-size:17px;padding:10px 6px}
+.link.red{color:var(--red)}
+.link.c{display:block;width:100%;text-align:center;padding:14px}
+.dock{position:fixed;left:0;right:0;bottom:0;background:rgba(245,245,247,.84);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid rgba(0,0,0,.06);padding:12px 20px calc(12px + env(safe-area-inset-bottom))}
+.dock>div{max-width:480px;margin:0 auto}
+.field{display:block;width:100%;border:0;border-radius:16px;background:#fff;padding:17px 18px;font-size:19px;outline:0;margin-top:12px;transition:box-shadow .15s}
+.field:focus{box-shadow:0 0 0 4px rgba(0,113,227,.28)}
+.field::placeholder{color:#A1A1A6}
+.rows{background:#fff;border-radius:16px;margin-top:12px;padding:0 18px}
+.rows label{display:flex;align-items:center;gap:12px;min-height:56px;font-size:19px}.rows label+label{border-top:1px solid var(--line,#E5E5EA)}
+.rows span{flex:none;color:#6E6E73}.rows input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;text-align:right;color:#1D1D1F}.rows input::placeholder{color:#C7C7CC}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{background:#fff;border-radius:20px;padding:18px 4px 14px;text-align:center;font-size:16px;font-weight:600;transition:transform .12s}
+.tile:active{transform:scale(.95)}
+.tile i{display:block;font-style:normal;font-size:36px;line-height:1.15;margin-bottom:4px}
+.shot{display:grid;place-items:center;align-content:center;gap:10px;background:var(--fill);border-radius:24px;aspect-ratio:4/3;overflow:hidden;cursor:pointer;color:var(--blue);font-size:19px;font-weight:600;position:relative}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot .re{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.55);color:#fff;font-size:15px;padding:8px 14px;border-radius:980px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.cta{display:flex;align-items:center;gap:14px;width:100%;background:var(--blue);color:#fff;border-radius:20px;padding:18px;margin-bottom:12px}
+.cta b{display:block;font-size:20px;font-weight:600}.cta span{display:block;font-size:15px;opacity:.85}
+.hero{background:#fff;border-radius:24px;overflow:hidden}
+.hero .photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--fill)}
+.hero .in{padding:18px 20px 20px}
+.cap{font-size:16px;font-weight:600;color:var(--sub)}
+.big{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin-top:2px}
+.ba{margin-top:14px;border-radius:14px;background:#F5F5F7;overflow:hidden}
+.ba div{display:flex;gap:12px;padding:12px 14px;font-size:17px;color:var(--sub)}
+.ba div+div{border-top:1px solid var(--line);color:var(--ink);font-weight:600}
+.ba span{flex:none;width:36px;font-size:14px;font-weight:600;color:var(--sub);padding-top:2px}
+.fine{font-size:15px;color:var(--sub);margin:14px 4px 0;line-height:1.45}
+.seal{background:#fff;border-radius:24px;padding:26px 20px 22px;text-align:center;margin:14px 0 4px}
+.seal svg{width:60px;height:60px}
+.seal b{display:block;font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:10px}
+.seal span{display:block;font-size:17px;color:var(--sub);margin-top:2px}
+.seal .chip{margin-top:12px;font-size:15px}
+.sw{appearance:none;-webkit-appearance:none;flex:none;width:51px;height:31px;border-radius:16px;background:#E9E9EA;position:relative;cursor:pointer;transition:background .2s;margin:0}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.22);transition:transform .2s}
+.sw:checked{background:var(--green)}.sw:checked::after{transform:translateX(20px)}
+.done{text-align:center;padding-top:16vh}
+.done svg{width:96px;height:96px;animation:pop .4s cubic-bezier(.2,1.4,.4,1)}
+.draw{stroke-dasharray:60;stroke-dashoffset:60;animation:draw .4s .2s ease-out forwards}
+@keyframes pop{from{transform:scale(.4);opacity:0}}@keyframes draw{to{stroke-dashoffset:0}}
+.done h1{margin-top:22px}
+.empty{color:var(--sub);padding:44px 0;text-align:center}
+.thanks{background:#E4F6E9;color:var(--gtx);border-radius:16px;padding:14px 16px;font-weight:600;margin-top:14px}
+#toast{position:fixed;left:20px;right:20px;top:calc(14px + env(safe-area-inset-top));margin:auto;max-width:480px;background:rgba(29,29,31,.92);color:#fff;border-radius:16px;padding:14px 18px;font-size:16px;font-weight:600;opacity:0;transform:translateY(-10px);pointer-events:none;transition:.25s;text-align:center;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#toast.on{opacity:1;transform:none}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;place-items:center;padding:12px}#zoom.on{display:grid}#zoom img{max-width:100%;max-height:100%;border-radius:12px}
+body.busy .pill,body.busy .tile,body.busy .cta{opacity:.5}
+</style></head><body><div id="app"></div><div id="toast"></div><div id="zoom" data-act="unzoom"><img alt=""></div>
+<script>
+// 최고집 · 정한 것 (대표님: final.html / 고객: final.html?k=키). 서버는 선택표 Code.gs 의 '기록' 탭을 그대로 씀
+// 저장 약속(서버 안 고침): 내용 한 건 = 글 3줄 "항목\n내용\n추가 비용·일정", 최종본 = 글 "#최종본"
+// 고객이 확인한 건은 서버가 못 고치고 못 지우게 막으므로, 최종본 = '그 확인 시각까지 확인된 것 전부' 로 언제든 똑같이 다시 만들어진다
+const SERVER = 'https://script.google.com/macros/s/AKfycbwVWBT7GNtVd8ib-34dZXJEwecA-UBWwF_6ytC2-myft60bxEVPBO9-jAxX2zVO6tgi/exec';
+const Q = new URLSearchParams(location.search), KEY = Q.get('k');
+const API_URL = (() => { let a = Q.get('api') || ''; if (KEY) return a || SERVER; try { if (a) localStorage.setItem('pick_api', a); else a = localStorage.getItem('pick_api') || ''; } catch {} return a || SERVER; })();
+async function gas(fn, ...args) {
+  const ac = new AbortController(), tm = setTimeout(() => ac.abort(), fn === 'photo' ? 120000 : 40000);
+  try {
+    const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn, args }), redirect: 'follow', signal: ac.signal });
+    const j = await r.json(); if (!j.ok) throw new Error(j.error); return j.data;
+  } catch (e) { throw e.name === 'AbortError' || e instanceof TypeError ? new Error('연결이 안 돼요. 잠시 후 다시 눌러 주세요') : e; } finally { clearTimeout(tm); }
+}
+const FINAL = '#최종본';
+const TILES = [['변기', '🚽'], ['수전', '🚰'], ['세면대', '🪞'], ['욕조', '🛁'], ['타일', '🧱'], ['주방', '🍳'], ['중문', '🚪'], ['붙박이장', '🗄️'], ['바닥', '🪵'], ['도배', '🎨'], ['조명', '💡'], ['샷시', '🪟']];
+const ICONS = TILES.concat([['세면', '🪞'], ['샤워', '🚿'], ['싱크', '🍳'], ['상판', '🍳'], ['현관', '🚪'], ['마루', '🪵'], ['벽지', '🎨'], ['창호', '🪟']]);
+const icon = name => (ICONS.find(([k]) => String(name).includes(k)) || [0, '📝'])[1];
+const app = document.getElementById('app'), LOCAL = {}; // LOCAL: 방금 찍은 사진은 올라가기 전에도 보이게
+const S = { view: 'load', talks: [], names: [], k: null, d: null, c: null, peek: null, thanks: false, busy: false };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const day = t => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()}`; };
+const when = t => { const d = new Date(t), h = d.getHours(); return `${d.getMonth() + 1}월 ${d.getDate()}일 ${h < 12 ? '오전' : '오후'} ${h % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')}`; };
+const rid = () => Math.random().toString(36).slice(2, 10);
+const one = s => String(s || '').replace(/\s+/g, ' ').trim();
+const linkFor = key => location.origin + location.pathname + (API_URL === SERVER ? '?k=' : `?api=${encodeURIComponent(API_URL)}&k=`) + key;
+const pic = m => LOCAL[m.id] || m.img || '';
+function toast(t) { const el = document.getElementById('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2800); }
+
+// ---------- 기록 읽기: 글 → 장부 ----------
+function parse(m) { const L = String(m.text || '').split('\n'); return L[0] === FINAL ? { ...m, final: true } : { ...m, item: one(L[0]) || '사진', what: one(L[1]), note: one(L[2]) }; }
+/** list: 항목마다 지금 확정된 것(cur)과 그전 것(old) · wait: 답 안 온 것 · seal: 확정된 최종본 · askFinal: 답 기다리는 최종본 */
+function book(msgs) {
+  const all = msgs.map(parse), finals = all.filter(m => m.final), rows = new Map();
+  const seal = finals.filter(m => m.okAt).sort((a, b) => a.okAt - b.okAt).pop() || null;
+  const askFinal = finals.filter(m => !m.okAt && (!seal || m.at > seal.okAt)).pop() || null;
+  all.filter(m => !m.final && m.okAt).sort((a, b) => a.okAt - b.okAt).forEach(m => { const r = rows.get(m.item) || { item: m.item, old: [] }; if (r.cur) r.old.push(r.cur); r.cur = m; rows.set(m.item, r); });
+  const list = [...rows.values()]; list.forEach(r => r.after = !!seal && r.cur.okAt > seal.okAt);
+  return { list, seal, askFinal, wait: all.filter(m => !m.final && !m.okAt).sort((a, b) => a.at - b.at), changed: list.filter(r => r.after).length };
+}
+
+// ---------- 같이 쓰는 조각 ----------
+const I = {
+  chev: `<svg width="9" height="15" viewBox="0 0 9 15" fill="none"><path d="M1.5 1.5l6 6-6 6" stroke="#C7C7CC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  back: `<svg width="12" height="20" viewBox="0 0 12 20" fill="none"><path d="M10 2 2 10l8 8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  share: `<svg width="22" height="26" viewBox="0 0 22 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 16V2M6 6.5 11 2l5 4.5M5 11H3.5A1.5 1.5 0 0 0 2 12.5v10A1.5 1.5 0 0 0 3.5 24h15a1.5 1.5 0 0 0 1.5-1.5v-10a1.5 1.5 0 0 0-1.5-1.5H17"/></svg>`,
+  cam: `<svg width="48" height="40" viewBox="0 0 44 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M4 9h7l3-5h16l3 5h7a2 2 0 0 1 2 2v21a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V11a2 2 0 0 1 2-2z"/><circle cx="22" cy="20" r="8"/></svg>`,
+  ck: `<span class="ck"><svg width="13" height="11" viewBox="0 0 13 11" fill="none"><path d="M1.5 5.8 4.8 9l6.7-7.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`,
+  done: `<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="40" fill="#34C759"/><path class="draw" d="M24 41l11 11 21-23" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+};
+const nav = (to, label, right = '') => `<div class="nav"><button data-act="go" data-v="${to}">${I.back}${label}</button>${right}</div>`;
+const dock = html => `<div class="dock"><div>${html}</div></div>`;
+const group = cells => `<div class="group">${cells.join('')}</div>`;
+const chips = note => note ? `<span class="chips">${note.split(' · ').map(x => `<span class="chip o">${esc(x)}</span>`).join('')}</span>` : '';
+const lead = m => { const src = pic(m), e = icon(m.item); return src ? `<img class="th" src="${esc(src)}" alt="" data-act="zoom" data-e="${e}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ic',textContent:this.dataset.e}))">` : `<span class="ic">${e}</span>`; };
+/** 한 줄: 사진(없으면 그림) + 항목 + 내용 */
+function cell(m, { act = '', attrs = '', trail = '', sub = '', old = [] } = {}) {
+  const tag = act ? 'button' : 'div';
+  return `<${tag} class="cell"${act ? ` data-act="${act}" ${attrs}` : ''}>${lead(m)}<span class="tx"><b>${esc(m.item)}</b>${m.what ? `<span class="s">${esc(m.what)}</span>` : ''}${sub}${chips(m.note)}${old.map(o => `<span class="s was">${esc(o.what || o.item)} · ${day(o.okAt)}</span>`).join('')}</span><span class="x">${trail}</span></${tag}>`;
+}
+/** 확인된 것 한 줄. tap = 대표님 화면에서 눌러 바꾸기 */
+const rowHTML = (r, tap) => cell(r.cur, { old: r.old, act: tap ? 'chg' : '', attrs: `data-v="${esc(r.item)}"`, trail: (r.after ? `<span class="chip b">${r.old.length ? '변경' : '추가'} ${day(r.cur.okAt)}</span>` : I.ck) + (tap ? I.chev : '') });
+const picksHTML = (picks, owner) => picks.length ? `<p class="sec">선택표에서 고른 것</p>` + group(picks.map((p, i) => cell({ item: p.item, what: p.name, img: p.img }, owner ? { act: 'frompick', attrs: `data-i="${i}"`, trail: `<span class="chip b">확인 받기</span>` } : {}))) : '';
+const sealHTML = b => `<div class="seal">${I.done.replace(' class="draw"', '')}<b>최종 확정</b><span>${when(b.seal.okAt)}</span>${b.changed ? `<span class="chip b">그 뒤 바뀐 것 ${b.changed}개</span>` : ''}</div>`;
+/** 고객에게 보이는 한 건 */
+function heroHTML(m, prev) {
+  const src = pic(m);
+  return `<div class="hero">${src ? `<img class="photo" src="${esc(src)}" alt="" data-act="zoom" onerror="this.remove()">` : ''}<div class="in"><div class="cap">${icon(m.item)} ${esc(m.item)}</div><div class="big">${esc(m.what || m.item)}</div>`
+    + (prev ? `<div class="ba"><div><span>전</span>${esc(prev.cur.what || prev.item)}</div><div><span>지금</span>${esc(m.what || m.item)}</div></div>` : '') + chips(m.note) + `</div></div>`;
+}
+
+// ---------- 대표님 화면 ----------
+const cur = () => S.talks.find(t => t.key === S.k);
+async function loadOwner() { const r = await gas('tlist'); S.talks = r.talks; S.names = r.names; }
+const V = {
+  load: () => `<p class="empty">불러오는 중…</p>`,
+  home() {
+    return `<p class="brand">최고집</p><h1>고객</h1><p class="lead">정한 것을 사진으로 남겨요</p>` + (S.talks.length ? group(S.talks.map(t => {
+      const b = book(t.msgs), w = b.wait.length + (b.askFinal ? 1 : 0);
+      const st = w ? `<span class="s o">답 기다리는 중 ${w}</span>` : b.seal ? `<span class="s g">최종 확정${b.changed ? ` · 그 뒤 바뀐 것 ${b.changed}` : ''}</span>` : `<span class="s">정한 것 ${b.list.length}개</span>`;
+      return `<button class="cell" data-act="open" data-k="${esc(t.key)}"><span class="ic av">${esc(t.name.slice(0, 1))}</span><span class="tx"><b>${esc(t.name)}</b>${st}</span><span class="x">${I.chev}</span></button>`;
+    })) : `<p class="empty">아래 버튼으로 첫 고객을 만들어요</p>`) + dock(`<button class="pill" data-act="go" data-v="newc">새 고객</button>`);
+  },
+  newc() {
+    const used = new Set(S.talks.map(t => t.name)), sug = S.names.filter(n => !used.has(n));
+    return nav('home', '고객') + `<h1>새 고객</h1><input class="field" id="nm" data-enter="mk" placeholder="이름" autocomplete="off">`
+      + (sug.length ? `<p class="sec">선택표를 보낸 고객</p>` + group(sug.map(n => `<button class="cell" data-act="mk" data-v="${esc(n)}"><span class="ic av">${esc(n.slice(0, 1))}</span><span class="tx"><b>${esc(n)}</b></span><span class="x">${I.chev}</span></button>`)) : '') + dock(`<button class="pill" data-act="mk">만들기</button>`);
+  },
+  cust() {
+    const t = cur(), b = book(t.msgs), af = b.askFinal, canFin = b.list.length && !af && (!b.seal || b.changed);
+    return nav('home', '고객', `<button data-act="share" aria-label="링크 보내기">${I.share}</button>`) + `<h1>${esc(t.name)}</h1>`
+      + `<p class="lead">${b.list.length || b.wait.length ? `확인됨 ${b.list.length}${b.wait.length ? ` · 기다리는 중 ${b.wait.length}` : ''}` : '정한 것을 하나씩 남겨 보세요'}</p>`
+      + (b.seal ? sealHTML(b) + '<p class="sec"></p>' : '')
+      + (af ? group([`<div class="cell"><span class="ic">📨</span><span class="tx"><b>최종본을 보냈어요</b><span class="s ${af.noAt ? 'r' : 'o'}">${af.noAt ? '고객님이 전화를 요청했어요' : '고객님 답을 기다리는 중'}</span></span><span class="x"><button class="link red" data-act="del" data-id="${esc(af.id)}">취소</button></span></div>`]) : '')
+      + (canFin ? `<button class="cta" data-act="go" data-v="fin"><span class="tx"><b>${b.seal ? '최종본 다시 받기' : '최종본 받기'}</b><span>정한 것 ${b.list.length}개를 한 번에 확정받아요</span></span>${I.chev.replace('#C7C7CC', '#fff')}</button>` : '')
+      + (b.wait.length ? `<p class="sec">기다리는 중</p>` + group(b.wait.map(m => cell(m, { sub: m.noAt ? `<span class="s r">전화 주세요</span>` : `<span class="s o">${day(m.at)} 보냄</span>`, trail: `<button class="link red" data-act="del" data-id="${esc(m.id)}">지우기</button>` }))) : '')
+      + (b.list.length ? `<p class="sec">확인됨 · 누르면 바꿀 수 있어요</p>` + group(b.list.map(r => rowHTML(r, true))) : '') + picksHTML(t.picks, true)
+      + dock(`<button class="pill" data-act="add">＋ 정한 것 추가</button>`);
+  },
+  pick() {
+    return nav('cust', '취소') + `<h1>무엇을<br>정했나요?</h1><p class="lead">그림을 누르세요</p><div class="tiles">${TILES.map(([n, e]) => `<button class="tile" data-act="item" data-v="${n}"><i>${e}</i>${n}</button>`).join('')}</div>`
+      + `<input class="field" data-f="item" data-enter="next" value="${esc(S.d.item)}" placeholder="여기에 없으면 직접 적기" autocomplete="off">` + dock(`<button class="pill gray" data-act="next">다음</button>`);
+  },
+  write() {
+    const d = S.d, prev = book(cur().msgs).list.find(r => r.item === one(d.item));
+    return nav(d.from, '뒤로') + `<div class="cap" style="padding-top:8px">${icon(d.item)} ${esc(one(d.item))}</div><h1>${prev ? '무엇으로<br>바꾸나요?' : '사진 한 장이면<br>돼요'}</h1>`
+      + (prev ? `<p class="lead">지금은 ${esc(prev.cur.what || prev.item)}</p>` : '<p class="lead"></p>')
+      + `<label class="shot">${d.img ? `<img src="${esc(d.img)}" alt=""><span class="re">다시 고르기</span>` : `${I.cam}사진 넣기`}<input type="file" accept="image/*" hidden id="file"></label>`
+      + `<input class="field" data-f="what" data-enter="send" value="${esc(d.what)}" placeholder="한 줄 설명 (예: 화이트 무광)" autocomplete="off">`
+      + (d.more ? `<div class="rows"><label><span>추가 비용</span><input data-f="cost" value="${esc(d.cost)}" placeholder="없음" autocomplete="off"></label><label><span>일정</span><input data-f="sched" data-enter="send" value="${esc(d.sched)}" placeholder="그대로" autocomplete="off"></label></div>` : `<button class="link c" data-act="more">추가 비용 · 일정이 달라져요</button>`)
+      + dock(`<button class="pill" data-act="send">고객에게 보내기</button>`);
+  },
+  fin() {
+    const b = book(cur().msgs);
+    return nav('cust', '뒤로') + `<h1>최종본 받기</h1><p class="lead">고객님이 아래 ${b.list.length}개를 한 번에 확정해요${b.wait.length ? `. 답이 안 온 ${b.wait.length}개는 빠져요` : ''}</p>` + group(b.list.map(r => rowHTML(r))) + dock(`<button class="pill" data-act="sendfin">고객에게 보내기</button>`);
+  },
+  sent: () => `<div class="done">${I.done}<h1>기록했어요</h1><p class="lead">${esc(cur().name)}께 링크만 보내면 끝이에요</p></div>` + dock(`<button class="pill" data-act="share">카톡으로 보내기</button><button class="link c" data-act="go" data-v="cust">나중에</button>`),
+};
+const noteOf = d => [one(d.cost) && '추가 ' + one(d.cost), one(d.sched)].filter(Boolean).join(' · ');
+function shrink(file) {
+  return new Promise((ok, no) => {
+    const im = new Image();
+    im.onload = () => { const k = Math.min(1, 1280 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * k | 0; c.height = im.height * k | 0; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(im.src); ok(c.toDataURL('image/jpeg', .82)); };
+    im.onerror = () => no(new Error('사진을 읽지 못했어요')); im.src = URL.createObjectURL(file);
+  });
+}
+async function share() {
+  const t = cur(), url = linkFor(t.key), text = `[최고집] ${t.name}, 정한 내용 확인 부탁드립니다 🙏`;
+  try { if (navigator.share) { await navigator.share({ text, url }); return; } } catch (e) { if (e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text + '\n' + url); toast('링크를 복사했어요. 카톡에 붙여넣어 주세요'); } catch { prompt('이 주소를 복사해 카톡으로 보내 주세요', url); }
+}
+
+// ---------- 고객 화면 ----------
+function custView() {
+  const v = S.c; if (!v) return V.load();
+  const b = book(v.msgs), todo = b.wait.filter(m => !m.noAt), m = S.peek ? b.wait.find(x => x.id === S.peek) : todo[0], af = b.askFinal, brand = `<p class="brand">최고집 · ${esc(v.name)}</p>`;
+  if (m) {
+    const prev = b.list.find(r => r.item === m.item);
+    return brand + `<h1>${prev ? '이렇게 바꿔요' : '이렇게 정했어요'}</h1><p class="lead">${todo.length > 1 ? `확인할 것 ${todo.length}개 중 첫 번째예요` : '맞는지 봐주세요'}</p>` + heroHTML(m, prev)
+      + (pic(m) ? `<p class="fine">따로 말씀하지 않은 부분은 사진 그대로 들어갑니다.</p>` : '') + dock(`<button class="pill" data-act="yes" data-id="${esc(m.id)}">네, 맞아요</button><button class="link c" data-act="no" data-id="${esc(m.id)}">아니요, 전화 주세요</button>`);
+  }
+  if (af && (!af.noAt || S.peek === af.id)) return brand + `<h1>이대로<br>시공합니다</h1><p class="lead">정한 것 ${b.list.length}가지를 마지막으로 봐주세요</p>` + group(b.list.map(r => rowHTML(r)))
+    + `<p class="sec"></p>` + group([`<label class="cell"><span class="tx"><b>확인했어요</b><span class="s">확정한 뒤에 바꾸면 추가 비용과 일정이 생길 수 있어요</span></span><input type="checkbox" class="sw" id="agree"></label>`])
+    + dock(`<button class="pill" data-act="yes" data-id="${esc(af.id)}" id="okfin" disabled>확정하기</button><button class="link c" data-act="no" data-id="${esc(af.id)}">고칠 것이 있어요</button>`);
+  const calls = b.wait.filter(x => x.noAt);
+  return brand + (b.seal ? sealHTML(b) : `<h1>정한 것</h1><p class="lead">${b.list.length ? `지금까지 ${b.list.length}가지를 정했어요` : '아직 정한 것이 없어요'}</p>`) + (S.thanks ? `<div class="thanks">확인 고맙습니다 🙏</div>` : '')
+    + (af ? `<p class="sec"></p><button class="cta" data-act="peek" data-id="${esc(af.id)}"><span class="tx"><b>최종본 확인하기</b><span>정한 것을 한 번에 확정해요</span></span>${I.chev.replace('#C7C7CC', '#fff')}</button>` : '')
+    + (calls.length ? `<p class="sec">전화 요청하신 것 · 대표님이 연락드릴게요</p>` + group(calls.map(x => cell(x, { act: 'peek', attrs: `data-id="${esc(x.id)}"`, trail: I.chev }))) : '')
+    + (b.list.length ? `<p class="sec">${b.seal ? `정한 것 ${b.list.length}가지` : ''}</p>` + group(b.list.map(r => rowHTML(r))) : '') + picksHTML(v.picks, false)
+    + `<p class="fine">대표님과 같이 보는 기록입니다. 확인하신 내용은 지워지지 않고, 바꾸면 바꾼 날과 함께 남습니다.</p>`;
+}
+
+// ---------- 누르기 ----------
+function render(top) {
+  app.innerHTML = `<div class="page${top ? ' in' : ''}">${KEY ? custView() : V[S.view]()}</div>`;
+  app.classList.toggle('tall', !!app.querySelector('.dock .link')); if (top) scrollTo(0, 0);
+}
+function go(v) { S.view = v; render(true); }
+const ACT = {
+  go: el => { const v = el.dataset.v; if (v === 'cust' || v === 'home') S.d = null; go(v); },
+  open: el => { S.k = el.dataset.k; go('cust'); },
+  async mk(el) { const name = one(el.dataset.v || document.getElementById('nm').value); if (!name) return toast('이름을 적어 주세요'); const k = rid(); await gas('tnew', k, name); await loadOwner(); S.k = k; go('cust'); },
+  add: () => { S.d = { item: '', what: '', cost: '', sched: '', img: '', more: false, from: 'pick' }; go('pick'); },
+  item: el => { S.d.item = el.dataset.v; go('write'); },
+  next() { if (!one(S.d.item)) return toast('그림을 누르거나 직접 적어 주세요'); go('write'); },
+  chg: el => { S.d = { item: el.dataset.v, what: '', cost: '', sched: '', img: '', more: true, from: 'cust' }; go('write'); },
+  frompick: el => { const p = cur().picks[+el.dataset.i]; S.d = { item: p.item, what: p.name, cost: '', sched: '', img: p.img || '', more: false, from: 'cust' }; go('write'); },
+  more: () => { S.d.more = true; render(); },
+  async send() {
+    const d = S.d, t = cur(), id = rid(); let url = d.img;
+    if (!one(d.what) && !d.img) return toast('사진이나 한 줄 중 하나는 넣어 주세요');
+    if (d.img.startsWith('data:')) { url = await gas('photo', d.img.split(',')[1], t.name); LOCAL[id] = d.img; }
+    await gas('tsend', t.key, id, [one(d.item), one(d.what), noteOf(d)].join('\n').trimEnd(), url); await loadOwner(); S.d = null; go('sent');
+  },
+  async sendfin() { await gas('tsend', S.k, rid(), FINAL, ''); await loadOwner(); go('sent'); },
+  async del(el) { if (!confirm('지울까요?')) return; await gas('tdel', S.k, el.dataset.id); await loadOwner(); render(); },
+  share,
+  async yes(el) { S.c = await gas('tans', KEY, el.dataset.id, true); S.peek = null; S.thanks = true; render(true); },
+  async no(el) { S.c = await gas('tans', KEY, el.dataset.id, false); S.peek = null; S.thanks = false; render(true); toast('대표님이 전화드릴게요'); },
+  peek: el => { S.peek = el.dataset.id; render(true); },
+  zoom: el => { const z = document.getElementById('zoom'); z.firstChild.src = el.src; z.classList.add('on'); },
+  unzoom: () => document.getElementById('zoom').classList.remove('on'),
+};
+async function act(name, el) {
+  if (S.busy) return; S.busy = true; document.body.classList.add('busy');
+  try { await ACT[name](el); } catch (err) { toast(err.message || '잠시 후 다시 해 주세요'); } finally { S.busy = false; document.body.classList.remove('busy'); }
+}
+document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (el && !el.disabled) act(el.dataset.act, el); });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.target.dataset.enter) { e.target.blur(); act(e.target.dataset.enter, e.target); } });
+document.addEventListener('input', e => { const f = e.target.dataset.f; if (f && S.d) S.d[f] = e.target.value; });
+document.addEventListener('change', async e => {
+  if (e.target.id === 'agree') document.getElementById('okfin').disabled = !e.target.checked;
+  if (e.target.id === 'file' && e.target.files[0]) try { S.d.img = await shrink(e.target.files[0]); render(); } catch (err) { toast(err.message); }
+});
+if (Q.has('selftest')) { // final.html?selftest → 콘솔에 실패만 찍힘
+  const b = book([{ id: 'a', at: 1, okAt: 2, text: '수전\nA' }, { id: 'f', at: 3, okAt: 4, text: FINAL }, { id: 'b', at: 5, okAt: 6, text: '수전\nB\n추가 8만원' }, { id: 'c', at: 7, text: '중문\nC' }, { id: 'g', at: 8, text: FINAL }]);
+  console.assert(b.list.length === 1 && b.list[0].cur.what === 'B' && b.list[0].old[0].what === 'A' && b.list[0].after, '바꾼 것은 최신이 위, 전 것은 남음');
+  console.assert(b.seal.id === 'f' && b.askFinal.id === 'g' && b.changed === 1 && b.wait.length === 1, '최종본·그 뒤 변경·답 기다림');
+  console.log('selftest 끝');
+}
+(async () => {
+  render();
+  try { if (KEY) S.c = await gas('tget', KEY); else { await loadOwner(); S.view = 'home'; } render(true); } catch (err) { app.innerHTML = `<p class="empty">${esc(err.message)}</p>`; }
+  if (!KEY) setInterval(async () => { if (S.view !== 'cust' || S.busy || document.hidden) return; try { await loadOwner(); if (S.view === 'cust' && !S.busy) render(); } catch {} }, 20000); // 고객 답을 20초마다 확인
+})();
+</script></body></html>
