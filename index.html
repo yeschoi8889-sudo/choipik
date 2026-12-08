@@ -176,7 +176,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const won = n => n === '' || n == null || isNaN(n) ? '' : (+n).toLocaleString() + '만원';
 const ago = t => { if (!t) return ''; const s = (Date.now() - t) / 1000; return s < 60 ? '방금' : s < 3600 ? Math.floor(s / 60) + '분 전' : s < 86400 ? Math.floor(s / 3600) + '시간 전' : new Date(t).toLocaleDateString('ko-KR', { month: 'numeric', day: 'numeric' }); };
 const uid = () => Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 10);
-function toast(m) { document.querySelectorAll('.toast').forEach(t => t.remove()); const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.append(t); setTimeout(() => t.remove(), 2200); }
+function toast(m, ms = 2200) { document.querySelectorAll('.toast').forEach(t => t.remove()); const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.append(t); setTimeout(() => t.remove(), ms); }
 const shrink = file => new Promise(res => { const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => {
   const k = Math.min(1, 1000 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * k; c.height = im.height * k;
   c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', .82)); }; im.src = r.result; }; r.readAsDataURL(file); });
@@ -232,7 +232,7 @@ let QQ = Promise.resolve(), pending = 0; // 보내기는 한 줄로 차례차례
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 function queue(fn, ...args) {
   pending++; badge();
-  QQ = QQ.then(async () => { for (let n = 0; ; n++) { try { return await gas(fn, ...args); } catch (e) { if (e.stop || n >= 5) { toast('저장이 안 됐어요: ' + e.message); return; } badge('연결 확인 중…'); await sleep(3000 * (n + 1)); } } })
+  QQ = QQ.then(async () => { for (let n = 0; ; n++) { try { return await gas(fn, ...args); } catch (e) { if (e.stop || n >= 5) { toast(/no such/.test(e.message) ? '아직 안 돼요 · 서버(Apps Script)를 새 버전으로 올려야 해요' : '저장이 안 됐어요: ' + e.message, 5000); return; } badge('연결 확인 중…'); await sleep(3000 * (n + 1)); } } })
     .finally(() => { pending--; badge(); });
   return QQ;
 }
@@ -300,7 +300,7 @@ function custDialog(n) {
 }
 function openCust(n) { const c = custs().find(x => x.name === n); if (!c) return home(); if (c.sends.length) openRecip(c.sends[0].b.id, c.sends[0].r.key, 'cust'); else if (c.prep.length) openBoard(c.prep[0].id, 'prep'); else openTalk(c.name); }
 async function custDo(btn, msg, ...op) { // 서버에서 끝난 뒤 목록을 다시 읽음
-  flush(); btn.disabled = true; btn.textContent = '처리 중…'; if (!(await queue(...op))) { btn.disabled = false; return false; }
+  flush(); btn.disabled = true; const t0 = btn.textContent; btn.textContent = '처리 중…'; if (!(await queue(...op))) { btn.disabled = false; btn.textContent = t0; return false; }
   [MEM, TALKS] = await Promise.all([gas('list'), talks()]); $('#layer').innerHTML = ''; $('#talkf')?.remove(); toast(msg); return true;
 }
 function cTabs(n, on) {

@@ -106,7 +106,7 @@ body.emb{background:transparent}
 body.emb #app,body.emb #app.tall{max-width:none;min-height:0;padding:0 0 8px}
 body.emb .dock{position:static;margin-top:20px;padding:0;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
 body.emb .dock>div{max-width:420px;margin:0}
-body.emb .nav [data-v="home"]{visibility:hidden}
+body.emb .nav{margin:0 0 4px}body.emb .nav [data-v="home"]{visibility:hidden}
 body.emb .done{padding-top:24px}
 </style></head><body><div id="app"></div><div id="toast"></div><div id="zoom" data-act="unzoom"><img alt=""></div>
 <script>
@@ -116,7 +116,7 @@ body.emb .done{padding-top:24px}
 const SERVER = 'https://script.google.com/macros/s/AKfycbwVWBT7GNtVd8ib-34dZXJEwecA-UBWwF_6ytC2-myft60bxEVPBO9-jAxX2zVO6tgi/exec';
 const Q = new URLSearchParams(location.search), KEY = Q.get('k'), NAME = Q.get('n');
 const GONE = !KEY && NAME == null; if (GONE) location.replace('./' + location.search); // 대표님 링크는 선택표 하나로 (예전 즐겨찾기도)
-if (NAME != null) document.body.classList.add('emb');
+if (NAME != null) { document.body.classList.add('emb'); document.documentElement.style.overflow = 'hidden'; } // 선택표 화면 안: 틀이 내용 높이에 맞춰지니 자체 스크롤 막대는 없앰
 const API_URL = (() => { let a = Q.get('api') || ''; if (KEY) return a || SERVER; try { if (a) localStorage.setItem('pick_api', a); else a = localStorage.getItem('pick_api') || ''; } catch {} return a || SERVER; })();
 async function gas(fn, ...args) {
   const ac = new AbortController(), tm = setTimeout(() => ac.abort(), fn === 'photo' ? 120000 : 40000);
