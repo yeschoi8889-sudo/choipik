@@ -50,7 +50,11 @@ button.sm{min-height:2.2rem;padding:.3rem .7rem;font-size:.85rem;font-weight:600
 /* ── 대표: 준비 ── */
 .drop{border:2px dashed #cfc4d4;border-radius:14px;padding:16px;text-align:center;color:var(--mute);background:var(--bg);cursor:pointer;margin-bottom:10px}
 .drop b{display:block;color:var(--plum);font-size:1.05rem}
-.drop.over{border-color:var(--rose);background:var(--rose-t)}
+.over>.drop,.drop.over{border-color:var(--rose);background:var(--rose-t)}.card.over{outline:3px dashed var(--rose);outline-offset:-3px}
+.ov .card.bulk{max-height:94vh;overflow:auto}.bulk h2{font-size:1.1rem;margin-bottom:10px}
+.bbig{height:min(40vh,300px);background:var(--bg) center/contain no-repeat;border-radius:14px}
+.bstrip{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding:3px}.bstrip button{flex:none;width:46px;height:46px;min-height:0;padding:0;border:0;border-radius:10px;background:center/cover;opacity:.45}
+.bstrip .ok{opacity:1;box-shadow:inset 0 0 0 3px var(--plum)}.bstrip .on{opacity:1;outline:3px solid var(--rose)}
 .eopt{position:relative;border:2px solid var(--line);border-radius:14px;padding:8px;display:grid;gap:6px;background:#fff;align-content:start}
 .eopt.r1{border-color:var(--r1)}.eopt.r2{border-color:var(--r2)}.eopt.r3{border-color:var(--r3)}
 .eopt .img{aspect-ratio:4/3;border-radius:10px;background:#f3f1f5 center/contain no-repeat;cursor:pointer}
@@ -95,6 +99,7 @@ button.sm{min-height:2.2rem;padding:.3rem .7rem;font-size:.85rem;font-weight:600
 .bub.c{justify-self:end;background:var(--plum);color:#fff;border-bottom-right-radius:4px}
 .bub.d{justify-self:start;background:var(--rose-t);border-bottom-left-radius:4px}
 .ask{display:flex;gap:6px}.ask input{flex:1}.ask button{flex:none;min-height:2.7rem}
+.card.ic.lock .copt:not(.on){opacity:.4}.card.ic.lock .copt{cursor:default}
 .done-b{background:var(--green-t);color:var(--green);border-radius:14px;padding:12px;text-align:center;font-weight:700;margin-bottom:12px}
 /* ── 대표: 고객 현황 ── */
 .srow{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;align-items:center}
@@ -125,10 +130,39 @@ button.sm{min-height:2.2rem;padding:.3rem .7rem;font-size:.85rem;font-weight:600
 .pick{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:.55rem .7rem;background:#fff;cursor:pointer;font-size:.95rem}.pick input{width:auto;margin:0;flex:none}
 .b-tpl{background:var(--amber-t);color:var(--amber)}
 .eopt.lib{cursor:pointer;padding:6px}.eopt.lib .img{aspect-ratio:1;cursor:pointer}
+/* ── 고객별 · 기기 크기에 맞게 (폰: 한 줄 / 넓은 화면: 넓게 / 대표님 컴퓨터: 왼쪽 고객 목록 + 오른쪽 내용) ── */
+.sec{font-weight:800;color:var(--mute);font-size:.9rem;margin:18px 2px 8px}
+.rchip.on{background:var(--plum);color:#fff}
+#side,.d-only{display:none}
+.side-brand{padding:2px 10px 12px}.side-brand h2{font-size:1.3rem;margin-top:2px}
+#side .rose{width:100%;margin-bottom:10px}
+.nrow{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;color:var(--ink);border-radius:12px;padding:.5rem .6rem;min-height:0;font-weight:700}
+.nrow:hover{background:var(--bg)}.nrow.on{background:var(--plum-t)}
+.nrow .av{flex:none;width:36px;height:36px;border-radius:50%;background:var(--plum-t);color:var(--plum);display:grid;place-items:center;font-weight:800}
+.nrow.on .av{background:var(--plum);color:#fff}
+.nrow small.hot,.hot{color:var(--rose);font-weight:800}
+.nrow .tx{flex:1;min-width:0}.nrow small{display:block;color:var(--mute);font-weight:500;font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side-foot{margin-top:18px;padding:14px 10px 0;border-top:1px solid var(--line);display:grid;gap:10px;justify-items:start}
+.side-foot a{color:var(--plum);font-weight:800;text-decoration:none}
+#talkf{display:block;width:100%;height:480px;border:0;background:transparent}
+.sec .sub{float:right;margin-top:-4px}
+@media (min-width:900px){
+  .wrap{max-width:1120px;padding:24px 28px 120px}.bar .in{max-width:1120px}
+  .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;margin-bottom:12px}.cols>.card{margin:0}
+  .grid2.opts{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+  .stack.duo{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}.stack.duo>.grid2{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+  .c-head{padding:24px 28px}
+}
+@media (min-width:1024px){
+  body.adm .shell{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100vh}body.adm .wrap{width:100%}
+  body.adm #side{display:block;position:sticky;top:0;height:100vh;overflow:auto;background:#fff;border-right:1px solid var(--line);padding:20px 12px 40px}
+  body.adm .bar{left:300px}
+  body.adm .m-only{display:none}body.adm .d-only{display:revert}
+}
 </style>
 </head>
 <body>
-<div class="wrap" id="app"></div>
+<div class="shell"><aside id="side"></aside><div class="wrap" id="app"></div></div>
 <div id="layer"></div>
 <input type="file" id="file" accept="image/*" multiple hidden>
 <script>
@@ -188,7 +222,7 @@ let API_URL = (() => { const s = Q.get('s'); if (s) return `https://script.googl
 async function gas(fn, ...args) {
   const ac = new AbortController(), tm = setTimeout(() => ac.abort(), fn === 'photo' ? 120000 : 40000);
   try { const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn, args }), redirect: 'follow', signal: ac.signal });
-    const j = await r.json(); if (!j.ok) { const e = new Error(j.error); e.stop = /링크가 꺼져|no such/.test(j.error); throw e; } return j.data;
+    const j = await r.json(); if (!j.ok) { const e = new Error(j.error); e.stop = /링크가 꺼져|no such|최종 확정/.test(j.error); throw e; } return j.data;
   } finally { clearTimeout(tm); }
 }
 let QQ = Promise.resolve(), pending = 0; // 보내기는 한 줄로 차례차례, 끊기면 다시. 화면은 기다리지 않음
@@ -207,7 +241,82 @@ const flush = () => { if (dirty) saveBoard(true); };
 
 let MEM = [], cur = null, curR = null, view = 'home', tab = 'prep';
 const recip = () => cur && cur.recips.find(r => r.key === curR);
-const allNames = () => [...new Set(MEM.flatMap(b => b.recips.map(r => r.name)))];
+const allNames = () => [...new Set([...MEM.flatMap(b => b.recips.map(r => r.name)), ...MEM.map(b => (b.cust || '').trim()), ...TALKS.map(t => t.name)].filter(Boolean))];
+let recipFrom = 'board'; // 고객 한 명 화면을 어디서 열었나: 'board'(선택표 ② 탭) / 'cust'(고객 목록)
+let TALKS = [], talkN = null; // 정한 것(final.html) 기록 · 지금 '정한 것' 탭을 연 고객 이름
+// 고객별: 같은 이름 = 한 고객. 같은 선택표를 또 보낸 링크는 가장 많이 고른 것 뒤에 '다시 보낸 링크'로. 정한 것만 있는 고객도 넣음
+function custs() {
+  const m = new Map(), t = r => r.cAt || r.sentAt || 0, get = n => m.get(n) || { name: n, sends: [], prep: [], q: 0, at: 0 };
+  MEM.filter(b => !b.tpl).forEach(b => b.recips.forEach(r => { const c = get(r.name), s = stat(b, r);
+    c.sends.push({ b, r, s }); c.q += s.q; c.at = Math.max(c.at, t(r)); m.set(r.name, c); }));
+  MEM.filter(unsent).forEach(b => { const c = get(custOf(b)); c.prep.push(b); c.at = Math.max(c.at, b.createdAt || 0); m.set(c.name, c); }); // 만들어 두고 아직 안 보낸 선택표
+  TALKS.forEach(x => { const c = get(x.name); c.at = Math.max(c.at, ...x.msgs.map(g => g.okAt || g.at || 0)); m.set(x.name, c); });
+  return [...m.values()].map(c => { const seen = new Set();
+    c.sends.sort((x, y) => y.s.p - x.s.p || t(y.r) - t(x.r)).forEach(x => { x.dup = seen.has(x.b.id); seen.add(x.b.id); });
+    c.main = c.sends.filter(x => !x.dup); return c; }).sort((a, b) => b.q - a.q || b.at - a.at);
+}
+const frac = s => s.done ? '✓' : s.p + '/' + s.n;
+const custOf = b => (b.cust || '').trim(), unsent = b => !b.tpl && custOf(b) && !b.recips.some(r => r.name === custOf(b));
+const md = t => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()}`; };
+// 정한 것이 어디까지 왔나 (목록 한 줄용. 자세한 장부는 final.html 의 book)
+function tstage(n) {
+  const x = TALKS.find(t => t.name === n), M = x ? x.msgs : [], fin = M.filter(m => m.text === '#최종본'), rest = M.filter(m => m.text !== '#최종본');
+  const seal = Math.max(0, ...fin.map(m => m.okAt || 0)), ask = fin.find(m => !m.okAt && m.at > seal), wait = rest.filter(m => !m.okAt);
+  const one = t => String(t || '').replace(/\s+/g, ' ').trim(), L = m => m.text.split('\n'), sent = new Set(rest.map(m => (one(L(m)[0]) || '사진') + '\n' + one(L(m)[1]))), fresh = (x?.picks || []).some(p => !sent.has((one(p.item) || '사진') + '\n' + one(p.name))); // 고른 것 중 정한 것에 안 올라간 것
+  return { seal, ask: !!ask, wait: wait.length, call: wait.concat(ask || []).some(m => m.noAt), late: !!seal && (wait.length > 0 || fresh || rest.some(m => m.okAt > seal)) };
+}
+// 고객 한 명의 지금 단계 = 대표님이 다음에 볼 것 한 줄. [글, 급함]
+function stage(c) {
+  const t = tstage(c.name), list = a => a.map(x => `${esc(x.b.title || '선택표')} ${frac(x.s)}`).join(' · ');
+  if (t.call) return ['전화 요청이 왔어요', 1];
+  if (t.ask) return ['최종본 답 기다리는 중'];
+  if (t.seal) return [`최종 확정 ${md(t.seal)}${t.late ? ' · 그 뒤 바뀜' : ''}`];
+  if (c.main.length && c.main.every(x => x.s.done)) return ['다 골랐어요 · 최종본 받을 차례', 1];
+  if (c.main.length) return ['고르는 중 · ' + list(c.main)];
+  if (c.prep.length) return ['보내기 전 · ' + c.prep.map(b => esc(b.title || '선택표')).join(' · ')];
+  return [t.wait ? `확인 기다리는 중 ${t.wait}` : '정한 것'];
+}
+// 넓은 화면(대표님 컴퓨터)에서만 보이는 왼쪽 목록: 선택표·템플릿 + 고객
+function side() {
+  const on = !CID && view !== 'setup'; document.body.classList.toggle('adm', on); if (!on) return;
+  const C = custs(), at = view === 'recip' ? recip()?.name : view === 'talk' ? talkN : view === 'board' && cur && custOf(cur) || null, nb = MEM.filter(b => !b.tpl).length;
+  $('#side').innerHTML = `<div class="side-brand"><div class="kicker">최고집</div><h2>선택표</h2></div><button class="rose" data-a="new">＋ 새 선택표</button>
+    <button class="nrow ${at == null ? 'on' : ''}" data-a="home"><span class="av">▤</span><span class="tx">선택표 · 템플릿<small>선택표 ${nb}개 · 템플릿 ${MEM.length - nb}개</small></span></button>
+    <div class="sec">고객 ${C.length}명</div>${C.map(c => { const [st, hot] = stage(c); return `<button class="nrow ${c.name === at ? 'on' : ''}" data-a="cust" data-n="${esc(c.name)}"><span class="av">${esc([...c.name][0] || '?')}</span><span class="tx">${esc(c.name)}<small${hot ? ' class="hot"' : ''}>${st}</small></span>${c.q ? `<span class="badge b-new">${c.q}</span>` : ''}</button>`; }).join('') || '<div class="muted" style="padding:0 10px">‘＋ 새 선택표’에 고객 이름을 넣으면 여기에 생겨요</div>'}
+    <div class="side-foot"><button class="sub sm" data-a="setup">서버 주소 바꾸기</button></div>`;
+}
+// 고객 한 명 = 탭 두 개: 고르는 중(선택표) · 정한 것(final.html 을 그대로 안에 띄움)
+const cHead = n => `<div class="top"><div style="flex:1;min-width:0"><div class="kicker">고객</div><h1>${esc(n)}</h1></div>${view === 'recip' ? '<span class="live">실시간</span>' : ''}<button class="sub sm" data-a="cedit" data-n="${esc(n)}">✎ 고치기</button></div>`;
+// 고객 고치기: 이름 바꾸기 · 지우기 (같은 이름의 링크·정한 것·보내기 전 선택표 전부)
+function custDialog(n) {
+  $('#layer').innerHTML = `<div class="ov"><div class="card"><h2 style="font-size:1.2rem;margin-bottom:12px">고객 고치기</h2>
+    <div class="muted">고객 이름</div><input id="c_name" value="${esc(n)}">
+    <div class="grid2" style="margin-top:14px"><button class="sub" data-a="close">취소</button><button class="rose" data-a="crename" data-n="${esc(n)}">이름 바꾸기</button></div>
+    <div style="text-align:center;margin-top:16px"><button class="sub sm" data-a="cdel" data-n="${esc(n)}">이 고객 지우기</button></div></div></div>`;
+  $('#c_name').select();
+}
+function openCust(n) { const c = custs().find(x => x.name === n); if (!c) return home(); if (c.sends.length) openRecip(c.sends[0].b.id, c.sends[0].r.key, 'cust'); else if (c.prep.length) openBoard(c.prep[0].id, 'prep'); else openTalk(c.name); }
+async function custDo(btn, msg, ...op) { // 서버에서 끝난 뒤 목록을 다시 읽음
+  flush(); btn.disabled = true; btn.textContent = '처리 중…'; if (!(await queue(...op))) { btn.disabled = false; return false; }
+  [MEM, TALKS] = await Promise.all([gas('list'), talks()]); $('#layer').innerHTML = ''; $('#talkf')?.remove(); toast(msg); return true;
+}
+function cTabs(n, on) {
+  const c = custs().find(c => c.name === n); if (!c?.sends.length) return '';
+  const t = tstage(n), p = c.main.reduce((a, x) => a + x.s.p, 0), all = c.main.reduce((a, x) => a + x.s.n, 0);
+  return `<div class="tabs">${[['pick', `고르는 중 ${p}/${all}`], ['talk', '정한 것' + (t.seal ? ' · 최종 확정' : t.ask ? ' · 답 기다리는 중' : '')]].map(([k, l]) => `<button class="${k === on ? 'on' : ''}" data-a="ctab" data-t="${k}" data-n="${esc(n)}">${l}</button>`).join('')}</div>`;
+}
+let talkFin = false; // 정한 것을 '최종본 받기'부터 열기
+function openTalk(n, fin) { flush(); if (!custs().some(c => c.name === n)) TALKS.push({ name: n, msgs: [] }); /* 새 고객: 목록에 바로 (기록은 정한 것 화면이 만듦) */ view = 'talk'; talkN = n; talkFin = !!fin; cur = null; curR = null; $('#talkf')?.remove(); draw(); scrollTo(0, 0); }
+function drawTalk() {
+  if ($('#talkf')?.dataset.n === talkN) return; // 20초 갱신 때 다시 안 불러옴 (정한 것 화면이 스스로 갱신)
+  $('#app').innerHTML = `<div class="top m-only"><button class="sub sm" data-a="home">← 고객</button></div>${cHead(talkN)}${cTabs(talkN, 'talk')}
+    <iframe id="talkf" title="정한 것" data-n="${esc(talkN)}" src="final.html?n=${encodeURIComponent(talkN)}${talkFin ? '&v=fin' : ''}"></iframe>`;
+  $('#layer').innerHTML = '';
+}
+addEventListener('message', e => { const f = $('#talkf'); if (!f || e.source !== f.contentWindow) return;
+  if (e.data.h) f.style.height = e.data.h + 'px'; if (e.data.top) scrollTo(0, 0);
+  if (e.data.talks) { TALKS = e.data.talks; side(); const t = $('#app .tabs'); if (t) t.outerHTML = cTabs(talkN, 'talk'); } }); // 정한 것에서 보내거나 지우면 목록·탭 글도 바로
+window.zoomImg = src => { $('#layer').innerHTML = `<div class="ov" data-a="close"><img class="zoom" src="${esc(src)}"></div>`; };
 
 // ═════════ 처음 설정 ═════════
 function setupScreen(msg) {
@@ -216,7 +325,7 @@ function setupScreen(msg) {
     <div class="muted" style="margin-bottom:12px">${esc(msg || '구글 Apps Script 배포 화면의 "웹 앱 URL"을 붙여넣으세요')}</div>
     <input id="api_in" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(API_URL)}">
     <button class="rose" style="width:100%;margin-top:10px" data-a="connect">연결</button></div>`;
-  $('#layer').innerHTML = '';
+  $('#layer').innerHTML = ''; side();
 }
 async function connect() {
   const t = $('#api_in').value.trim(), m = t.match(/https?:\/\/[^\s?#]+\/exec/);
@@ -224,48 +333,55 @@ async function connect() {
   API_URL = m[0]; try { localStorage.setItem('pick_api', API_URL); } catch {}
   await loadAdmin();
 }
+const talks = () => gas('tlist').then(r => r.talks, () => TALKS); // 정한 것 기록 (못 읽어도 선택표는 열림)
 async function loadAdmin() {
   $('#app').innerHTML = '<div class="card muted" style="text-align:center;margin-top:40px">불러오는 중…</div>';
-  try { MEM = await gas('list'); home(); } catch (e) { setupScreen('연결하지 못했어요: ' + e.message + ' · 배포 액세스가 "모든 사용자"인지 확인해 주세요'); }
+  try { [MEM, TALKS] = await Promise.all([gas('list'), talks()]); home(); } catch (e) { setupScreen('연결하지 못했어요: ' + e.message + ' · 배포 액세스가 "모든 사용자"인지 확인해 주세요'); }
 }
 
 // ═════════ 대표: 현황 ═════════
 function home() {
   view = 'home'; cur = null; curR = null;
-  const tpls = MEM.filter(b => b.tpl), places = [...new Set(tpls.map(b => b.place || '기타'))];
+  const tpls = MEM.filter(b => b.tpl), places = [...new Set(tpls.map(b => b.place || '기타'))], C = custs();
   const list = MEM.filter(b => !b.tpl).sort((a, b) => Math.max(b.createdAt || 0, ...b.recips.map(r => r.cAt || r.sentAt || 0)) - Math.max(a.createdAt || 0, ...a.recips.map(r => r.cAt || r.sentAt || 0)));
   $('#app').innerHTML = `
-    <div class="top"><div style="flex:1"><div class="kicker">최고집</div><h1>고객 선택 현황</h1></div><button class="rose" data-a="new">＋ 새 선택표</button></div>
+    <div class="top"><div style="flex:1"><div class="kicker">최고집</div><h1><span class="m-only">고객 선택 현황</span><span class="d-only">선택표 · 템플릿</span></h1></div><button class="rose m-only" data-a="new">＋ 새 선택표</button></div>
+    <div class="m-only"><div class="sec">고객 ${C.length}명</div><div class="cols">${C.map(c => { const [st, hot] = stage(c); return `<div class="card" data-a="cust" data-n="${esc(c.name)}" style="cursor:pointer">
+        <div style="display:flex;gap:6px;align-items:center"><b style="flex:1;font-size:1.15rem">${esc(c.name)}</b>${c.q ? `<span class="badge b-new">새 질문 ${c.q}</span>` : ''}</div><div class="muted${hot ? ' hot' : ''}">${st}</div>
+        ${c.main.map(x => `<div class="muted" style="margin-top:8px;display:flex;gap:8px"><span style="flex:1;min-width:0">${esc(x.b.title) || '(제목 없음)'}</span><b style="color:${x.s.done ? 'var(--green)' : 'var(--ink)'}">${x.s.done ? '다 골랐어요' : x.s.p + '/' + x.s.n}</b></div><div class="prog" style="margin-bottom:0"><i style="width:${x.s.n ? x.s.p / x.s.n * 100 : 0}%"></i></div>`).join('')}</div>`; }).join('')}</div>
+      <div class="sec">선택표</div></div>
     ${list.length ? '' : '<div class="card muted">아직 없어요. ‘＋ 새 선택표’로 시작하세요.</div>'}
-    ${list.map(b => { const q = b.recips.reduce((a, r) => a + newQ(r), 0);
+    <div class="cols">${list.map(b => { const q = b.recips.reduce((a, r) => a + newQ(r), 0);
       return `<div class="card" data-a="board" data-id="${b.id}" style="cursor:pointer">
         <div style="display:flex;gap:6px;align-items:center"><b style="flex:1;font-size:1.15rem">${esc(b.title) || '(제목 없음)'}</b>${q ? `<span class="badge b-new">새 질문 ${q}</span>` : ''}<button class="sub sm" data-a="edit" data-id="${b.id}">✎ 수정</button><button class="sub sm" data-a="delboard" data-id="${b.id}">삭제</button></div>
         <div class="muted">항목 ${b.items.length}개 · 사진 ${b.items.reduce((a, it) => a + it.opts.length, 0)}장</div>
         ${b.recips.length ? `<div class="chips">${b.recips.map(r => { const s = stat(b, r); return `<button class="rchip ${s.done ? 'done' : ''}" data-a="recip" data-id="${b.id}" data-k="${r.key}">${s.q ? '<span class="dot"></span>' : ''}${esc(r.name)} ${s.done ? '✓' : s.p + '/' + s.n}</button>`; }).join('')}</div>`
-          : '<div class="muted" style="margin-top:6px">아직 아무에게도 안 보냄</div>'}
-      </div>`; }).join('')}
+          : `<div class="muted" style="margin-top:6px">${custOf(b) ? esc(custOf(b)) + ' · 보내기 전' : '아직 아무에게도 안 보냄'}</div>`}
+      </div>`; }).join('')}</div>
     ${list.some(b => b.recips.length) ? '<div style="text-align:center"><span class="live">고객이 고르면 20초 안에 바뀌어요</span></div>' : ''}
     <div class="card" style="margin-top:18px"><div style="display:flex;align-items:center;gap:6px"><b style="flex:1;font-size:1.05rem">템플릿 · 장소별 기본 선택표</b><button class="sub sm" data-a="newtpl">＋ 템플릿</button></div>
       <div class="muted">자주 시공한 제품을 1순위로 미리 넣어 두면, 새 선택표를 여기서 시작해 고객마다 요구사항만 더하면 돼요</div>
       ${places.map(p => `<div style="margin-top:10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap"><b style="min-width:3rem">${esc(p)}</b>${tpls.filter(b => (b.place || '기타') === p).sort((x, y) => (x.grade || 'Z').localeCompare(y.grade || 'Z')).map(t => `<button class="rchip" data-a="board" data-id="${t.id}">${esc(t.grade ? t.grade + '안' : t.title)} · ${t.items.length}개</button>`).join('')}</div>`).join('')}</div>
-    <div style="text-align:center;margin-top:30px"><button class="sub sm" data-a="setup">서버 주소 바꾸기</button></div>`;
-  $('#layer').innerHTML = '';
+    <div class="m-only" style="text-align:center;margin-top:30px"><button class="sub sm" data-a="setup">서버 주소 바꾸기</button></div>`;
+  $('#layer').innerHTML = ''; side();
 }
-function newDialog(fromId) { // fromId: 이 템플릿을 미리 골라 둠
+function newDialog(fromId, name) { // fromId: 이 템플릿을 미리 골라 둠 · name: 이 고객 것으로
   const tpls = MEM.filter(b => b.tpl).sort((x, y) => ((x.place || '') + (x.grade || '')).localeCompare((y.place || '') + (y.grade || '')));
   $('#layer').innerHTML = `<div class="ov"><div class="card">
     <h2 style="font-size:1.2rem;margin-bottom:12px">새 선택표</h2>
-    <div class="muted">무엇을 고르나요? (고객 이름을 넣어도 좋아요)</div><input id="n_title" placeholder="예) 김종태 선생님 욕실">
+    <div class="muted">고객 이름</div><input id="n_cust" placeholder="예) 김종태 선생님" list="names" value="${esc(name || '')}"><datalist id="names">${allNames().map(n => `<option value="${esc(n)}">`).join('')}</datalist>
+    <div class="muted" style="margin-top:10px">무엇을 고르나요?</div><input id="n_title" placeholder="예) 욕실">
     ${tpls.length ? `<div class="muted" style="margin-top:10px">어디서 시작할까요?</div><div class="stack" style="gap:6px;margin-top:4px">
       <label class="pick"><input type="radio" name="from" value="" ${fromId ? '' : 'checked'}> 빈 선택표</label>
       ${tpls.map(t => `<label class="pick"><input type="radio" name="from" value="${t.id}" ${t.id === fromId ? 'checked' : ''}> <b>${esc(t.place || '기타')} ${esc(t.grade ? t.grade + '안' : '')}</b> <span class="muted">${esc(t.title)} · 항목 ${t.items.length}</span></label>`).join('')}</div>`
       : '<div class="muted" style="margin-top:6px">한 번 만들면 여러 고객에게 따로 보낼 수 있어요 · 템플릿을 만들어 두면 여기서 고를 수 있어요</div>'}
-    <div class="grid2" style="margin-top:14px"><button class="sub" data-a="close">취소</button><button class="rose" data-a="create">만들기</button></div></div></div>`;
-  $('#n_title').focus();
+    <div class="grid2" style="margin-top:14px"><button class="sub" data-a="close">취소</button><button class="rose" data-a="create">만들기</button></div>
+    <div style="text-align:center;margin-top:10px"><button class="sub sm" data-a="talkonly">선택표 없이 정한 것만 남기기</button></div></div></div>`;
+  $(name ? '#n_title' : '#n_cust').focus();
 }
 function create() {
   const fromId = document.querySelector('input[name="from"]:checked')?.value, t = fromId && MEM.find(b => b.id === fromId);
-  const b = { id: uid(), title: $('#n_title').value.trim() || (t ? t.title : '제품 선택'), intro: t ? t.intro : '', items: t ? cloneItems(t.items) : [blankItem()], createdAt: Date.now(), recips: [] };
+  const b = { id: uid(), cust: $('#n_cust').value.trim(), title: $('#n_title').value.trim() || (t ? t.place || t.title : '제품 선택'), intro: t ? t.intro : '', items: t ? cloneItems(t.items) : [blankItem()], createdAt: Date.now(), recips: [] };
   MEM.unshift(b); cur = b; saveBoard(true); openBoard(b.id, 'prep'); if (t) toast(`'${t.place} ${t.grade}안' 템플릿에서 시작했어요 · 이 고객에 맞게 고치세요`);
 }
 // 템플릿: 장소(욕실·주방…) + A·B·C안. 선택표와 같은 자료인데 tpl 표시만 붙음 (서버 변경 없음)
@@ -291,21 +407,23 @@ const blankItem = () => ({ id: uid(), name: '', opts: [] });
 
 // ═════════ 대표: 선택표 ═════════
 function openBoard(id, t) { cur = MEM.find(b => b.id === id); if (!cur) return home(); view = 'board'; tab = cur.tpl ? 'prep' : (t || (cur.recips.length ? 'recips' : 'prep')); draw(); scrollTo(0, 0); }
-function draw() { view === 'home' ? home() : view === 'recip' ? drawRecip() : tab === 'prep' ? drawPrep() : drawRecips(); }
+function draw() { view === 'home' ? home() : view === 'talk' ? drawTalk() : view === 'recip' ? drawRecip() : tab === 'prep' ? drawPrep() : drawRecips(); side(); }
 function boardHead() {
   const q = cur.recips.reduce((a, r) => a + newQ(r), 0);
-  return `<div class="top"><button class="sub sm" data-a="home">← 현황</button><div style="flex:1;min-width:0;font-weight:800">${cur.tpl ? '<span class="badge b-tpl">템플릿</span> ' : ''}${esc(cur.title)}</div><button class="sub sm" data-a="delboard" data-id="${cur.id}">삭제</button></div>
+  return `<div class="top"><button class="sub sm" data-a="home">← 현황</button><div style="flex:1;min-width:0;font-weight:800">${cur.tpl ? '<span class="badge b-tpl">템플릿</span> ' : ''}${custOf(cur) ? `<span class="muted">${esc(custOf(cur))} · </span>` : ''}${esc(cur.title)}</div><button class="sub sm" data-a="delboard" data-id="${cur.id}">삭제</button></div>
     ` + (cur.tpl ? '' : `<div class="tabs"><button class="${tab === 'prep' ? 'on' : ''}" data-a="tab" data-t="prep">① 사진 · 순위</button><button class="${tab === 'recips' ? 'on' : ''}" data-a="tab" data-t="recips">② 보낸 고객 ${cur.recips.length} ${q ? `<span class="badge b-new">${q}</span>` : ''}</button></div>`);
 }
 function drawPrep() {
   $('#app').innerHTML = boardHead() + `
-    <div class="card"><div class="muted">제목</div><input data-f="title" value="${esc(cur.title)}">
+    <div class="card">${cur.tpl ? '' : `<div class="muted">고객 이름</div><input data-f="cust" placeholder="예) 김종태 선생님" list="names" value="${esc(cur.cust)}" style="margin-bottom:8px"><datalist id="names">${allNames().map(n => `<option value="${esc(n)}">`).join('')}</datalist>`}<div class="muted">제목</div><input data-f="title" value="${esc(cur.title)}">
       <div class="muted" style="margin-top:8px">고객에게 한마디 (선택)</div><input data-f="intro" placeholder="예) 제가 직접 설치해 보고 고른 순서예요" value="${esc(cur.intro)}"></div>
+    <div class="card" data-bulk><div class="drop" data-a="bulk" style="margin:0"><b>📷 사진 한꺼번에 넣기</b>카톡·폰 사진 여러 장 → 사진마다 항목만 눌러서 나눠 담기</div>
+      <div class="muted d-only" style="margin-top:8px">💡 쇼핑몰·제조사 사이트는 창을 옆에 띄우고, 사진을 아래 항목 위로 끌어다 놓으면 제품명까지 들어가요</div></div>
     ${cur.items.map((it, i) => `<div class="card" data-item="${i}">
       <div class="ihead" style="--ic:${ic(i)}"><span class="num">${i + 1}</span><input data-f="name" data-i="${i}" placeholder="고를 것 (예: 변기)" value="${esc(it.name)}" style="font-weight:800;font-size:1.1rem"></div>
-      <div class="drop" data-a="add" data-i="${i}"><b>📷 사진 넣기</b>여러 장 한 번에 · 끌어오기 · ⌘V · 사진 주소 붙여넣기<br><small>넣은 순서대로 1·2·3순위가 붙어요</small>
+      <div class="drop" data-a="add" data-i="${i}"><b>📷 사진 넣기</b>여러 장 한 번에 · ⌘V · 쇼핑몰 사진을 여기로 끌어다 놓기<br><small>넣은 순서대로 1·2·3순위가 붙어요</small>
         <div style="margin-top:8px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap"><button class="sub sm" data-a="lib" data-i="${i}">📚 전에 쓴 제품</button><button class="sub sm" data-a="url" data-i="${i}">🔗 사진 주소로 넣기</button></div></div>
-      <div class="grid2">${it.opts.map((o, j) => `<div class="eopt ${o.rank ? 'r' + o.rank : ''}" data-i="${i}" data-o="${j}">
+      <div class="grid2 opts">${it.opts.map((o, j) => `<div class="eopt ${o.rank ? 'r' + o.rank : ''}" data-i="${i}" data-o="${j}">
         <button class="del" data-a="delopt">×</button>
         <div class="img" data-a="swap" style="background-image:url('${o.img}')" title="사진 바꾸기"></div>
         <div class="inst ${o.inst ? 'has' : ''}" data-a="inst" style="${o.inst ? `background-image:url('${o.inst}')` : ''}">${o.inst ? '<span>설치 사진 · 바꾸기</span>' : '＋ 설치 사진 (선택)<br><small>설치한 집 · LX 3D 캡처</small>'}</div>
@@ -332,10 +450,10 @@ function drawRecips() {
       <div class="mx" style="margin-top:8px"><table><tr><th>항목</th>${R.map(r => `<th><button data-a="recip" data-id="${cur.id}" data-k="${r.key}">${esc(r.name)}</button>${newQ(r) ? ' <span class="badge b-new">' + newQ(r) + '</span>' : ''}</th>`).join('')}</tr>
         ${cur.items.map((it, i) => `<tr><td><span class="tagc" style="--ic:${ic(i)}">${esc(it.name) || '(이름 없음)'}</span></td>${R.map(r => `<td>${cell(it, r)}</td>`).join('')}</tr>`).join('')}
         <tr><td><b>진행</b></td>${R.map(r => { const s = stat(cur, r); return `<td><b style="color:${s.done ? 'var(--green)' : 'var(--ink)'}">${s.p}/${s.n}</b></td>`; }).join('')}</tr></table></div></div>
-    ${R.map(r => { const s = stat(cur, r), last = (r.log || []).slice(-1)[0]; return `<div class="card" data-a="recip" data-id="${cur.id}" data-k="${r.key}" style="cursor:pointer">
+    <div class="cols">${R.map(r => { const s = stat(cur, r), last = (r.log || []).slice(-1)[0]; return `<div class="card" data-a="recip" data-id="${cur.id}" data-k="${r.key}" style="cursor:pointer">
       <div style="display:flex;gap:6px;align-items:center"><b style="flex:1;font-size:1.1rem">${esc(r.name)}</b>${s.q ? `<span class="badge b-new">새 질문 ${s.q}</span>` : ''}<span class="badge ${s.done ? 'b-done' : 'b-wait'}">${s.done ? '다 골랐어요' : s.p ? '고르는 중' : '아직 안 봄'}</span></div>
       <div class="prog"><i style="width:${s.n ? s.p / s.n * 100 : 0}%"></i></div>
-      <div class="muted">${s.p}/${s.n} 골랐어요${last ? ` · ${ago(last.at)} ${esc(last.text)}` : ` · ${ago(r.sentAt)} 보냄`}</div></div>`; }).join('')}`);
+      <div class="muted">${s.p}/${s.n} 골랐어요${last ? ` · ${ago(last.at)} ${esc(last.text)}` : ` · ${ago(r.sentAt)} 보냄`}</div></div>`; }).join('')}</div>`);
   $('#layer').innerHTML = `<div class="bar"><div class="in">${R.length ? '<button class="sub" data-a="copyall">취합 복사 + 이미지</button>' : ''}<button class="rose" data-a="send">＋ 고객에게 보내기</button></div></div>`;
   retryImgs($('#app'));
 }
@@ -349,10 +467,10 @@ function sendDialog() {
     <div class="grid2" style="margin-top:14px"><button class="sub" data-a="close">취소</button><button class="rose" data-a="mkrecip">링크 만들기</button></div></div></div>`;
   $('#r_name').focus();
 }
-function mkRecip() {
-  const name = $('#r_name').value.trim(); if (!name) return toast('고객 이름을 적어주세요');
+function mkRecip(given) { // given: 선택표에 적어 둔 고객 이름 (묻지 않고 바로)
+  const name = given || $('#r_name').value.trim(); if (!name) return toast('고객 이름을 적어주세요');
   const old = cur.recips.find(r => r.name === name); // 같은 이름이면 새 줄을 또 만들지 않고 그 링크를 다시 보여줌 (한 고객이 줄 세 개가 되던 문제)
-  if (old) { toast('이미 보낸 고객이에요 · 같은 링크를 다시 보여드려요 (다른 분이면 이름 뒤에 동·호수를 붙여 주세요)'); return shareDialog(old); }
+  if (old) { given || toast('이미 보낸 고객이에요 · 같은 링크를 다시 보여드려요 (다른 분이면 이름 뒤에 동·호수를 붙여 주세요)'); return shareDialog(old); }
   const r = { key: uid().slice(0, 8), name, sentAt: Date.now(), picks: {}, qa: {}, log: [], ordered: {} };
   cur.recips.push(r); saveBoard(true); queue('addRecip', cur.id, r.key, name);
   shareDialog(r);
@@ -367,7 +485,9 @@ function shareDialog(r) {
     if (s === 'share') try { await navigator.share({ title: cur.title, text, url }); } catch {}
     if (s === 'copy') { await navigator.clipboard.writeText(text + '\n' + url).then(() => toast('복사했어요. 카톡에 붙여넣으세요'), () => toast('링크 칸을 길게 눌러 복사해 주세요')); return; }
     if (s === 'open') window.open(url, '_blank');
-    $('#layer').onclick = null; view = 'board'; tab = 'recips'; draw();
+    $('#layer').onclick = null; if (view === 'recip') return draw(); // 고객 화면에서 다시 보낸 것: 그 자리 그대로
+    if (custOf(cur) === r.name) return openRecip(cur.id, r.key, 'cust'); // 보냈으면 그 고객 화면으로 (고르는 걸 여기서 봄)
+    view = 'board'; tab = 'recips'; draw();
   };
 }
 function copyAll() {
@@ -421,29 +541,34 @@ function imageDialog(blob, name) {
 }
 
 // ═════════ 대표: 고객 한 명 ═════════
-function openRecip(bid, key) {
-  cur = MEM.find(b => b.id === bid); if (!cur) return home(); curR = key; const r = recip(); if (!r) return openBoard(bid);
+function openRecip(bid, key, from) {
+  cur = MEM.find(b => b.id === bid); if (!cur) return home(); curR = key; if (from) recipFrom = from; const r = recip(); if (!r) return openBoard(bid);
   view = 'recip'; r.seenPrev = r.seenAt || 0; r.seenAt = Date.now(); queue('patchRecip', key, { seenAt: r.seenAt }); draw(); scrollTo(0, 0);
 }
 function drawRecip() {
   const r = recip(); if (!r) return openBoard(cur.id);
-  const s = stat(cur, r), seen = r.seenPrev || 0;
+  const s = stat(cur, r), seen = r.seenPrev || 0, byBoard = recipFrom === 'board', me = custs().find(c => c.name === r.name), sends = me?.sends || [], ts = tstage(r.name), [st, hot] = me ? stage(me) : [''];
+  // 다음 할 일 하나: 다 골랐으면 최종본, 보냈으면 기다림, 확정됐으면 확정 표시
+  const next = ts.call || ts.ask || ts.seal || hot ? `<div class="card" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><b style="flex:1;min-width:10rem" class="${hot ? 'hot' : ''}">${ts.seal && !ts.call && !ts.ask ? '✓ ' : ''}${st}</b><button class="${hot && !ts.call ? 'rose' : 'sub'}" data-a="${hot && !ts.call ? 'fin' : 'ctab'}" data-t="talk" data-n="${esc(r.name)}">${hot && !ts.call ? '최종본 받기' : '정한 것 보기'}</button></div>` : '';
   const total = cur.items.reduce((a, it) => a + (+pickOf(it, r)?.price || 0), 0);
   const thread = (k) => `<div class="qa">${qaOf(r, k).map(q => `<div class="bub ${q.who}"><small>${q.who === 'c' ? '고객' : '대표님'} · ${ago(q.at)}</small>${esc(q.text)}</div>`).join('')}
     <div class="ask"><input data-reply="${k}" placeholder="${qaOf(r, k).length ? '답하기' : '고객에게 먼저 한마디'}"><button class="sm" data-a="reply" data-k="${k}">보내기</button></div></div>`;
-  $('#app').innerHTML = `<div class="top"><button class="sub sm" data-a="back">← ${esc(cur.title)}</button></div>
-    <div class="card"><div style="display:flex;align-items:center"><b style="flex:1;font-size:1.2rem">${esc(r.name)}</b><span class="live">실시간</span></div>
+  $('#app').innerHTML = `<div class="top ${byBoard ? '' : 'm-only'}"><button class="sub sm" data-a="back">← ${byBoard ? esc(cur.title) : '고객'}</button></div>
+    ${cHead(r.name)}${cTabs(r.name, 'pick')}
+    <div class="chips" style="margin:-4px 0 12px">${sends.map(x => `<button class="rchip ${x.r.key === r.key ? 'on' : ''}" data-a="sw" data-id="${x.b.id}" data-k="${x.r.key}">${x.dup ? '다시 보낸 링크 · ' : ''}${esc(x.b.title) || '(제목 없음)'} ${frac(x.s)}</button>`).join('')}${(me?.prep || []).map(b => `<button class="rchip" data-a="edit" data-id="${b.id}">보내기 전 · ${esc(b.title) || '(제목 없음)'}</button>`).join('')}<button class="rchip" data-a="newfor" data-n="${esc(r.name)}">＋ 선택표 추가</button></div>
+    ${next}
+    <div class="card"><div style="display:flex;align-items:center;gap:8px"><b style="flex:1;min-width:0;font-size:1.15rem">${esc(cur.title)}</b><button class="sub sm" data-a="board" data-id="${cur.id}">선택표 열기</button></div>
       <div class="prog"><i style="width:${s.n ? s.p / s.n * 100 : 0}%"></i></div><b>${s.p}/${s.n} 골랐어요</b>
       <div class="log">${(r.log || []).slice(-4).reverse().map(l => `<div>· ${ago(l.at)} ${esc(l.text)}</div>`).join('') || `<div>${ago(r.sentAt)} 보냄 · 아직 안 골랐어요</div>`}</div></div>
-    ${cur.items.map((it, i) => { const o = pickOf(it, r), hasNew = qaOf(r, it.id).some(q => q.who === 'c' && q.at > seen);
+    <div class="cols">${cur.items.map((it, i) => { const o = pickOf(it, r), hasNew = qaOf(r, it.id).some(q => q.who === 'c' && q.at > seen);
       return `<div class="card ${hasNew ? 'newq' : ''}"><div class="srow">
         <div class="img" ${o?.img ? `data-a="zoom" data-src="${esc(o.img)}"` : ''} style="${o?.img ? `background-image:url('${o.img}')` : ''}"></div>
         <div><div class="tagc" style="--ic:${ic(i)}">${i + 1}. ${esc(it.name)}</div>${o ? `<div style="font-weight:800">${esc(label(o))}</div><div>${o.rank ? `<span class="rk rk${o.rank}">${o.rank}순위</span> ` : ''}<span class="muted">${won(o.price)}</span></div>` : '<div style="font-weight:700;color:var(--amber)">아직 안 고름</div>'}</div>
         ${o ? `<button class="ck ${(r.ordered || {})[it.id] ? 'on' : ''}" data-a="ord" data-k="${it.id}" title="발주함">✓</button>` : '<span></span>'}</div>
-        ${thread(it.id)}</div>`; }).join('')}
-    <div class="card"><b>기타 질문</b>${thread('_')}</div>
-    <div class="card" style="display:flex;justify-content:space-between;font-weight:800"><span>고른 것 합계</span><span>${won(total) || '0만원'}</span></div>
-    <div style="text-align:center"><button class="sub sm" data-a="delrecip">이 고객 빼기</button></div>`;
+        ${thread(it.id)}</div>`; }).join('')}</div>
+    <div class="cols"><div class="card"><b>기타 질문</b>${thread('_')}</div>
+    <div class="card" style="display:flex;justify-content:space-between;font-weight:800"><span>고른 것 합계</span><span>${won(total) || '0만원'}</span></div></div>
+    <div style="text-align:center"><button class="sub sm" data-a="delrecip">이 링크 빼기</button></div>`;
   $('#layer').innerHTML = `<div class="bar"><div class="in"><button class="sub" data-a="relink">링크 다시 보내기</button><button data-a="copyone">발주 목록 복사</button></div></div>`;
   retryImgs($('#app'));
 }
@@ -454,33 +579,66 @@ function copyOne() {
 
 // ═════════ 사진 ═════════
 async function upImg(f) { const d = await shrink(f); return gas('photo', d.split(',')[1], cur.title, 'image/jpeg'); }
-const pushOpt = (i, img) => { const it = cur.items[i], used = it.opts.map(o => o.rank), r = [1, 2, 3].find(x => !used.includes(x)) || 0; it.opts.push({ id: uid(), img, name: '', price: '', why: '', rank: r }); };
-async function addPhotos(i, files) {
+const pushOpt = (i, img, name = '') => { const it = cur.items[i], used = it.opts.map(o => o.rank), r = [1, 2, 3].find(x => !used.includes(x)) || 0; it.opts.push({ id: uid(), img, name, price: '', why: '', rank: r }); };
+async function addPhotos(i, files, names = []) { // names: 사진마다 미리 채울 제품명 (한꺼번에 넣기)
   files = [...files].filter(f => f.type.startsWith('image/')); if (!files.length) return toast('사진 파일만 넣을 수 있어요');
   let n = 0; toast(`사진 올리는 중 0/${files.length}`);
   for (const f of files) { let img; try { img = await upImg(f); } catch (e) { toast('사진을 못 올렸어요: ' + e.message); break; }
-    pushOpt(i, img); n++; toast(`사진 올리는 중 ${n}/${files.length}`); }
+    pushOpt(i, img, names[n]); n++; toast(`사진 올리는 중 ${n}/${files.length}`); }
   if (!n) return; saveBoard(); draw(); toast(`사진 ${n}장 넣었어요`);
 }
 // 인터넷 사진 주소: 짧게 쓰는 거라 저장하지 않고 주소 그대로 (쇼핑몰이 사진을 지우면 안 보일 수 있음)
 const isUrl = t => /^https?:\/\/\S+$/.test(String(t || '').trim());
-function addUrls(i, urls) {
+function addUrls(i, urls, name = '') {
   urls = urls.map(u => u.trim()).filter(isUrl); if (!urls.length) return toast('https:// 로 시작하는 사진 주소를 넣어 주세요');
-  urls.forEach(u => pushOpt(i, u)); saveBoard(); draw(); toast(`사진 ${urls.length}장 넣었어요`);
+  urls.forEach(u => pushOpt(i, u, urls.length === 1 ? name : '')); saveBoard(); draw(); toast(name && urls.length === 1 ? '사진과 제품명을 넣었어요 · 이름은 고칠 수 있어요' : `사진 ${urls.length}장 넣었어요`);
 }
+// 쇼핑몰 사진을 끌어오면 그 사진의 설명글(alt)을 제품명으로
+const altFrom = dt => { const m = (dt.getData('text/html') || '').match(/<img[^>]+alt="([^"]{2,80})"/i); return m ? Object.assign(document.createElement('textarea'), { innerHTML: m[1] }).value.trim() : ''; };
+
+// ═════════ 사진 한 묶음 → 항목별로 나눠 담기 ═════════
+let BULK = null; // { L: [{ f, u, i }], k }  i = 담을 항목 번호(-1 = 아직), k = 지금 보는 사진
+const iname = (it, i) => (it.name || '').trim() || `${i + 1}번`;
+// 손으로 붙인 파일 이름만 제품명으로 (카톡·폰·캡처가 붙인 이름은 버림)
+const fname = (f, it) => { const b = f.name.replace(/\.[^.]+$/, ''); return /[가-힣]/.test(b) && !/^(스크린샷|화면 ?캡처|KakaoTalk|Screenshot|IMG|photo)/i.test(b) ? b.replace((it.name || '').trim(), '').replace(/[_-]+/g, ' ').trim() : ''; };
+function bulkOpen(files) {
+  const L = [...files].filter(f => f.type.startsWith('image/')).map(f => ({ f, u: URL.createObjectURL(f), i: cur.items.findIndex(it => (it.name || '').trim().length > 1 && f.name.includes(it.name.trim())) })); // 파일 이름에 항목 이름이 있으면 미리 담음
+  if (!L.length) return toast('사진 파일만 넣을 수 있어요');
+  BULK = { L, k: Math.max(0, L.findIndex(x => x.i < 0)) }; bulkDraw();
+}
+function bulkDraw() {
+  const { L, k } = BULK, x = L[k], done = L.filter(y => y.i >= 0).length;
+  $('#layer').innerHTML = `<div class="ov"><div class="card bulk"><h2>사진 ${L.length}장 · 어느 항목인가요? <span class="hot">${done}/${L.length}</span></h2>
+    <div class="bbig" style="background-image:url('${x.u}')"></div>
+    <div class="chips">${cur.items.map((it, i) => `<button class="rchip ${x.i === i ? 'on' : ''}" data-a="bset" data-i="${i}">${esc(iname(it, i))}</button>`).join('')}<button class="rchip" data-a="bnew">＋ 새 항목</button></div>
+    <div class="bstrip">${L.map((y, j) => `<button class="${j === k ? 'on' : ''} ${y.i >= 0 ? 'ok' : ''}" data-a="bjump" data-k="${j}" style="background-image:url('${y.u}')" title="${y.i >= 0 ? esc(iname(cur.items[y.i], y.i)) : '아직'}"></button>`).join('')}</div>
+    <div class="muted" style="margin-top:6px">항목을 누르면 다음 사진으로 넘어가요 · 안 넣을 사진은 그냥 두세요</div>
+    <div class="grid2" style="margin-top:12px"><button class="sub" data-a="bclose">취소</button><button class="rose" data-a="bgo" ${done ? '' : 'disabled'}>${done}장 넣기</button></div></div></div>`;
+  $('.bstrip .on')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+function bulkSet(i) { const { L, k } = BULK, x = L[k]; x.i = x.i === i ? -1 : i;
+  if (x.i >= 0) { const n = L.findIndex((y, j) => j > k && y.i < 0), m = n < 0 ? L.findIndex(y => y.i < 0) : n; if (m >= 0) BULK.k = m; } bulkDraw(); }
+function bulkEnd() { BULK.L.forEach(x => URL.revokeObjectURL(x.u)); BULK = null; $('#layer').innerHTML = ''; draw(); }
+async function bulkGo() { const L = BULK.L.filter(x => x.i >= 0).map(x => ({ ...x })); bulkEnd();
+  for (const i of [...new Set(L.map(x => x.i))].sort((a, b) => a - b)) { const g = L.filter(x => x.i === i); await addPhotos(i, g.map(x => x.f), g.map(x => fname(x.f, cur.items[i]))); }
+  toast(`사진 ${L.length}장을 나눠 담았어요`); }
 const urlsFrom = dt => { const l = (dt.getData('text/uri-list') || '').split(/\r?\n/).filter(x => x && x[0] !== '#'), h = (dt.getData('text/html') || '').match(/<img[^>]+src="([^"]+)"/i);
   return h ? [h[1].replace(/&amp;/g, '&')] : l.length ? l : [dt.getData('text/plain')]; };
 let fileTarget = null, lastItem = 0;
 $('#file').onchange = async e => { const f = e.target.files; if (!f.length || !fileTarget) return;
+  if (fileTarget.bulk) return bulkOpen(f);
   if (fileTarget.swap == null) return addPhotos(fileTarget.i, f);
   try { toast('사진 올리는 중…'); cur.items[fileTarget.i].opts[fileTarget.swap][fileTarget.inst ? 'inst' : 'img'] = await upImg(f[0]); saveBoard(); draw(); toast('넣었어요'); } catch (e) { toast('사진을 못 올렸어요: ' + e.message); } };
 document.addEventListener('focusin', e => { const c = e.target.closest?.('[data-item]'); if (c) lastItem = +c.dataset.item; });
 document.addEventListener('paste', e => { if (view !== 'board' || tab !== 'prep') return; const i = Math.min(lastItem, cur.items.length - 1), f = [...e.clipboardData.files];
   if (f.some(x => x.type.startsWith('image/'))) { e.preventDefault(); return addPhotos(i, f); }
   const t = e.clipboardData.getData('text'); if (isUrl(t) && !document.activeElement?.matches('input,textarea')) { e.preventDefault(); addUrls(i, [t]); } });
-document.addEventListener('dragover', e => { e.preventDefault(); document.querySelectorAll('.drop.over').forEach(x => x.classList.remove('over')); e.target.closest?.('.drop')?.classList.add('over'); });
-document.addEventListener('drop', e => { e.preventDefault(); const d = e.target.closest?.('[data-item]'); if (!d || view !== 'board') return; document.querySelectorAll('.drop.over').forEach(x => x.classList.remove('over'));
-  e.dataTransfer.files.length ? addPhotos(+d.dataset.item, e.dataTransfer.files) : addUrls(+d.dataset.item, urlsFrom(e.dataTransfer)); });
+const unOver = () => document.querySelectorAll('.over').forEach(x => x.classList.remove('over'));
+document.addEventListener('dragover', e => { e.preventDefault(); unOver(); e.target.closest?.('[data-item],[data-bulk]')?.classList.add('over'); }); // 항목 카드 전체가 놓을 자리
+document.addEventListener('dragleave', e => { if (!e.relatedTarget) unOver(); });
+document.addEventListener('drop', e => { e.preventDefault(); unOver(); if (view !== 'board' || tab !== 'prep' || BULK) return; const d = e.target.closest?.('[data-item]'), dt = e.dataTransfer;
+  if (!d) return dt.files.length ? bulkOpen(dt.files) : 0; // 항목 밖에 놓은 사진 파일 = 한꺼번에 넣기
+  dt.files.length ? addPhotos(+d.dataset.item, dt.files, [altFrom(dt)]) : addUrls(+d.dataset.item, urlsFrom(dt), altFrom(dt)); });
 const grow = el => { el.style.height = 'auto'; el.style.height = el.scrollHeight + 2 + 'px'; };
 const growAll = () => document.querySelectorAll('textarea.ag').forEach(grow);
 window.addEventListener('resize', growAll);
@@ -488,19 +646,20 @@ document.addEventListener('input', e => { // 글자 입력: 다시 그리지 않
   if (e.target.classList?.contains('ag')) { e.target.value = e.target.value.replace(/\n/g, ' '); grow(e.target); }
   if (view !== 'board' || tab !== 'prep') return; const el = e.target, f = el.dataset.f; if (!f) return;
   const c = el.closest('.eopt'), i = +(c?.dataset.i ?? el.dataset.i);
-  if (f === 'title' || f === 'intro') cur[f] = el.value; else if (f === 'name') cur.items[i].name = el.value;
+  if (f === 'title' || f === 'intro' || f === 'cust') cur[f] = el.value; else if (f === 'name') cur.items[i].name = el.value;
   else { const o = cur.items[i].opts[+c.dataset.o]; if (f === 'oname') o.name = el.value; else if (f === 'price') o.price = el.value.replace(/[^\d.]/g, ''); else o.why = el.value; }
   saveBoard();
 });
 
 // ═════════ 고객 화면 ═════════
-let CB = null; // {title, intro, items, name, picks, qa}
+let CB = null; // {title, intro, items, name, picks, qa, sealed, locked}
+const LOCK_MSG = '최종 확정한 것이에요. 바꾸려면 대표님께 말씀해 주세요', isLocked = id => (CB.locked || []).includes(id);
 function customer(preview) {
   const b = CB, n = b.items.length, p = b.items.filter(it => pickOf(it, b)).length;
   const card = (it, i, { o, j }, big) => { const on = b.picks[it.id] === o.id; return `<div class="copt ${big ? 'big' : ''} ${on ? 'on' : ''} ${o.img ? '' : 'noimg'}" data-ci="${i}" data-cj="${j}">
     ${!o.img ? '' : o.inst && big ? `<div class="pair"><div class="img" style="background-image:url('${o.img}')"><span class="cap">제품</span></div><div class="img" style="background-image:url('${o.inst}')"><span class="cap">설치 모습</span></div></div>`
       : `<div class="img" style="background-image:url('${o.img}')">${o.inst ? `<span class="inset" style="background-image:url('${o.inst}')"></span>` : ''}</div>`}
-    ${o.rank ? `<span class="ribbon rk${o.rank}">${o.rank === 1 ? '👍 ' : ''}${o.rank}순위</span>` : ''}<span class="check">${on ? '✓ 골랐어요' : '누르면 선택'}</span>
+    ${o.rank ? `<span class="ribbon rk${o.rank}">${o.rank === 1 ? '👍 ' : ''}${o.rank}순위</span>` : ''}<span class="check">${on ? (isLocked(it.id) ? '✓ 확정했어요' : '✓ 골랐어요') : isLocked(it.id) ? '확정해서 못 바꿔요' : '누르면 선택'}</span>
     <div class="body">${o.name ? `<div class="nm">${esc(o.name)}</div>` : ''}${o.price !== '' && o.price != null ? `<div class="pr">${won(o.price)}</div>` : ''}
       ${o.why ? `<div class="say"><span class="who">대표</span><span>${esc(o.why)}</span></div>` : ''}</div></div>`; };
   const thread = k => `<div class="qa">${qaOf(b, k).map(q => `<div class="bub ${q.who}"><small>${q.who === 'c' ? '나' : '최고집 대표님'} · ${ago(q.at)}</small>${esc(q.text)}</div>`).join('')}
@@ -510,13 +669,14 @@ function customer(preview) {
     <div class="c-head"><div class="kicker">최고집</div><h1>${esc(b.title)}</h1><div style="opacity:.85">${esc(b.name)}</div>
       <div style="margin-top:10px;font-size:.95rem">${esc(b.intro) || '대표님이 직접 고른 순서예요.'}<br><b>사진을 누르면 바로 저장</b>되고, 궁금한 건 아래에 남겨주세요.</div>
       <div class="prog"><i style="width:${n ? p / n * 100 : 0}%"></i></div><div style="font-size:.9rem">${p}/${n} 골랐어요</div></div>
-    ${p === n && n ? '<div class="done-b">✓ 다 골라주셨어요! 대표님께 바로 전달됐어요.<br><small>바꾸고 싶으면 다른 사진을 누르세요.</small></div>' : ''}
+    ${b.sealed ? `<div class="done-b">✓ ${md(b.sealed)} 최종 확정했어요. 확정한 것은 여기서 바꿀 수 없어요.<br><small>바꾸고 싶으면 대표님께 말씀해 주세요.</small></div>`
+      : p === n && n ? '<div class="done-b">✓ 다 골라주셨어요! 대표님께 바로 전달됐어요.<br><small>바꾸고 싶으면 다른 사진을 누르세요.</small></div>' : ''}
     ${b.items.some(it => it.opts.some(o => o.rank === 1)) && p < n ? '<button class="sub" style="width:100%;margin-bottom:12px" data-a="all1">👍 남은 건 1순위로 고르기</button>' : ''}
-    ${b.items.map((it, i) => { const [first, ...rest] = ranked(it); const dn = !!pickOf(it, b); return `<div class="card ic" style="--ic:${ic(i)}">
-      <div class="ib ${dn ? 'done' : ''}"><span class="num">${dn ? '✓' : i + 1}</span><span class="t">${esc(it.name)}</span><span class="st">${dn ? '골랐어요' : '골라주세요'}</span></div>
+    ${b.items.map((it, i) => { const [first, ...rest] = ranked(it); const dn = !!pickOf(it, b), lk = isLocked(it.id); return `<div class="card ic ${lk ? 'lock' : ''}" style="--ic:${ic(i)}">
+      <div class="ib ${dn ? 'done' : ''}"><span class="num">${dn ? '✓' : i + 1}</span><span class="t">${esc(it.name)}</span><span class="st">${lk ? '확정' : dn ? '골랐어요' : '골라주세요'}</span></div>
       ${!first ? '<div class="muted">사진 준비 중이에요</div>' : first.o.rank === 1
-        ? `<div class="stack">${card(it, i, first, true)}${rest.length ? `<div class="grid2">${rest.map(x => card(it, i, x)).join('')}</div>` : ''}</div>`
-        : `<div class="grid2">${ranked(it).map(x => card(it, i, x)).join('')}</div>`}
+        ? `<div class="stack ${rest.length ? 'duo' : ''}">${card(it, i, first, true)}${rest.length ? `<div class="grid2">${rest.map(x => card(it, i, x)).join('')}</div>` : ''}</div>`
+        : `<div class="grid2 opts">${ranked(it).map(x => card(it, i, x)).join('')}</div>`}
       ${thread(it.id)}</div>`; }).join('')}
     <div class="card"><b>그 밖에 궁금한 점</b>${thread('_')}</div>`;
   $('#layer').innerHTML = preview ? '' : `<div class="bar"><div class="in" style="justify-content:center"><span class="live">누르는 순간 저장돼요 · ${p}/${n}</span></div></div>`;
@@ -539,7 +699,7 @@ function cWrite(mut, msg, op) { // 화면 먼저, 서버엔 그 동작만
 // ═════════ 버튼 ═════════
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-ci]');
-  if (c) { const it = CB.items[+c.dataset.ci], o = it.opts[+c.dataset.cj], nid = CB.picks[it.id] === o.id ? null : o.id;
+  if (c) { const it = CB.items[+c.dataset.ci], o = it.opts[+c.dataset.cj], nid = CB.picks[it.id] === o.id ? null : o.id; if (isLocked(it.id)) return toast(LOCK_MSG);
     return cWrite(b => { if (nid) b.picks[it.id] = nid; else delete b.picks[it.id]; }, '저장됐어요 ✓', ['cpick', CID, it.id, nid]); }
   const a = e.target.closest('[data-a]'); if (!a) return; const act = a.dataset.a, i = +a.dataset.i, k = a.dataset.k;
   const op = a.closest('.eopt'), oi = op ? +op.dataset.i : i, oj = op ? +op.dataset.o : 0;
@@ -548,11 +708,24 @@ document.addEventListener('click', e => {
   ({
     setup: () => setupScreen(), connect, new: () => newDialog(), newtpl: () => tplDialog(), astpl: () => tplDialog(cur), fromtpl: () => { flush(); newDialog(a.dataset.id); }, mktpl: () => mkTpl(a.dataset.src),
     grade: () => { a.parentElement.querySelectorAll('button').forEach(x => x.classList.remove('on1')); a.classList.add('on1'); }, close: () => { $('#layer').innerHTML = ''; draw(); }, create, home: () => { flush(); home(); },
-    board: () => openBoard(a.dataset.id), recip: () => { e.stopPropagation(); openRecip(a.dataset.id, k); },
+    board: () => openBoard(a.dataset.id), recip: () => { e.stopPropagation(); openRecip(a.dataset.id, k, 'board'); },
+    cust: () => openCust(a.dataset.n), sw: () => openRecip(a.dataset.id, k),
+    cedit: () => custDialog(a.dataset.n),
+    crename: async () => { const from = a.dataset.n, to = $('#c_name').value.trim(); if (!to) return toast('이름을 적어주세요'); if (to === from) { $('#layer').innerHTML = ''; return; }
+      if (allNames().includes(to)) return toast('같은 이름의 고객이 이미 있어요');
+      if (await custDo(a, '이름을 바꿨어요', 'crename', from, to)) openCust(to); },
+    cdel: async () => { const n = a.dataset.n, c = custs().find(x => x.name === n), ok = (TALKS.find(x => x.name === n)?.msgs || []).filter(m => m.okAt).length;
+      if (!confirm(`'${n}' 고객을 지울까요?\n\n${c?.sends.length ? `· 보낸 링크 ${c.sends.length}개가 열리지 않게 돼요\n` : ''}· 정한 것 기록${ok ? `(고객이 확인한 ${ok}개 포함)` : ''}이 목록에서 사라져요\n${c?.prep.length ? `· 보내기 전 선택표는 '선택표'에 남아요\n` : ''}\n지운 내용은 구글 시트 '지운 고객' 탭에 보관돼요.`)) return;
+      if (await custDo(a, '고객을 지웠어요', 'cdel', n)) home(); },
+    ctab: () => { const n = a.dataset.n, c = custs().find(x => x.name === n); if (a.dataset.t === 'talk') return openTalk(n); if (c?.sends.length) openRecip(c.sends[0].b.id, c.sends[0].r.key, 'cust'); },
+    newfor: () => newDialog(null, a.dataset.n), fin: () => openTalk(a.dataset.n, true),
+    talkonly: () => { const n = $('#n_cust').value.trim(); if (!n) return toast('고객 이름을 적어주세요'); $('#layer').innerHTML = ''; openTalk(n); },
     edit: () => openBoard(a.dataset.id, 'prep'),
     zoom: () => { if (a.dataset.src) $('#layer').innerHTML = `<div class="ov" data-a="close"><img class="zoom" src="${esc(a.dataset.src)}"></div>`; },
     tab: () => { flush(); tab = a.dataset.t; draw(); scrollTo(0, 0); },
     add: () => pick(true, { i }),
+    bulk: () => pick(true, { bulk: true }), bset: () => bulkSet(i), bjump: () => { BULK.k = +a.dataset.k; bulkDraw(); }, bclose: bulkEnd, bgo: bulkGo,
+    bnew: () => { const n = (prompt('새 항목 이름 (예: 변기)') || '').trim(); if (!n) return; cur.items.push({ ...blankItem(), name: n }); saveBoard(); bulkSet(cur.items.length - 1); },
     url: () => { e.stopPropagation(); lastItem = i; const t = prompt('사진 주소를 붙여넣으세요\n(사진에 오른쪽 클릭 → 이미지 주소 복사 · 폰은 사진 길게 눌러 복사)'); if (t) addUrls(i, t.split(/\s+/)); }, swap: () => pick(false, { i: oi, swap: oj }), inst: () => pick(false, { i: oi, swap: oj, inst: true }),
     rank: () => { const os = cur.items[oi].opts, o = os[oj], r = +a.dataset.r; if (o.rank === r) o.rank = 0; else { const other = os.find(x => x.rank === r); if (other) other.rank = o.rank || 0; o.rank = r; } re(); },
     delopt: () => { if (confirm('이 사진을 뺄까요?')) { cur.items[oi].opts.splice(oj, 1); re(); } },
@@ -566,9 +739,12 @@ document.addEventListener('click', e => {
     delboard: () => { const id = a.dataset.id || cur.id, b = MEM.find(x => x.id === id); if (!b) return;
       if (confirm(`'${b.title || '제목 없음'}' 선택표를 지울까요? 보낸 고객 링크도 모두 열리지 않게 됩니다.`)) { MEM = MEM.filter(x => x.id !== id); clearTimeout(saveT); dirty = false; queue('removeBoard', id); home(); } },
     preview: () => { CB = { title: cur.title, intro: cur.intro, items: cur.items, name: '고객 이름', picks: {}, qa: {} }; customer(true); scrollTo(0, 0); },
-    back: () => { if (view === 'recip') { view = 'board'; tab = 'recips'; } draw(); scrollTo(0, 0); },
-    send: sendDialog, mkrecip: mkRecip, copyall: copyAll, copyone: copyOne, relink: () => shareDialog(recip()),
-    delrecip: () => { const r = recip(); if (confirm(`'${r.name}' 고객을 뺄까요? 그 링크는 열리지 않게 됩니다.`)) { cur.recips = cur.recips.filter(x => x !== r); queue('removeRecip', r.key); view = 'board'; tab = 'recips'; draw(); } },
+    back: () => { if (view === 'recip') { if (recipFrom !== 'board') return home(); view = 'board'; tab = 'recips'; } draw(); scrollTo(0, 0); },
+    send: () => { if (tab !== 'prep' || !custOf(cur)) return sendDialog(); if (!cur.items.some(it => it.opts.length)) return toast('사진을 한 장 이상 넣어주세요'); flush(); mkRecip(custOf(cur)); }, mkrecip: () => mkRecip(), copyall: copyAll, copyone: copyOne, relink: () => shareDialog(recip()),
+    delrecip: () => { const r = recip(); if (!confirm(`'${r.name}'의 '${cur.title}' 링크를 뺄까요? 그 링크는 열리지 않게 됩니다.`)) return;
+      cur.recips = cur.recips.filter(x => x !== r); queue('removeRecip', r.key);
+      const left = recipFrom !== 'board' && custs().find(c => c.name === r.name); if (left) return openRecip(left.sends[0].b.id, left.sends[0].r.key);
+      if (recipFrom !== 'board') return home(); view = 'board'; tab = 'recips'; draw(); },
     ord: () => { const r = recip(); r.ordered = r.ordered || {}; const v = !r.ordered[k]; if (v) r.ordered[k] = true; else delete r.ordered[k]; queue('patchRecip', r.key, { ordered: { [k]: v } }); drawRecip(); },
     reply: () => { const inp = document.querySelector(`[data-reply="${k}"]`), t = inp.value.trim(); if (!t) return; const r = recip();
       r.qa = r.qa || {}; (r.qa[k] = r.qa[k] || []).push({ who: 'd', text: t, at: Date.now() }); r.seenAt = r.seenPrev = Date.now();
@@ -578,7 +754,7 @@ document.addEventListener('click', e => {
       cWrite(b => { b.qa = b.qa || {}; (b.qa[k] = b.qa[k] || []).push({ who: 'c', text: t, at: Date.now() }); }, '대표님께 전달됐어요', ['cask', CID, k === '_' ? null : k, t]); },
   })[act]?.();
 });
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { if (e.target.matches('[data-cask],[data-reply]')) e.target.nextElementSibling.click(); else if (e.target.id === 'api_in') connect(); else if (e.target.id === 'r_name') mkRecip(); else if (e.target.id === 'n_title') create(); else if (e.target.id === 't_place' || e.target.id === 't_title') document.querySelector('[data-a="mktpl"]')?.click(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { if (e.target.matches('[data-cask],[data-reply]')) e.target.nextElementSibling.click(); else if (e.target.id === 'api_in') connect(); else if (e.target.id === 'r_name') mkRecip(); else if (e.target.id === 'n_cust') $('#n_title').focus(); else if (e.target.id === 'n_title') create(); else if (e.target.id === 't_place' || e.target.id === 't_title') document.querySelector('[data-a="mktpl"]')?.click(); } });
 
 // ═════════ 20초마다 새로 확인 ═════════
 const typing = () => { const a = document.activeElement; return a && a.matches('input,textarea') && a.value && !a.readOnly; };
@@ -587,12 +763,12 @@ async function poll() {
   try {
     if (CID) { const v = await gas('cget', CID); if (!pending && !typing()) { CB = v; cRefresh(); } return; }
     if (view === 'setup') return;
-    const l = await gas('list'); if (pending || typing()) return;
+    const [l, tl] = await Promise.all([gas('list'), talks()]); if (pending || typing()) return; TALKS = tl;
     const keepSeen = {}; MEM.forEach(b => b.recips.forEach(r => keepSeen[r.key] = r.seenPrev));
     l.forEach(b => b.recips.forEach(r => { if (keepSeen[r.key] != null) r.seenPrev = keepSeen[r.key]; }));
     if (view === 'board' && tab === 'prep' && cur) { const f = l.find(b => b.id === cur.id); if (f) { cur.recips = f.recips; l[l.indexOf(f)] = cur; } MEM = l; return; } // 편집 중인 내용은 그대로
     MEM = l; if (cur) cur = MEM.find(b => b.id === cur.id) || null;
-    const y = scrollY; cur || view === 'home' ? draw() : home(); scrollTo(0, y);
+    const y = scrollY; cur || view === 'home' || view === 'talk' ? draw() : home(); scrollTo(0, y);
   } catch (e) { badge('연결 확인 중…'); setTimeout(() => badge(), 4000); }
 }
 setInterval(poll, 20000);
