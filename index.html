@@ -134,7 +134,10 @@ button.sm{min-height:2.2rem;padding:.3rem .7rem;font-size:.85rem;font-weight:600
 .sec{font-weight:800;color:var(--mute);font-size:.9rem;margin:18px 2px 8px}
 .rchip.on{background:var(--plum);color:#fff}
 #side,.d-only{display:none}
-.side-brand{padding:2px 10px 12px}.side-brand h2{font-size:1.3rem;margin-top:2px}
+.side-brand{padding:2px 10px 12px;display:flex;align-items:flex-end;gap:8px}.side-brand>div{flex:1}
+.hbtn{border:0;border-radius:999px;min-height:0;padding:.45rem .8rem;font-weight:800;font-size:.9rem;background:var(--plum-t);color:var(--plum);cursor:pointer;white-space:nowrap}
+.help{text-align:center}.help .hic{font-size:3.4rem;line-height:1.2;margin:6px 0}.help h2{font-size:1.3rem;margin-bottom:8px}.help p{font-size:1.05rem;line-height:1.65;min-height:6.6em;text-align:left;word-break:keep-all}
+.dots{display:flex;gap:6px;justify-content:center;margin:12px 0}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--rose);width:20px;border-radius:4px}.side-brand h2{font-size:1.3rem;margin-top:2px}
 #side .rose{width:100%;margin-bottom:10px}
 .nrow{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;color:var(--ink);border-radius:12px;padding:.5rem .6rem;min-height:0;font-weight:700}
 .nrow:hover{background:var(--bg)}.nrow.on{background:var(--plum-t)}
@@ -280,7 +283,7 @@ function stage(c) {
 function side() {
   const on = !CID && view !== 'setup'; document.body.classList.toggle('adm', on); if (!on) return;
   const C = custs(), at = view === 'recip' ? recip()?.name : view === 'talk' ? talkN : view === 'board' && cur && custOf(cur) || null, nb = MEM.filter(b => !b.tpl).length;
-  $('#side').innerHTML = `<div class="side-brand"><div class="kicker">최고집</div><h2>선택표</h2></div><button class="rose" data-a="new">＋ 새 선택표</button>
+  $('#side').innerHTML = `<div class="side-brand"><div><div class="kicker">최고집</div><h2>선택표</h2></div><button class="hbtn" data-a="help">❓ 사용법</button></div><button class="rose" data-a="new">＋ 새 선택표</button>
     <button class="nrow ${at == null ? 'on' : ''}" data-a="home"><span class="av">▤</span><span class="tx">선택표 · 템플릿<small>선택표 ${nb}개 · 템플릿 ${MEM.length - nb}개</small></span></button>
     <div class="sec">고객 ${C.length}명</div>${C.map(c => { const [st, hot] = stage(c); return `<button class="nrow ${c.name === at ? 'on' : ''}" data-a="cust" data-n="${esc(c.name)}"><span class="av">${esc([...c.name][0] || '?')}</span><span class="tx">${esc(c.name)}<small${hot ? ' class="hot"' : ''}>${st}</small></span>${c.q ? `<span class="badge b-new">${c.q}</span>` : ''}</button>`; }).join('') || '<div class="muted" style="padding:0 10px">‘＋ 새 선택표’에 고객 이름을 넣으면 여기에 생겨요</div>'}
     <div class="side-foot"><button class="sub sm" data-a="setup">서버 주소 바꾸기</button></div>`;
@@ -318,6 +321,21 @@ addEventListener('message', e => { const f = $('#talkf'); if (!f || e.source !==
   if (e.data.talks) { TALKS = e.data.talks; side(); const t = $('#app .tabs'); if (t) t.outerHTML = cTabs(talkN, 'talk'); } }); // 정한 것에서 보내거나 지우면 목록·탭 글도 바로
 window.zoomImg = src => { $('#layer').innerHTML = `<div class="ov" data-a="close"><img class="zoom" src="${esc(src)}"></div>`; };
 
+// ═════════ 사용법 (❓ 버튼 · 처음 한 번은 스스로 뜸) ═════════
+const HELP = [
+  ['➕', '새 선택표 만들기', '<b>＋ 새 선택표</b>를 누르고 고객 이름과 고를 곳(예: 욕실)을 적어요. 만들어 둔 템플릿이 있으면 골라서 시작해요.'],
+  ['📷', '사진 넣기', '쇼핑몰 사진은 항목 위로 <b>끌어다 놓기</b>(컴퓨터).<br>카톡·폰 사진은 <b>사진 한꺼번에 넣기</b>.<br>넣은 순서대로 1·2·3순위가 돼요.'],
+  ['💬', '고객에게 보내기', '<b>고객에게 보내기</b>를 누르고 카톡으로 링크를 보내요. 고객은 사진을 눌러서 고르기만 하면 돼요.'],
+  ['👀', '기다리기', '고객 이름 아래 한 줄이 지금 단계예요.<br><b class="hot">분홍 글씨</b>면 대표님 차례, 빨간 숫자는 고객의 새 질문이에요.'],
+  ['✅', '최종본 받기', '“다 골랐어요”가 뜨면 <b>최종본 받기</b>를 눌러 카톡으로 보내요. 고객이 확정하면 날짜가 남고, 그 뒤로는 고객이 바꿀 수 없어요.'],
+  ['💡', '알아두면 좋아요', '말로 정한 것 → 고객 화면 <b>정한 것</b> → ＋ 정한 것 추가<br>이름 바꾸기·고객 지우기 → <b>✎ 고치기</b><br>자주 쓰는 제품 → <b>＋ 템플릿</b>으로 미리 만들어 두기'],
+];
+let helpK = 0;
+function helpDraw(k = 0) { helpK = k; const [ic, t, d] = HELP[k], last = k === HELP.length - 1;
+  $('#layer').innerHTML = `<div class="ov"><div class="card help"><div class="muted">사용법 ${k + 1} / ${HELP.length}</div><div class="hic">${ic}</div><h2>${last ? '' : k + 1 + '. '}${t}</h2><p>${d}</p>
+    <div class="dots">${HELP.map((_, j) => `<i class="${j === k ? 'on' : ''}"></i>`).join('')}</div>
+    <div class="grid2"><button class="sub" data-a="${k ? 'hprev' : 'close'}">${k ? '← 이전' : '닫기'}</button><button class="rose" data-a="${last ? 'close' : 'hnext'}">${last ? '시작하기' : '다음 →'}</button></div></div></div>`; }
+
 // ═════════ 처음 설정 ═════════
 function setupScreen(msg) {
   view = 'setup';
@@ -336,7 +354,7 @@ async function connect() {
 const talks = () => gas('tlist').then(r => r.talks, () => TALKS); // 정한 것 기록 (못 읽어도 선택표는 열림)
 async function loadAdmin() {
   $('#app').innerHTML = '<div class="card muted" style="text-align:center;margin-top:40px">불러오는 중…</div>';
-  try { [MEM, TALKS] = await Promise.all([gas('list'), talks()]); home(); } catch (e) { setupScreen('연결하지 못했어요: ' + e.message + ' · 배포 액세스가 "모든 사용자"인지 확인해 주세요'); }
+  try { [MEM, TALKS] = await Promise.all([gas('list'), talks()]); home(); try { if (!localStorage.getItem('pick_help')) { localStorage.setItem('pick_help', '1'); helpDraw(); } } catch {} } catch (e) { setupScreen('연결하지 못했어요: ' + e.message + ' · 배포 액세스가 "모든 사용자"인지 확인해 주세요'); }
 }
 
 // ═════════ 대표: 현황 ═════════
@@ -345,7 +363,7 @@ function home() {
   const tpls = MEM.filter(b => b.tpl), places = [...new Set(tpls.map(b => b.place || '기타'))], C = custs();
   const list = MEM.filter(b => !b.tpl).sort((a, b) => Math.max(b.createdAt || 0, ...b.recips.map(r => r.cAt || r.sentAt || 0)) - Math.max(a.createdAt || 0, ...a.recips.map(r => r.cAt || r.sentAt || 0)));
   $('#app').innerHTML = `
-    <div class="top"><div style="flex:1"><div class="kicker">최고집</div><h1><span class="m-only">고객 선택 현황</span><span class="d-only">선택표 · 템플릿</span></h1></div><button class="rose m-only" data-a="new">＋ 새 선택표</button></div>
+    <div class="top"><div style="flex:1"><div class="kicker">최고집</div><h1><span class="m-only">고객 선택 현황</span><span class="d-only">선택표 · 템플릿</span></h1></div><button class="hbtn m-only" data-a="help">❓ 사용법</button><button class="rose m-only" data-a="new">＋ 새 선택표</button></div>
     <div class="m-only"><div class="sec">고객 ${C.length}명</div><div class="cols">${C.map(c => { const [st, hot] = stage(c); return `<div class="card" data-a="cust" data-n="${esc(c.name)}" style="cursor:pointer">
         <div style="display:flex;gap:6px;align-items:center"><b style="flex:1;font-size:1.15rem">${esc(c.name)}</b>${c.q ? `<span class="badge b-new">새 질문 ${c.q}</span>` : ''}</div><div class="muted${hot ? ' hot' : ''}">${st}</div>
         ${c.main.map(x => `<div class="muted" style="margin-top:8px;display:flex;gap:8px"><span style="flex:1;min-width:0">${esc(x.b.title) || '(제목 없음)'}</span><b style="color:${x.s.done ? 'var(--green)' : 'var(--ink)'}">${x.s.done ? '다 골랐어요' : x.s.p + '/' + x.s.n}</b></div><div class="prog" style="margin-bottom:0"><i style="width:${x.s.n ? x.s.p / x.s.n * 100 : 0}%"></i></div>`).join('')}</div>`; }).join('')}</div>
@@ -710,7 +728,7 @@ document.addEventListener('click', e => {
     grade: () => { a.parentElement.querySelectorAll('button').forEach(x => x.classList.remove('on1')); a.classList.add('on1'); }, close: () => { $('#layer').innerHTML = ''; draw(); }, create, home: () => { flush(); home(); },
     board: () => openBoard(a.dataset.id), recip: () => { e.stopPropagation(); openRecip(a.dataset.id, k, 'board'); },
     cust: () => openCust(a.dataset.n), sw: () => openRecip(a.dataset.id, k),
-    cedit: () => custDialog(a.dataset.n),
+    cedit: () => custDialog(a.dataset.n), help: () => helpDraw(), hnext: () => helpDraw(helpK + 1), hprev: () => helpDraw(helpK - 1),
     crename: async () => { const from = a.dataset.n, to = $('#c_name').value.trim(); if (!to) return toast('이름을 적어주세요'); if (to === from) { $('#layer').innerHTML = ''; return; }
       if (allNames().includes(to)) return toast('같은 이름의 고객이 이미 있어요');
       if (await custDo(a, '이름을 바꿨어요', 'crename', from, to)) openCust(to); },
