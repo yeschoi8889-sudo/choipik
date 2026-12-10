@@ -76,6 +76,7 @@ h1{font-size:34px;line-height:1.14;font-weight:700;letter-spacing:-.024em;margin
 .seal b{display:block;font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:10px}
 .seal span{display:block;font-size:17px;color:var(--sub);margin-top:2px}
 .seal .chip{margin-top:12px;font-size:15px}
+.cta.kk{background:#FEE500;color:#191600;margin-top:12px}.cta.kk span{opacity:.75}
 .sw{appearance:none;-webkit-appearance:none;flex:none;width:51px;height:31px;border-radius:16px;background:#E9E9EA;position:relative;cursor:pointer;transition:background .2s;margin:0}
 .sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.22);transition:transform .2s}
 .sw:checked{background:var(--green)}.sw:checked::after{transform:translateX(20px)}
@@ -153,6 +154,11 @@ function book(msgs) {
 }
 
 const pitem = p => one(p.item) || '사진';
+let PK = []; // 지금 보는 고객이 선택표에서 고른 것 (금액·바꾼 기록이 같이 옴)
+const pkOf = r => PK.find(p => pitem(p) === r.item && one(p.name) === r.cur.what);
+/** 선택표에서 다른 것을 골랐다가 바꿨으면 { from: 전에 고른 것, at: 바꾼 시각 } */
+const swapped = p => { const h = ((p && p.hist) || []).filter(x => x.name), last = h.pop(), prev = last && h.reverse().find(x => x.name !== last.name); return prev ? { from: prev.name, at: last.at } : null; };
+const man = n => n === '' || n == null || isNaN(n) ? '' : (+n).toLocaleString() + '만원';
 /** 선택표에서 고른 것 중 아직 확인 안 받은 것 (같은 항목·같은 내용을 이미 보냈거나 확인받았으면 뺌)
  *  ponytail: 항목 이름으로 맞춤. 선택표 두 개에 같은 이름 항목이 있으면 뒤 것이 '변경'으로 보임 → 그때는 항목 이름을 다르게 (예: 욕실 타일 · 현관 타일) */
 const fresh = (t, b) => t.picks.filter(p => !b.wait.some(m => m.item === pitem(p) && m.what === one(p.name)) && !b.list.some(r => r.item === pitem(p) && r.cur.what === one(p.name)));
@@ -185,9 +191,9 @@ function cell(m, { act = '', attrs = '', trail = '', sub = '', old = [] } = {}) 
   return `<${tag} class="cell"${act ? ` data-act="${act}" ${attrs}` : ''}>${lead(m)}<span class="tx"><b>${esc(m.item)}</b>${m.what ? `<span class="s">${esc(m.what)}</span>` : ''}${sub}${chips(m.note)}${old.map(o => `<span class="s was">${esc(o.what || o.item)} · ${day(o.okAt)}</span>`).join('')}</span><span class="x">${trail}</span></${tag}>`;
 }
 /** 확인된 것 한 줄. tap = 대표님 화면에서 눌러 바꾸기 */
-const rowHTML = (r, tap) => cell(r.cur, { old: r.old, act: tap ? 'chg' : '', attrs: `data-v="${esc(r.item)}"`, trail: (r.after ? `<span class="chip b">${r.old.length ? '변경' : '추가'} ${day(r.cur.okAt)}</span>` : I.ck) + (tap ? I.chev : '') });
+const rowHTML = (r, tap) => cell(r.cur, { sub: (w => w ? `<span class="s">${day(w.at)} 바꿈 · 전에는 ${esc(w.from)}</span>` : '')(swapped(pkOf(r))), old: r.old, act: tap ? 'chg' : '', attrs: `data-v="${esc(r.item)}"`, trail: (r.after ? `<span class="chip b">${r.old.length ? '변경' : '추가'} ${day(r.cur.okAt)}</span>` : I.ck) + (tap ? I.chev : '') });
 const picksHTML = (picks, owner) => picks.length ? `<p class="sec">선택표에서 고른 것 · 아직 확인 전</p>` + group(picks.map((p, i) => cell({ item: pitem(p), what: p.name, img: p.img }, owner ? { act: 'frompick', attrs: `data-i="${i}"`, trail: `<span class="chip b">확인 받기</span>` } : {}))) : '';
-const sealHTML = b => `<div class="seal">${I.done.replace(' class="draw"', '')}<b>최종 확정</b><span>${when(b.seal.okAt)}</span>${b.changed ? `<span class="chip b">그 뒤 바뀐 것 ${b.changed}개</span>` : ''}</div>`;
+const sealHTML = (b, owner) => `<div class="seal">${I.done.replace(' class="draw"', '')}<b>최종 확정</b><span>${b.seal.okBy ? esc(b.seal.okBy) + ' · ' : ''}${when(b.seal.okAt)}</span>${b.changed ? `<span class="chip b">그 뒤 바뀐 것 ${b.changed}개</span>` : ''}${owner ? `<span class="chip ${b.seal.toldAt ? '' : 'o'}">${b.seal.toldAt ? `고객이 카톡 알리기를 눌렀어요 · ${day(b.seal.toldAt)}` : '카톡 알리기 아직 안 눌렀어요'}</span>` : ''}</div>`;
 /** 고객에게 보이는 한 건 */
 function heroHTML(m, prev) {
   const src = pic(m);
@@ -209,7 +215,7 @@ const V = {
     const t = cur(), { b, fr, n, can } = finPlan(t), af = b.askFinal;
     return nav('home', '고객', `<button data-act="share" aria-label="링크 보내기">${I.share}</button>`)
       + `<p class="lead">${b.list.length || b.wait.length ? `확인됨 ${b.list.length}${b.wait.length ? ` · 기다리는 중 ${b.wait.length}` : ''}` : '정한 것을 하나씩 남겨 보세요'}</p>`
-      + (b.seal ? sealHTML(b) + '<p class="sec"></p>' : '')
+      + (b.seal ? sealHTML(b, true) + '<p class="sec"></p>' : '')
       + (af ? group([`<div class="cell"><span class="ic">📨</span><span class="tx"><b>최종본을 보냈어요</b><span class="s ${af.noAt ? 'r' : 'o'}">${af.noAt ? '고객님이 전화를 요청했어요' : '고객님 답을 기다리는 중'}</span></span><span class="x"><button class="link red" data-act="del" data-id="${esc(af.id)}">취소</button></span></div>`]) : '')
       + (can ? `<button class="cta" data-act="go" data-v="fin"><span class="tx"><b>${b.seal ? '최종본 다시 받기' : '최종본 받기'}</b><span>${fr.length ? `선택표에서 고른 것까지 ${n}개를` : `정한 것 ${n}개를`} 한 번에 확정받아요</span></span>${I.chev.replace('#C7C7CC', '#fff')}</button>` : '')
       + (b.wait.length ? `<p class="sec">기다리는 중</p>` + group(b.wait.map(m => cell(m, { sub: m.noAt ? `<span class="s r">전화 주세요</span>` : `<span class="s o">${day(m.at)} 보냄</span>`, trail: `<button class="link red" data-act="del" data-id="${esc(m.id)}">지우기</button>` }))) : '')
@@ -251,6 +257,23 @@ async function share() {
   try { await navigator.clipboard.writeText(text + '\n' + url); toast('링크를 복사했어요. 카톡에 붙여넣어 주세요'); } catch { prompt('이 주소를 복사해 카톡으로 보내 주세요', url); }
 }
 
+/** 고객이 자기 카톡으로 대표님께 보내는 확정 문구 (대표님이 고칠 수 없는 곳에 남는 기록) */
+function sealText(v) {
+  const b = book(v.msgs), s = b.seal; let sum = 0, d = 0, k = 0, kd = 0;
+  const lines = b.list.map(r => { const p = pkOf(r), w = swapped(p);
+    if (p && man(p.price)) { sum += +p.price; k++; if (man(p.base)) { d += p.price - p.base; kd++; } }
+    return `· ${r.item}: ${[...new Set([r.cur.what, p && man(p.price), r.cur.note].filter(Boolean))].join(' · ')}${w ? ` (전에는 ${w.from}, ${day(w.at)} 바꿈)` : ''}${r.after ? ` (확정 뒤 ${r.old.length ? '변경' : '추가'} ${day(r.cur.okAt)})` : ''}`; });
+  d = Math.round(d * 10) / 10;
+  return [`[최고집 확정] ${s.okBy || v.name}`, `${when(s.okAt)}에 최종 확정했습니다. 정한 것 ${b.list.length}가지:`, ...lines,
+    k ? `금액 적힌 ${k}가지 합계 ${man(sum)}${kd ? ` (${d > 0 ? `견적보다 +${man(d)}` : d < 0 ? `견적보다 −${man(-d)}` : '견적 그대로'})` : ''}` : '', '이대로 시공해 주세요.', `확정본: ${linkFor(KEY)}`].filter(Boolean).join('\n');
+}
+async function tell() {
+  const text = sealText(S.c), seal = book(S.c.msgs).seal;
+  try { if (navigator.share) await navigator.share({ text }); else { await navigator.clipboard.writeText(text); toast('복사했어요. 대표님 카톡방에 붙여넣어 주세요'); } }
+  catch (e) { if (e.name === 'AbortError') return; prompt('아래 글을 복사해 대표님 카톡방에 붙여넣어 주세요', text); }
+  S.c.msgs.find(m => m.id === seal.id).toldAt = Date.now(); render(); gas('ttold', KEY, seal.id).catch(() => {}); // 서버가 옛 버전이면 표시만 안 남음
+}
+
 // ---------- 고객 화면 ----------
 function custView() {
   const v = S.c; if (!v) return V.load();
@@ -262,10 +285,12 @@ function custView() {
   }
   if (af && (!af.noAt || S.peek === af.id)) { const all = book(v.msgs.map(x => todo.some(m => m.id === x.id) ? { ...x, okAt: Date.now() } : x)).list; // 답 안 한 것도 같이 보여 주고, 확정할 때 한꺼번에 확인됨
     return brand + `<h1>이대로<br>시공합니다</h1><p class="lead">정한 것 ${all.length}가지를 마지막으로 봐주세요</p>` + group(all.map(r => rowHTML(r)))
-    + `<p class="sec"></p>` + group([`<label class="cell"><span class="tx"><b>확인했어요</b><span class="s">확정한 뒤에 바꾸면 추가 비용과 일정이 생길 수 있어요</span></span><input type="checkbox" class="sw" id="agree"></label>`])
-    + dock(`<button class="pill" data-act="yes" data-id="${esc(af.id)}" id="okfin" disabled>확정하기</button><button class="link c" data-act="no" data-id="${esc(af.id)}">고칠 것이 있어요</button>`); }
+    + `<p class="sec">확인하는 분 이름</p><input class="field" id="okby" style="margin-top:0" placeholder="이름을 적어 주세요" autocomplete="name" enterkeyhint="done"><p class="fine">정한 것 ${all.length}가지를 확인했어요. 확정한 뒤에 바꾸면 추가 비용과 일정이 생길 수 있어요.</p>`
+    + dock(`<button class="pill" data-act="yes" data-id="${esc(af.id)}" id="okfin" disabled>이름을 적으면 확정할 수 있어요</button><button class="link c" data-act="no" data-id="${esc(af.id)}">고칠 것이 있어요</button>`); }
   const calls = b.wait.filter(x => x.noAt);
-  return brand + (b.seal ? sealHTML(b) : `<h1>정한 것</h1><p class="lead">${b.list.length ? `지금까지 ${b.list.length}가지를 정했어요` : '아직 정한 것이 없어요'}</p>`) + (S.thanks ? `<div class="thanks">확인 고맙습니다 🙏</div>` : '')
+  const tell = b.seal && !af ? b.seal.toldAt ? `<button class="link c" data-act="tell">카톡으로 다시 알리기</button>`
+    : `<button class="cta kk" data-act="tell"><span class="tx"><b>카톡으로 확정 알리기</b><span>대표님 카톡방에 확정 내용을 남겨요. 서로 같은 기록을 갖게 돼요</span></span>${I.chev.replace('#C7C7CC', '#191600')}</button>` : '';
+  return brand + (b.seal ? sealHTML(b) + tell : `<h1>정한 것</h1><p class="lead">${b.list.length ? `지금까지 ${b.list.length}가지를 정했어요` : '아직 정한 것이 없어요'}</p>`) + (S.thanks ? `<div class="thanks">확인 고맙습니다 🙏</div>` : '')
     + (af ? `<p class="sec"></p><button class="cta" data-act="peek" data-id="${esc(af.id)}"><span class="tx"><b>최종본 확인하기</b><span>정한 것을 한 번에 확정해요</span></span>${I.chev.replace('#C7C7CC', '#fff')}</button>` : '')
     + (todo.length ? `<p class="sec">아직 확인 안 하신 것 · 눌러서 봐주세요</p>` + group(todo.map(x => cell(x, { act: 'peek', attrs: `data-id="${esc(x.id)}"`, trail: I.chev }))) : '')
     + (calls.length ? `<p class="sec">전화 요청하신 것 · 대표님이 연락드릴게요</p>` + group(calls.map(x => cell(x, { act: 'peek', attrs: `data-id="${esc(x.id)}"`, trail: I.chev }))) : '')
@@ -275,6 +300,7 @@ function custView() {
 
 // ---------- 누르기 ----------
 function render(top) {
+  PK = (KEY ? S.c : cur())?.picks || [];
   app.innerHTML = `<div class="page${top ? ' in' : ''}">${KEY ? custView() : V[S.view]()}</div>`;
   app.classList.toggle('tall', !!app.querySelector('.dock .link'));
   if (top) KEY ? scrollTo(0, 0) : parent.postMessage({ top: 1 }, location.origin);
@@ -302,11 +328,11 @@ const ACT = {
     await loadOwner(); go('sent');
   },
   async del(el) { if (!confirm('지울까요?')) return; await gas('tdel', S.k, el.dataset.id); await loadOwner(); render(); },
-  share,
+  share, tell,
   async yes(el) { // 최종본이면 답 안 한 것부터 확인하고 맨 끝에 최종본 (확정 시각이 가장 뒤여야 '그 뒤 바뀐 것'이 안 됨)
-    const b = book(S.c.msgs), todo = b.askFinal && b.askFinal.id === el.dataset.id ? b.wait.filter(m => !m.noAt) : []; let n = 0;
+    const b = book(S.c.msgs), todo = b.askFinal && b.askFinal.id === el.dataset.id ? b.wait.filter(m => !m.noAt) : [], by = one(document.getElementById('okby')?.value); let n = 0;
     try { await each3(todo, async m => { await gas('tans', KEY, m.id, true); el.textContent = `확정하는 중 ${++n}/${todo.length}`; });
-      S.c = await gas('tans', KEY, el.dataset.id, true); } catch (err) { S.c = await gas('tget', KEY).catch(() => S.c); render(); throw err; }
+      S.c = await gas('tans', KEY, el.dataset.id, true, by); } catch (err) { S.c = await gas('tget', KEY).catch(() => S.c); render(); throw err; }
     S.peek = null; S.thanks = true; render(true);
   },
   async no(el) { S.c = await gas('tans', KEY, el.dataset.id, false); S.peek = null; S.thanks = false; render(true); toast('대표님이 전화드릴게요'); },
@@ -320,9 +346,9 @@ async function act(name, el) {
 }
 document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (el && !el.disabled) act(el.dataset.act, el); });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.target.dataset.enter) { e.target.blur(); act(e.target.dataset.enter, e.target); } });
-document.addEventListener('input', e => { const f = e.target.dataset.f; if (f && S.d) S.d[f] = e.target.value; });
+document.addEventListener('input', e => { const f = e.target.dataset.f; if (f && S.d) S.d[f] = e.target.value;
+  if (e.target.id === 'okby') { const n = one(e.target.value), b = document.getElementById('okfin'); b.disabled = n.length < 2; b.textContent = b.disabled ? '이름을 적으면 확정할 수 있어요' : `${n} 이름으로 확정하기`; } });
 document.addEventListener('change', async e => {
-  if (e.target.id === 'agree') document.getElementById('okfin').disabled = !e.target.checked;
   if (e.target.id === 'file' && e.target.files[0]) try { S.d.img = await shrink(e.target.files[0]); render(); } catch (err) { toast(err.message); }
 });
 if (Q.has('selftest')) { // final.html?selftest → 콘솔에 실패만 찍힘
@@ -332,6 +358,10 @@ if (Q.has('selftest')) { // final.html?selftest → 콘솔에 실패만 찍힘
   const t = { msgs: [{ id: 'a', at: 1, okAt: 2, text: '수전\nA' }, { id: 'w', at: 3, text: '변기\nX' }, { id: 'n', at: 4, noAt: 5, text: '거울\nN' }], picks: [{ item: '수전', name: 'A' }, { item: '수전 ', name: 'B' }, { item: '변기', name: 'X' }, { item: '타일', name: 'T' }] }, f = finPlan(t);
   console.assert(f.fr.map(p => p.name).join() === 'B,T' && f.n === 3 && f.w.length === 1 && f.can, '최종본: 고른 것 중 안 보낸 것만 새로, 전화 요청은 뺌');
   console.assert(!finPlan({ msgs: [{ id: 'a', at: 1, okAt: 2, text: '수전\nA' }, { id: 'f', at: 3, okAt: 4, text: FINAL }], picks: [{ item: '수전', name: 'A' }] }).can, '확정 뒤 바뀐 게 없으면 다시 안 받음');
+  console.assert(swapped({ hist: [{ name: 'A' }, { name: '' }, { name: 'B', at: 9 }] }).from === 'A' && !swapped({ hist: [{ name: 'A' }, { name: '' }, { name: 'A' }] }) && !swapped({}), '바꾼 기록: 다른 것을 골랐다가 바꾼 때만');
+  PK = [{ item: '수전', name: 'B', price: 36, base: 28, hist: [{ name: 'A', at: 1 }, { name: 'B', at: 864e5 * 400 }] }];
+  const tx = sealText({ name: '홍길동', msgs: [{ id: 'a', at: 1, okAt: 2, text: '수전\nB' }, { id: 'f', at: 3, okAt: 4, okBy: '홍 길동', text: FINAL }] });
+  console.assert(tx.includes('[최고집 확정] 홍 길동') && tx.includes('· 수전: B · 36만원 (전에는 A') && tx.includes('합계 36만원 (견적보다 +8만원)') && tx.includes('확정본: http'), '카톡 확정 문구: ' + tx);
   console.log('selftest 끝');
 }
 (async () => {
