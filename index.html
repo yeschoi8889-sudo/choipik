@@ -109,7 +109,7 @@ button.sm{min-height:2.2rem;padding:.3rem .7rem;font-size:.85rem;font-weight:600
 .ck.on{background:var(--green);border-color:var(--green);color:#fff}.ck.s2{background:var(--plum);border-color:var(--plum);font-size:.85rem;font-weight:800}
 .tk{width:2.1rem;height:2.1rem;min-height:0;padding:0;border-radius:8px;background:#fff;border:2px solid #cbbcc5;color:transparent;font-size:1.05rem;font-weight:800}.tk.on{background:var(--green);border-color:var(--green);color:#fff}
 .trk b.ok{color:var(--green);font-size:1.15rem}.mx.trk th:nth-child(n+5),.mx.trk td:nth-child(n+5){width:5.2rem}
-.trk .th{display:inline-block;vertical-align:middle;width:34px;height:34px;border-radius:8px;margin-right:6px;background:var(--amber-t) center/contain no-repeat;cursor:pointer}.trk td:nth-child(2){text-align:left;white-space:normal;min-width:10rem}
+.thn{display:flex;align-items:center;gap:9px}.trk .th{flex:none;width:54px;height:40px;border-radius:8px;background:var(--amber-t) center/contain no-repeat;cursor:pointer}.trk td:nth-child(2){text-align:left;white-space:normal;min-width:10rem}
 .mx.trk{margin:0}.mx.trk table{border:2px solid var(--plum);border-radius:12px;border-collapse:separate;border-spacing:0;overflow:hidden;font-size:.95rem}
 .mx.trk th,.mx.trk th:first-child{background:var(--plum);color:#fff;font-weight:800;padding:11px 10px;border-bottom:0}
 .mx.trk td{padding:10px;border-bottom:1px solid #d9cdd4}.mx.trk th+th,.mx.trk td+td{border-left:1px solid #d9cdd4}
@@ -129,7 +129,7 @@ button.sm{min-height:2.2rem;padding:.3rem .7rem;font-size:.85rem;font-weight:600
 .mx.trk.pt td:nth-child(2){text-align:center;white-space:nowrap;min-width:0}
 .mx.trk.pt th:nth-child(n+2),.mx.trk.pt td:nth-child(n+2){width:4.7rem}.mx.trk.pt th:nth-child(7),.mx.trk.pt td:nth-child(7){width:7.4rem}
 .psteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:8px;text-align:center}.psteps>div{background:var(--bg);border-radius:10px;padding:6px 2px}.psteps small{display:block;color:var(--mute);font-size:.74rem}
-.pfph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:12px}.pfph .img{aspect-ratio:4/3;border-radius:14px;background:#eee center/cover no-repeat;cursor:zoom-in}.pfph .img.big{grid-column:1/-1;aspect-ratio:16/10}
+.pfph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:12px}.pfph .img{aspect-ratio:4/3;border-radius:14px;background:#eee center/cover no-repeat;cursor:zoom-in}.pfph .img.big,.pfph .img:last-child:nth-child(even){grid-column:1/-1;aspect-ratio:16/10}
 .pfc{cursor:pointer}.pfc .img{background-size:cover}
 #sync{position:fixed;top:10px;right:10px;background:var(--plum);color:#fff;font-size:.78rem;font-weight:700;border-radius:999px;padding:.3rem .7rem;z-index:9}
 .live{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;color:var(--green);font-weight:700}.live:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);animation:p 1.6s infinite}
@@ -698,7 +698,7 @@ function openRecip(bid, key, from) {
 }
 function drawRecip() {
   const r = recip(); if (!r) return openBoard(cur.id);
-  const s = stat(cur, r), seen = r.seenPrev || 0, byBoard = recipFrom === 'board', me = custs().find(c => c.name === r.name), sends = me?.sends || [], ts = tstage(r.name), next = nextCard(r.name);
+  const s = stat(cur, r), seen = r.seenPrev || 0, byBoard = recipFrom === 'board', me = custs().find(c => c.name === r.name), sends = [...(me?.sends || [])].sort((x, y) => x.dup - y.dup || (x.b.createdAt || 0) - (y.b.createdAt || 0)), ts = tstage(r.name), next = nextCard(r.name);
   const total = cur.items.reduce((a, it) => a + (+pickOf(it, r)?.price || 0), 0), V = vs(cur, r), dd = cur.due ? dday(cur.due) : 0, od = r.ordered || {};
   const yes = on => on ? '<b class="ok">✓</b>' : '<span class="muted">·</span>', tk = (it, v, on) => `<button class="tk ${on ? 'on' : ''}" data-a="ord" data-k="${it.id}" data-v="${v}" title="${v === 2 ? '시공' : '발주'} 표시">✓</button>`;
   const thread = (k) => `<div class="qa">${qaOf(r, k).map(q => `<div class="bub ${q.who}"><small>${q.who === 'c' ? '고객' : '대표님'} · ${ago(q.at)}</small>${esc(q.text)}</div>`).join('')}
@@ -712,7 +712,7 @@ function drawRecip() {
       <div class="log">${(r.log || []).slice(-4).reverse().map(l => `<div>· ${ago(l.at)} ${esc(l.text)}</div>`).join('') || `<div>${ago(r.sentAt)} 보냄 · 아직 안 골랐어요</div>`}</div></div>
     <div class="card d-only"><b>진행 표</b> <span class="muted">발주·시공은 네모를 눌러 표시해요 (한 번 더 누르면 지워져요)</span>
       <div class="mx trk" style="margin-top:8px"><table><tr><th>항목</th><th>고른 것</th><th>금액</th><th>견적 대비</th><th>골랐어요</th><th>확정</th><th>발주</th><th>시공</th></tr>
-        ${cur.items.map((it, i) => { const o = pickOf(it, r); return `<tr><td><span class="tagc" style="--ic:${ic(i)}">${i + 1}. ${esc(it.name) || '(이름 없음)'}</span></td><td>${o ? `<span class="th" ${o.img ? `data-a="zoom" data-src="${esc(o.img)}" style="background-image:url('${o.img}')"` : ''}></span>${esc(label(o))}` : '<span class="muted">—</span>'}</td><td>${o ? won(o.price) || '—' : '—'}</td><td>${dtag(diff(it, o)) || '—'}</td><td>${yes(o)}</td><td>${yes(o && ts.seal && ((r.pat || {})[it.id] || 0) < ts.seal)}</td>${o ? `<td>${tk(it, 1, od[it.id])}</td><td>${tk(it, 2, od[it.id] === 2)}</td>` : '<td><span class="muted">·</span></td><td><span class="muted">·</span></td>'}</tr>`; }).join('')}
+        ${cur.items.map((it, i) => { const o = pickOf(it, r); return `<tr><td><span class="tagc" style="--ic:${ic(i)}">${i + 1}. ${esc(it.name) || '(이름 없음)'}</span></td><td>${o ? `<div class="thn"><span class="th" ${o.img ? `data-a="zoom" data-src="${esc(o.img)}" style="background-image:url('${o.img}')"` : ''}></span><span>${esc(label(o))}</span></div>` : '<span class="muted">—</span>'}</td><td>${o ? won(o.price) || '—' : '—'}</td><td>${dtag(diff(it, o)) || '—'}</td><td>${yes(o)}</td><td>${yes(o && ts.seal && ((r.pat || {})[it.id] || 0) < ts.seal)}</td>${o ? `<td>${tk(it, 1, od[it.id])}</td><td>${tk(it, 2, od[it.id] === 2)}</td>` : '<td><span class="muted">·</span></td><td><span class="muted">·</span></td>'}</tr>`; }).join('')}
         <tr><td><b>합계</b></td><td>${s.p}/${s.n} 골랐어요</td><td><b>${won(total) || '0만원'}</b></td><td>${V ? `<b style="color:var(--${V.d > 0 ? 'rose' : 'green'})">${vsTxt(V)}</b>` : '—'}</td><td>${s.p}</td><td>${cur.items.filter(it => pickOf(it, r) && ts.seal && ((r.pat || {})[it.id] || 0) < ts.seal).length}</td><td>${cur.items.filter(it => od[it.id]).length}</td><td>${cur.items.filter(it => od[it.id] === 2).length}</td></tr></table></div></div>
     <div class="cols">${cur.items.map((it, i) => { const o = pickOf(it, r), hasNew = qaOf(r, it.id).some(q => q.who === 'c' && q.at > seen);
       return `<div class="card ${hasNew ? 'newq' : ''}"><div class="srow">
