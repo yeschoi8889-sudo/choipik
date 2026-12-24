@@ -137,7 +137,20 @@ body.dragging .drop.slot,body.dragging .tray .drop{border-color:var(--rose)}body
 .mx.trk.pt td:nth-child(2){text-align:center;white-space:nowrap;min-width:0}
 .mx.trk.pt th:nth-child(n+2),.mx.trk.pt td:nth-child(n+2){width:4.7rem}.mx.trk.pt th:nth-child(7),.mx.trk.pt td:nth-child(7){width:7.4rem}
 .psteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:8px;text-align:center}.psteps>div{background:var(--bg);border-radius:10px;padding:6px 2px}.psteps small{display:block;color:var(--mute);font-size:.74rem}
-.pfph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:12px}.pfph .img{aspect-ratio:4/3;border-radius:14px;background:#eee center/cover no-repeat;cursor:zoom-in}.pfph .img.big,.pfph .img:last-child:nth-child(even){grid-column:1/-1;aspect-ratio:16/10}
+.pfin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;margin-top:8px}
+.pfwhy{margin-top:10px}.pfwhy summary{cursor:pointer;font-weight:700;color:var(--plum);padding:.3rem 0}
+.rph{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.rth{position:relative;flex:none;width:132px;height:99px;border-radius:10px;background:#f3f1f5 center/cover no-repeat;box-shadow:0 0 0 1px var(--line);cursor:grab}
+.rth.on,.rth.over{outline:3px solid var(--rose);outline-offset:1px}
+.rth .tag{position:absolute;left:6px;top:6px;background:var(--rose);color:#fff;font-size:.72rem;font-weight:800;border-radius:7px;padding:.1rem .45rem}
+.rth .fst{position:absolute;left:4px;bottom:4px;min-height:0;padding:.15rem .45rem;font-size:.7rem;font-weight:700;border-radius:7px;background:#000a}
+.rth .del{width:24px;height:24px;font-size:.85rem}
+.rph .radd{width:132px;height:99px;min-height:0;padding:6px}
+.rbf{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--bg)}.rbf.over{outline:3px dashed var(--rose);outline-offset:2px}.rbf .rth,.rbf .radd{width:104px;height:78px}.rbf .radd{background:#fff}
+.looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.look{display:grid;gap:4px;justify-items:center;align-content:start;text-align:center;background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:14px 8px;min-height:0}
+.look svg{width:78px;height:52px;color:var(--plum)}.look small{font-weight:500;color:var(--mute);font-size:.8rem;line-height:1.35}.look:disabled{opacity:.5;cursor:not-allowed}.look:not(:disabled):hover{border-color:var(--rose)}
+@media (max-width:600px){.pfin,.looks{grid-template-columns:minmax(0,1fr)}.look{grid-template-columns:auto minmax(0,1fr);justify-items:start;text-align:left;column-gap:12px}.look svg{grid-row:1/3;width:60px;height:40px}}
 .pfc{cursor:pointer}.pfc .img{background-size:cover}
 #sync{position:fixed;top:10px;right:10px;background:var(--plum);color:#fff;font-size:.78rem;font-weight:700;border-radius:999px;padding:.3rem .7rem;z-index:9}
 .live{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;color:var(--green);font-weight:700}.live:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);animation:p 1.6s infinite}
@@ -195,6 +208,75 @@ body.dragging .drop.slot,body.dragging .tray .drop{border-color:var(--rose)}body
   body.adm .bar{left:300px}
   body.adm .m-only{display:none}body.adm .d-only{display:revert}
 }
+/* ── 포트폴리오 공개 화면 (?p=) · 모양 셋: pfa 사진집 · pfb 전후 비교 · pfc 책자(A4 가로. 1u = 인쇄하면 1mm) ── */
+body.pfv{background:#fff}body.pfv .wrap{max-width:none;padding:0}
+.pftool{position:sticky;top:0;z-index:6;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 14px;background:#fff;border-bottom:1px solid var(--line)}.pftool i{flex:1}.pftool button{min-height:2.6rem;padding:.3rem .9rem}
+.seg{display:flex;gap:4px;background:var(--bg);border-radius:12px;padding:4px}.seg button{background:none;color:var(--mute)}.seg button.on{background:var(--plum);color:#fff}.seg button:disabled{opacity:.4;cursor:not-allowed}
+.pfo{--ink:#241820;--mid:#7b7077;--ln:#e9e4e6;--soft:#f7f5f4;--pad:clamp(20px,5.5vw,96px);--top:0px;background:#fff;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+.pftool+.pfo{--top:61px}
+.pfo img{display:block;width:100%;height:100%;object-fit:cover;background:var(--soft);cursor:zoom-in}
+.pfo figure{position:relative;overflow:hidden;min-width:0}
+.pfo h1,.pfo h2{font-weight:600;letter-spacing:-.035em;line-height:1.22}.pfo a{color:inherit;text-decoration:none}
+.pf-top{height:60px;padding:0 var(--pad);display:flex;align-items:center;gap:12px;font-size:15px;background:#fff}.pf-top b{font-size:18px;letter-spacing:-.03em}.pf-top span{color:var(--mid);flex:1}
+.pf-where{color:var(--mid);font-size:16px}
+.pf-cover{height:clamp(420px,48vw,78vh)}.pf-cover figure{height:100%}
+.pf-lead{padding:clamp(36px,5vw,76px) var(--pad) clamp(28px,4vw,60px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px clamp(32px,6vw,110px)}.pf-lead.one{grid-template-columns:minmax(0,1fr)}
+.pf-lead h1{font-size:clamp(34px,4.7vw,70px);margin:14px 0 22px}.pf-say{font-size:clamp(17px,1.35vw,20px);max-width:32em}
+.pfo dl{border-top:1px solid var(--ink);align-self:end}.pfo dl div{display:grid;grid-template-columns:104px minmax(0,1fr);padding:13px 0;border-bottom:1px solid var(--ln)}.pfo dt{color:var(--mid)}.pfo dd{font-weight:500}
+.pf-nav{position:sticky;top:var(--top);z-index:3;background:rgba(255,255,255,.96);border-block:1px solid var(--ln);padding:0 var(--pad);display:flex;gap:34px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.pf-nav::-webkit-scrollbar{display:none}.pf-nav a{padding:15px 0;color:var(--mid);font-weight:500}.pf-nav a:hover{color:var(--ink)}
+.pf-sp{padding:clamp(56px,7.5vw,120px) var(--pad) 0;scroll-margin-top:var(--top)}
+.pf-sp header{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:8px 32px;align-items:baseline;margin-bottom:clamp(20px,2.4vw,36px)}
+.pf-sp h2{font-size:clamp(26px,2.7vw,40px)}.pf-sp header p{font-size:clamp(16px,1.25vw,19px);max-width:36em}
+.pf-row{display:flex;gap:12px;max-width:calc(86vh*var(--s));margin:0 auto 12px}.pf-row figure{flex:var(--r) 1 0;aspect-ratio:var(--r)}
+.pf-mat{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 20px}
+.pf-mat figure{aspect-ratio:4/3;margin-bottom:12px;background:var(--soft)}.pf-mat img{object-fit:contain}.pf-mat figure.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}.pf-mat figure.two img+img{object-fit:cover}
+.pf-mat small{display:block;color:var(--mid);font-size:14px}.pf-mat b{font-weight:600}.pf-mat p{color:var(--mid);font-size:14px}
+.pf-foot{margin-top:clamp(72px,10vw,150px);padding:clamp(44px,6vw,84px) var(--pad);background:var(--soft)}.pf-foot h2{font-size:clamp(24px,2.6vw,36px)}.pf-foot p{color:var(--mid)}
+.pf-hero{padding:12px var(--pad) 0;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,4.5vw,76px);align-items:center}
+.pf-hero h1{font-size:clamp(30px,3.3vw,50px);margin:12px 0 clamp(20px,2.4vw,34px)}.pf-hero .pf-say{margin-bottom:clamp(20px,2.4vw,34px)}
+.pf-ba{position:relative;aspect-ratio:var(--r);overflow:hidden;--v:50;--x:calc(24px + (100% - 48px)*var(--v)/100)}
+.pf-ba img{position:absolute;inset:0}.pf-ba .bf{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.pf-ba i{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.pf-ba i::after{content:"‹  ›";white-space:pre;position:absolute;top:50%;left:50%;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--ink);transform:translate(-50%,-50%);display:grid;place-items:center;font:600 20px/1 sans-serif;box-shadow:0 2px 10px rgba(36,24,32,.25)}
+.pf-ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;border-radius:0;background:none;opacity:0;cursor:ew-resize;touch-action:pan-y;-webkit-appearance:none;appearance:none}
+.pf-ba input::-webkit-slider-thumb{-webkit-appearance:none;width:48px;height:100%}.pf-ba input:focus-visible+i::after{outline:3px solid var(--rose)}
+.pf-t{position:absolute;top:16px;left:16px;padding:5px 12px;background:#fff;color:var(--ink);font-size:14px;font-weight:600;line-height:1.4;pointer-events:none}.pf-t.a{background:var(--rose);color:#fff}.pf-ba .pf-t.a{left:auto;right:16px}
+.pf-tip{color:var(--mid);font-size:14px;margin-top:12px}.pf-tip b{color:var(--ink)}
+.pf-why{list-style:none;padding:0;border-top:1px solid var(--ink)}.pf-why li{display:grid;grid-template-columns:96px minmax(0,1fr);padding:17px 0;border-bottom:1px solid var(--ln)}.pf-why b{font-weight:500;color:var(--mid)}.pf-why .me b{color:var(--rose);font-weight:600}.pf-why .me p{font-weight:600}
+.pf-cmp{margin:clamp(64px,8vw,128px) var(--pad) 0;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:20px 32px}.pf-cmp h2{font-size:clamp(24px,2.4vw,36px);margin-bottom:12px}
+.pf-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}.pf-two figure{aspect-ratio:var(--r)}
+.pf-sum{margin:clamp(64px,8vw,128px) var(--pad) 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(32px,5vw,90px);align-items:start}.pf-sum h2{font-size:clamp(22px,2vw,30px);padding-bottom:16px;border-bottom:1px solid var(--ink)}.pf-sum ul{list-style:none;padding:0}.pf-sum li{padding:15px 0;border-bottom:1px solid var(--ln);font-weight:500}
+.pf-done{padding:clamp(64px,8vw,128px) var(--pad) 0}.pf-done h2{font-size:clamp(24px,2.4vw,36px);margin-bottom:clamp(20px,2.4vw,36px)}
+.pfc{--u:calc(100cqw/297);background:#eceaec;padding-bottom:28px}.pfc .pf-top{margin-bottom:20px}.pftool+.pfc{padding-top:20px}
+.pf-pg{position:relative;width:min(100% - 28px,1180px);margin:0 auto 18px;aspect-ratio:297/210;container-type:inline-size;background:#fff;overflow:hidden;box-shadow:0 2px 14px rgba(36,24,32,.13)}
+.pf-pg>*{font-size:calc(3.7*var(--u));line-height:1.55}
+.pf-pg>.pno,.pf-pg>.pf-run{position:absolute;bottom:calc(5.5*var(--u));font-size:calc(2.82*var(--u));color:var(--mid)}.pf-pg>.pno{right:calc(16*var(--u))}.pf-pg>.pf-run{left:calc(16*var(--u))}
+.pf-pg .in{position:absolute;inset:0;padding:calc(14*var(--u)) calc(16*var(--u)) 0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:calc(7*var(--u))}
+.pf-pg header{display:grid;grid-template-columns:calc(62*var(--u)) minmax(0,1fr);gap:calc(8*var(--u));align-items:baseline;min-height:calc(12*var(--u))}
+.pf-pg h2{font-size:calc(7.06*var(--u))}.pf-pg header p{font-size:calc(3.88*var(--u));display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.pf-fit{display:flex;justify-content:center;align-items:center;gap:calc(2.5*var(--u))}.pf-fit>div{display:flex;flex-direction:column;gap:calc(2.5*var(--u))}.pf-fit figure{aspect-ratio:var(--r)}
+.pf-pg.first{display:grid;grid-template-columns:104fr 193fr;grid-template-rows:minmax(0,1fr)}
+.pf-ct{display:flex;flex-direction:column;min-width:0;padding:calc(18*var(--u)) calc(12*var(--u)) calc(16*var(--u)) calc(16*var(--u))}
+.pf-ct .k{font-weight:600;font-size:calc(3.88*var(--u));margin-bottom:auto}.pf-ct h1{font-size:calc(8.82*var(--u));margin:calc(3*var(--u)) 0 calc(5*var(--u))}.pf-ct .pf-where,.pf-ct .pf-say{font-size:calc(3.7*var(--u))}
+.pf-ct dl{margin-top:calc(9*var(--u));align-self:stretch}.pf-ct dl div{grid-template-columns:calc(22*var(--u)) minmax(0,1fr);padding:calc(2.1*var(--u)) 0;font-size:calc(3.35*var(--u))}
+.pfc .pf-mat{grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(5*var(--u));align-content:start}.pfc .pf-mat figure{aspect-ratio:auto;height:calc(46*var(--u));margin-bottom:calc(2.2*var(--u))}
+.pfc .pf-mat small,.pfc .pf-mat p{font-size:calc(3*var(--u))}.pfc .pf-mat b{font-size:calc(3.7*var(--u))}.pfc .pf-mat p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.pfc .pf-why{align-self:center;margin-bottom:calc(14*var(--u))}.pfc .pf-why li{grid-template-columns:calc(44*var(--u)) minmax(0,1fr);padding:calc(8*var(--u)) 0;align-items:baseline}.pfc .pf-why b{font-size:calc(3.88*var(--u))}.pfc .pf-why p{font-size:calc(6.6*var(--u));line-height:1.4}
+.pfc .pf-t{top:calc(3*var(--u));left:calc(3*var(--u));padding:calc(1*var(--u)) calc(2.4*var(--u));font-size:calc(3*var(--u))}
+@media screen and (max-width:760px){
+  .pf-cover{height:auto;aspect-ratio:4/5}.pf-lead,.pf-sp header,.pf-hero,.pf-cmp,.pf-sum{grid-template-columns:minmax(0,1fr)}
+  .pf-nav{gap:24px}.pf-row{flex-direction:column;gap:6px;max-width:none;margin:0 calc(var(--pad)*-1) 6px}.pf-row figure{flex:none}
+  .pf-mat{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}
+  .pf-hero{padding:0;gap:0}.pf-hero .tx{padding:28px var(--pad) 0}.pf-tip{padding:0 var(--pad)}
+  .pf-cmp{margin-inline:0;gap:16px}.pf-cmp>div:first-child{padding:0 var(--pad)}.pf-two{gap:4px;margin-bottom:4px}.pf-two figure{aspect-ratio:.82}.pf-t{top:10px;left:10px;font-size:13px;padding:4px 9px}
+  .pf-done{padding-inline:0}.pf-done h2{padding:0 var(--pad)}.pf-done .pf-row{margin-inline:0}
+  .pftool{position:static}.pftool+.pfo{--top:0px}
+}
+@media print{
+  body.pfv{background:#fff!important}.noprint,body.pfv #side,body.pfv #layer,body.pfv #sync,body.pfv .toast{display:none!important}body.pfv .shell{display:block!important}
+  .pfo,.pfo *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pfc{padding:0!important;background:#fff}.pf-pg{width:297mm;height:210mm;aspect-ratio:auto;margin:0;box-shadow:none;break-after:page;break-inside:avoid}.pf-pg:last-child{break-after:auto}
+}
 </style>
 </head>
 <body>
@@ -210,8 +292,8 @@ const won = n => n === '' || n == null || isNaN(n) ? '' : (+n).toLocaleString() 
 const ago = t => { if (!t) return ''; const s = (Date.now() - t) / 1000; return s < 60 ? '방금' : s < 3600 ? Math.floor(s / 60) + '분 전' : s < 86400 ? Math.floor(s / 3600) + '시간 전' : new Date(t).toLocaleDateString('ko-KR', { month: 'numeric', day: 'numeric' }); };
 const uid = () => Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 10);
 function toast(m, ms = 2200) { document.querySelectorAll('.toast').forEach(t => t.remove()); const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.append(t); setTimeout(() => t.remove(), ms); }
-const shrink = file => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => { const im = new Image(); im.onerror = () => rej(new Error('못 여는 사진 형식이에요 (JPG·PNG로 바꿔 주세요)')); im.onload = () => {
-  const k = Math.min(1, 1000 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * k; c.height = im.height * k;
+const shrink = (file, max = 1000) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => { const im = new Image(); im.onerror = () => rej(new Error('못 여는 사진 형식이에요 (JPG·PNG로 바꿔 주세요)')); im.onload = () => {
+  const k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * k; c.height = im.height * k;
   const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); /* 투명 배경 제품 사진이 까맣게 되지 않게 흰 바탕 */ res(c.toDataURL('image/jpeg', .82)); }; im.src = r.result; }; r.readAsDataURL(file); });
 const IC = ['#D9487A', '#4F63D8', '#12968A', '#E07B12', '#8A55C9', '#2B8BD8', '#C7512B', '#B5458F', '#5C7A29'], ic = i => IC[i % IC.length];
 const ranked = it => it.opts.map((o, j) => ({ o, j })).sort((a, b) => (a.o.rank || 9) - (b.o.rank || 9));
@@ -282,7 +364,9 @@ function queue(fn, ...args) {
   return QQ;
 }
 function badge(t) { let el = $('#sync'); if (!el) { el = document.createElement('div'); el.id = 'sync'; document.body.append(el); } el.textContent = t || (pending ? '저장 중…' : ''); el.style.display = el.textContent ? '' : 'none'; }
-const boardOnly = b => { const c = JSON.parse(JSON.stringify(b)), ok = L => (L || []).filter(o => !/^blob:/.test(o.img)); delete c.recips; c.items.forEach(it => { it.opts = ok(it.opts); }); c.tray = ok(c.tray); if (!c.tray.length) delete c.tray; return c; }; // 아직 올리는 중인 사진(blob:)은 다 올라간 뒤 저장됨
+const boardOnly = b => { const c = JSON.parse(JSON.stringify(b)), ok = L => (L || []).filter(o => !/^blob:/.test(o.img)), shot = L => ok(L).map(o => ({ id: o.id, img: o.img, r: o.r })); delete c.recips; c.items.forEach(it => { it.opts = ok(it.opts); }); c.tray = ok(c.tray); if (!c.tray.length) delete c.tray;
+  if (c.rooms) { c.rooms.forEach(R => { R.photos = shot(R.photos); R.before = shot(R.before); }); c.photos = c.rooms.flatMap(R => R.photos.map(o => o.img)); } // 포트폴리오: photos = 예전 화면·서버도 읽는 완성 사진 한 줄. ponytail: 사진 한 장에 200자쯤 → 한 포트폴리오 150장쯤까지(시트 한 칸 4.9만 자). 더 필요하면 photos 를 빼거나 현장을 둘로
+  return c; }; // 아직 올리는 중인 사진(blob:)은 다 올라간 뒤 저장됨
 const saveB = b => queue('saveBoard', boardOnly(b)); // 편집 중(cur)이 아닌 선택표를 바로 저장 (공정 완료·메모·포트폴리오)
 let saveT = 0, dirty = false;
 const saveBoard = (now) => { dirty = true; clearTimeout(saveT); const b = cur, go = () => { dirty = false; return queue('saveBoard', boardOnly(b)); }; return now ? go() : (saveT = setTimeout(go, 600)); }; // 편집 중이던 선택표를 붙잡아 둠 (20초 갱신이 cur 를 바꿔도 수정이 안 사라짐)
@@ -341,7 +425,7 @@ const pnow = (x, t) => x.b.doneAt ? [`완료 ${md(x.b.doneAt)}`] : !x.r ? ['보�
   : x.od < x.p ? [`확정 · 발주할 것 ${x.p - x.od}개`] : x.ins < x.p ? [`발주 끝 · 시공 ${x.ins}/${x.p}`] : ['시공 끝 · 완료 네모를 눌러 주세요', 1];
 // 넓은 화면(대표님 컴퓨터)에서만 보이는 왼쪽 목록: 선택표·템플릿 + 고객
 function side() {
-  const on = !CID && !PID && view !== 'setup'; document.body.classList.toggle('adm', on); if (!on) return;
+  const on = !CID && !PID && view !== 'setup'; document.body.classList.toggle('adm', on); document.body.classList.remove('pfv'); if (!on) return;
   const C = custs(), at = view === 'recip' ? recip()?.name : view === 'talk' || view === 'proc' ? talkN : view === 'board' && cur && custOf(cur) || null, nb = MEM.filter(b => !b.tpl).length, np = MEM.filter(b => b.pf).length, pfon = view === 'board' && !!cur?.pf;
   $('#side').innerHTML = `<div class="side-brand"><div><div class="kicker">최고집</div><h2>선택표</h2></div><button class="hbtn" data-a="help">❓ 사용법</button></div><button class="rose" data-a="new">＋ 새 선택표</button>
     <button class="nrow ${at == null && !pfon ? 'on' : ''}" data-a="home"><span class="av">▤</span><span class="tx">선택표 · 템플릿<small>선택표 ${nb}개 · 템플릿 ${MEM.length - nb - np}개</small></span></button>
@@ -410,7 +494,8 @@ function drawProc() {
         <div style="display:flex;align-items:center;gap:8px;margin-top:10px"><span style="flex:1;font-weight:700">${money(x)}</span><span class="muted">완료</span>${tk(x)}</div>${reg(x)}</div>`).join('')}
       <div class="card" style="display:flex;justify-content:space-between;font-weight:800"><span>고른 것 합계</span><span>${mny(sum('sum'), vd)}</span></div></div>`
       : '<div class="card muted" style="text-align:center">아직 공정이 없어요.<br>아래 ‘＋ 공정 추가’로 욕실·주방처럼 고객이 고를 것을 만들어 주세요.</div>'}`;
-  $('#layer').innerHTML = `<div class="bar"><div class="in"><button class="rose" data-a="padd" data-n="${esc(n)}">＋ 공정 추가</button></div></div>`;
+  const pf = MEM.find(b => b.pf && custOf(b) === n); // 이 고객의 현장 포트폴리오 (공정 전체 = 한 집)
+  $('#layer').innerHTML = `<div class="bar"><div class="in">${!R.length ? '' : pf ? `<button class="sub" data-a="board" data-id="${pf.id}">현장 포트폴리오 보기</button>` : `<button class="sub" data-a="pfnew" data-n="${esc(n)}">현장 포트폴리오 만들기</button>`}<button class="rose" data-a="padd" data-n="${esc(n)}">＋ 공정 추가</button></div></div>`;
 }
 // 공정 고치기: 이름 · 메모 · 지우기 (사진·순위는 선택표 편집 화면에서)
 function procEdit(id) {
@@ -431,17 +516,18 @@ function procDialog(n) {
     <div class="muted" style="margin-top:10px">직접 적기 · 쉼표로 여러 개</div><input id="p_new" placeholder="예) 도배, 바닥, 조명">
     <div class="grid2" style="margin-top:14px"><button class="sub" data-a="close">취소</button><button class="rose" data-a="pmk" data-n="${esc(n)}">만들기</button></div></div></div>`;
 }
-// 완료한 공정 → 포트폴리오: 고객이 고른 것만 복사 (고객 이름 없음 · 가격은 공개 화면에 안 나감)
-function pfDialog(id, k) {
-  const b = MEM.find(x => x.id === id), r = b?.recips.find(x => x.key === k), n = r ? b.items.filter(it => pickOf(it, r)).length : 0;
-  if (!n) return toast('고객이 고른 것이 있어야 포트폴리오로 등록할 수 있어요');
-  $('#layer').innerHTML = `<div class="ov"><div class="card"><h2 style="font-size:1.2rem;margin-bottom:4px">포트폴리오로 등록</h2>
-    <div class="muted" style="margin-bottom:10px">고객이 고른 ${n}가지와 설치 사진이 들어가요 · 고객 이름과 가격은 공개 화면에 안 나와요</div>
-    <div class="muted">제목</div><input id="f_title" placeholder="예) 34평 아파트 욕실" value="${esc(b.title)}">
-    <div class="muted" style="margin-top:8px">한 줄 소개 (선택)</div><input id="f_intro" placeholder="예) 화이트 톤에 무광 수전으로 맞춘 욕실">
-    <div class="muted" style="margin-top:10px">완공 사진은 등록한 다음 화면에서 넣어요 · 사진에 얼굴·주소가 보이지 않는지, 고객이 공개해도 된다고 했는지 확인해 주세요</div>
-    <div class="grid2" style="margin-top:14px"><button class="sub" data-a="close">취소</button><button class="rose" data-a="pfmk" data-id="${id}" data-k="${k}">등록</button></div></div></div>`;
-  $('#f_title').select();
+// 포트폴리오 만들기 창. 공정 하나(id, k) · 고객의 현장 전체(n) · 사진만으로 새로(둘 다 없음). 고객이 고른 것만 자재로 복사 (고객 이름·가격은 공개 화면에 안 나감)
+const pfSrc = (id, k, n) => { const b = MEM.find(x => x.id === id), r = b?.recips.find(x => x.key === k), c = n && custs().find(x => x.name === n); return r ? [{ b, r }] : c ? procsOf(c).filter(x => x.r) : []; };
+function pfDialog(id, k, n) {
+  const S = pfSrc(id, k, n), cnt = S.reduce((a, x) => a + x.b.items.filter(it => pickOf(it, x.r)).length, 0);
+  if (id && !cnt) return toast('고객이 고른 것이 있어야 포트폴리오로 등록할 수 있어요');
+  $('#layer').innerHTML = `<div class="ov"><div class="card"><h2 style="font-size:1.2rem;margin-bottom:4px">${id ? '포트폴리오로 등록' : n ? '현장 포트폴리오 만들기' : '새 포트폴리오'}</h2>
+    <div class="muted" style="margin-bottom:10px">${cnt ? `고객이 고른 ${cnt}가지가 ‘들어간 자재’로 들어가요 · ` : ''}끝난 현장 사진을 넣으면 사진집 · 전후 비교 · 책자(PDF) 세 가지 모양으로 뽑을 수 있어요</div>
+    <div class="muted">제목</div><input id="f_title" placeholder="예) 죽전 50평 · 확장하지 않고 넓게 쓰는 집" value="${id ? esc(S[0].b.title) : ''}">
+    <div class="muted" style="margin-top:8px">한 줄 소개 (선택)</div><input id="f_intro" placeholder="예) 원래 가진 장점을 살리고, 사는 분께 맞춘 집">
+    <div class="muted" style="margin-top:10px">고객 이름과 가격은 공개 화면에 안 나와요 · 사진에 얼굴·주소가 보이지 않는지, 고객이 공개해도 된다고 했는지 확인해 주세요</div>
+    <div class="grid2" style="margin-top:14px"><button class="sub" data-a="close">취소</button><button class="rose" data-a="pfmk" data-id="${id || ''}" data-k="${k || ''}" data-n="${esc(n || '')}">${id ? '등록' : '만들기'}</button></div></div></div>`;
+  id ? $('#f_title').select() : $('#f_title').focus();
 }
 
 // ═════════ 사용법 (❓ 버튼 · 처음 한 번은 스스로 뜸) ═════════
@@ -452,6 +538,7 @@ const HELP = [
   ['👀', '기다리기', '고객 이름 아래 한 줄이 지금 단계예요.<br><b class="hot">분홍 글씨</b>면 대표님 차례, 빨간 숫자는 고객의 새 질문이에요.'],
   ['✅', '최종본 받기', '“다 골랐어요”가 뜨면 <b>최종본 받기</b>를 눌러 카톡으로 보내요. 고객이 확정하면 날짜가 남고, 그 뒤로는 고객이 바꿀 수 없어요.'],
   ['📋', '고객 화면 보기', '고객 이름을 누르면 탭 세 개가 나와요.<br><b>전체 진행</b> — 욕실·주방마다 어디까지 왔는지<br><b>고객이 고른 것</b> — 고른 사진 · 질문 · 발주 체크<br><b>확정 기록</b> — 확정한 최종본과 그 뒤 바뀐 것<br>끝난 공정은 <b>완료</b> 네모를 누르면 포트폴리오나 템플릿으로 등록할 수 있어요.'],
+  ['🏠', '끝난 현장 포트폴리오', '고객 화면 아래 <b>현장 포트폴리오 만들기</b>를 누르고, 끝난 현장 사진을 서랍에 넣어 <b>공간 칸</b>으로 끌어다 놓아요.<br><b>사진집 · 전후 비교 · 책자(PDF)</b> 세 가지 모양 중에 골라서 링크로 보내거나 PDF로 저장해요.'],
   ['💡', '알아두면 좋아요', '말로 정한 것 → 고객 화면 <b>확정 기록</b> → ＋ 정한 것 추가<br>이름 바꾸기·고객 지우기 → <b>✎ 고치기</b><br>자주 쓰는 제품 → <b>＋ 템플릿</b>으로 미리 만들어 두기'],
 ];
 let helpK = 0;
@@ -504,9 +591,9 @@ function home() {
     <div class="card" style="margin-top:18px"><div style="display:flex;align-items:center;gap:6px"><b style="flex:1;font-size:1.05rem">템플릿 · 장소별 기본 선택표</b><button class="sub sm" data-a="newtpl">＋ 템플릿</button></div>
       <div class="muted">자주 시공한 제품을 1순위로 미리 넣어 두면, 새 선택표를 여기서 시작해 고객마다 요구사항만 더하면 돼요</div>
       ${places.map(p => `<div style="margin-top:10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap"><b style="min-width:3rem">${esc(p)}</b>${tpls.filter(b => (b.place || '기타') === p).sort((x, y) => (x.grade || 'Z').localeCompare(y.grade || 'Z')).map(t => `<button class="rchip" data-a="board" data-id="${t.id}">${esc(t.grade ? t.grade + '안' : t.title)} · ${t.items.length}개</button>`).join('')}</div>`).join('')}</div>
-    <div class="card" id="pfsec"><b style="font-size:1.05rem">포트폴리오 · 시공 사례</b>
-      <div class="muted">끝난 공정을 고객 화면의 전체 진행 탭에서 ‘완료’로 표시하면 여기에 등록할 수 있어요 · 링크로 보여 주거나, 새 선택표를 여기서 시작해요</div>
-      ${pfs.length ? `<div class="grid2 opts" style="margin-top:10px">${pfs.map(p => `<div class="eopt pfc" data-a="board" data-id="${p.id}"><div class="img" style="background-image:url('${(p.photos || [])[0] || p.items[0]?.opts[0]?.img || ''}')"></div><div style="font-weight:800">${esc(p.title) || '(제목 없음)'}</div><div class="muted">제품 ${p.items.length}가지 · 완공 사진 ${(p.photos || []).length}장</div></div>`).join('')}</div>` : ''}</div>
+    <div class="card" id="pfsec"><div style="display:flex;align-items:center;gap:6px"><b style="flex:1;font-size:1.05rem">포트폴리오 · 시공 사례</b><button class="sub sm" data-a="pfnew">＋ 새 포트폴리오</button></div>
+      <div class="muted">끝난 현장 사진을 넣으면 사진집 · 전후 비교 · 책자(PDF) 세 가지 모양으로 뽑아요 · 고객 화면의 전체 진행 탭에서 만들면 고객이 고른 자재까지 들어가요</div>
+      ${pfs.length ? `<div class="grid2 opts" style="margin-top:10px">${pfs.map(p => { const ph = p.rooms ? p.rooms.flatMap(R => R.photos.map(o => o.img)) : p.photos || []; return `<div class="eopt pfc" data-a="board" data-id="${p.id}"><div class="img" style="background-image:url('${thumb(ph[0] || p.items[0]?.opts[0]?.img || '')}')"></div><div style="font-weight:800">${esc(p.title) || '(제목 없음)'}</div><div class="muted">${p.rooms ? `공간 ${p.rooms.length}곳 · ` : ''}사진 ${ph.length}장${p.items.length ? ` · 자재 ${p.items.length}가지` : ''}</div></div>`; }).join('')}</div>` : ''}</div>
     <div class="m-only" style="text-align:center;margin-top:30px"><button class="sub sm" data-a="setup">서버 주소 바꾸기</button></div>`;
   $('#layer').innerHTML = ''; side();
 }
@@ -555,7 +642,7 @@ function mkTpl(srcId) {
 const blankItem = () => ({ id: uid(), name: '', opts: [] });
 
 // ═════════ 대표: 선택표 ═════════
-function openBoard(id, t) { cur = MEM.find(b => b.id === id); if (!cur) return home(); view = 'board'; SEL = null; lastItem = cur.pf ? 0 : null; tab = cur.tpl ? 'prep' : (t || (cur.recips.length ? 'recips' : 'prep')); draw(); scrollTo(0, 0); }
+function openBoard(id, t) { cur = MEM.find(b => b.id === id); if (!cur) return home(); view = 'board'; SEL = null; lastItem = null; tab = cur.tpl ? 'prep' : (t || (cur.recips.length ? 'recips' : 'prep')); draw(); scrollTo(0, 0); }
 function draw() { view === 'home' ? home() : view === 'talk' ? drawTalk() : view === 'proc' ? drawProc() : view === 'recip' ? drawRecip() : tab === 'prep' ? drawPrep() : drawRecips(); side(); }
 function boardHead() {
   const q = cur.recips.reduce((a, r) => a + newQ(r), 0);
@@ -566,13 +653,40 @@ function boardHead() {
 const up = o => /^blob:/.test(o.img) ? 'up' : ''; // 아직 올리는 중 (흐리게)
 const PASTE = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘V' : 'Ctrl+V';
 function trayHTML() {
-  const T = cur.tray || [], n = cur.items.length; if (!T.some(o => o.id === SEL)) SEL = null;
+  const T = cur.tray || [], n = cur.items.length, pf = cur.pf, L = pf ? roomsOf(cur) : [], to = pf ? '공간' : '항목', tu = pf ? thumb : u => u; if (!T.some(o => o.id === SEL) && !(pf && findOpt(SEL))) SEL = null;
   return `<div class="card tray ${T.length ? 'has' : ''}" data-tray>${!T.length ? `<div class="drop" data-a="bulk" role="button" tabindex="0">
-      <span class="d-only"><b>📥 사진을 전부 여기로 끌어다 놓으세요</b>폴더 · 쇼핑몰 사진, 여러 장 한 번에 · 눌러서 고르거나 ${PASTE}로 붙여넣어도 돼요</span>
-      <span class="m-only"><b>📷 사진 한꺼번에 넣기</b>여러 장 고른 뒤 항목 이름을 누르면 그 항목으로 들어가요</span></div>`
-    : `<div class="thead"><b>📥 사진 서랍 ${T.length}장</b><span class="muted">${SEL ? '<b class="hot">이제 넣을 칸이나 항목 이름을 누르세요</b>' : '<span class="d-only">순위 칸으로 끌어다 놓으세요 · 사진을 누르고 칸을 눌러도 돼요</span><span class="m-only">사진을 누르고 → 항목 이름을 누르세요</span>'}</span><button class="sub sm" data-a="bulk">＋ 사진 더 넣기</button></div>
-      <div class="strip">${T.map(o => `<div class="th ${up(o)} ${SEL === o.id ? 'on' : ''}" draggable="true" role="button" tabindex="0" data-a="sel" data-oid="${o.id}" title="${esc(o.name || '칸으로 끌어다 놓으세요')}" style="background-image:url('${o.img}')"><button class="del" data-a="deltray" data-oid="${o.id}" title="빼기">×</button></div>`).join('')}</div>`}
-    <div class="chips jump">${cur.items.map((it, i) => `<button class="rchip ${it.opts.length ? 'done' : ''}" data-item="${i}" data-a="jump" data-i="${i}">${esc(iname(it, i))}${it.opts.length ? `<b>${it.opts.length}</b>` : ''}</button>`).join('')}<button class="rchip" data-item="${n}" data-a="jump" data-i="${n}">＋ 새 항목</button></div></div>`;
+      <span class="d-only"><b>📥 ${pf ? '끝난 현장 사진을' : '사진을'} 전부 여기로 끌어다 놓으세요</b>${pf ? '여러 장 한 번에' : '폴더 · 쇼핑몰 사진, 여러 장 한 번에'} · 눌러서 고르거나 ${PASTE}로 붙여넣어도 돼요</span>
+      <span class="m-only"><b>📷 사진 한꺼번에 넣기</b>여러 장 고른 뒤 ${to} 이름을 누르면 그 ${to}으로 들어가요</span></div>`
+    : `<div class="thead"><b>📥 사진 서랍 ${T.length}장</b><span class="muted">${SEL ? `<b class="hot">이제 넣을 칸이나 ${to} 이름을 누르세요</b>` : `<span class="d-only">${pf ? '공간' : '순위'} 칸으로 끌어다 놓으세요 · 사진을 누르고 칸을 눌러도 돼요</span><span class="m-only">사진을 누르고 → ${to} 이름을 누르세요</span>`}</span><button class="sub sm" data-a="bulk">＋ 사진 더 넣기</button></div>
+      <div class="strip">${T.map(o => `<div class="th ${up(o)} ${SEL === o.id ? 'on' : ''}" draggable="true" role="button" tabindex="0" data-a="sel" data-oid="${o.id}" title="${esc(o.name || '칸으로 끌어다 놓으세요')}" style="background-image:url('${tu(o.img)}')"><button class="del" data-a="deltray" data-oid="${o.id}" title="빼기">×</button></div>`).join('')}</div>`}
+    <div class="chips jump">${pf ? L.map((R, k) => `<button class="rchip ${R.photos.length ? 'done' : ''}" data-room="${k}" data-a="rjump" data-k="${k}">${esc(rname(R, k))}${R.photos.length ? `<b>${R.photos.length}</b>` : ''}</button>`).join('') + `<button class="rchip" data-room="${L.length}" data-a="radd">＋ 새 공간</button>`
+      : cur.items.map((it, i) => `<button class="rchip ${it.opts.length ? 'done' : ''}" data-item="${i}" data-a="jump" data-i="${i}">${esc(iname(it, i))}${it.opts.length ? `<b>${it.opts.length}</b>` : ''}</button>`).join('') + `<button class="rchip" data-item="${n}" data-a="jump" data-i="${n}">＋ 새 항목</button>`}</div></div>`;
+}
+// ── 현장 포트폴리오 만들기: 공간(rooms)마다 완성 사진 photos · 공사 전 사진 before. 사진 한 장 = { id, img, r(가로÷세로) } ──
+const ROOMS = ['거실', '주방', '욕실', '현관', '안방', '발코니'], newRoom = (name = '') => ({ id: uid(), name, say: '', photos: [], before: [] }), rname = (R, k) => (R.name || '').trim() || `공간 ${k + 1}`;
+const roomsOf = b => b.rooms || (b.rooms = [{ ...newRoom(), photos: (b.photos || []).map(u => ({ id: uid(), img: u })) }]); // 공간을 안 나눈 예전 포트폴리오는 한 공간으로
+const thumb = u => String(u).replace(/=s\d+$/, '=s400'); // 작은 그림은 작게 받기 (구글 드라이브 사진 주소)
+const ratio = o => { const im = new Image(); im.onload = () => { o.r = Math.round(im.naturalWidth / im.naturalHeight * 100) / 100; }; im.src = o.img; }; // 가로÷세로: 공개 화면이 사진을 자르지 않고 배치할 때 씀
+function pfRooms() {
+  const L = roomsOf(cur); L.forEach(R => [...R.photos, ...R.before].forEach(o => o.r || ratio(o)));
+  const th = (o, k, bf, j) => `<div class="rth ${up(o)} ${SEL === o.id ? 'on' : ''}" draggable="true" role="button" tabindex="0" data-a="sel" data-oid="${o.id}" data-at="${j}" style="background-image:url('${thumb(o.img)}')" title="끌어서 옮기기 · 다른 사진 위에 놓으면 그 앞으로 가요">${!bf && !j ? `<span class="tag">${k ? '큰 사진' : '표지'}</span>` : ''}<button class="del" data-a="rback" data-oid="${o.id}" title="서랍으로 빼기">×</button>${!bf && j ? `<button class="fst" data-a="rfirst" data-oid="${o.id}">맨 앞으로</button>` : ''}</div>`;
+  const add = (k, bf) => `<div class="drop slot radd" role="button" tabindex="0" data-a="rpick" data-k="${k}"${bf ? ' data-b="1"' : ''}><span class="d-only">${bf ? '공사 전 사진<br>여기로' : '사진을 여기로<br>끌어다 놓기'}</span><span class="m-only">＋ ${bf ? '공사 전' : '사진'}</span></div>`;
+  return L.map((R, k) => `<div class="card room" data-room="${k}">
+      <div class="ihead" style="--ic:var(--plum)"><span class="num">${k + 1}</span><input data-f="rname" data-k="${k}" placeholder="공간 이름 (예: 주방)" value="${esc(R.name)}" style="font-weight:800;font-size:1.1rem"></div>
+      <input data-f="rsay" data-k="${k}" placeholder="한 줄 설명 (선택) · 예) 요리를 많이 하는 집이라 후드는 벽에 두었습니다" value="${esc(R.say)}">
+      <div class="rph">${R.photos.map((o, j) => th(o, k, 0, j)).join('')}${add(k, 0)}</div>
+      <div class="rbf" data-bf><b>공사 전 사진</b> <span class="muted">있으면 넣으세요 · 같은 순서의 완성 사진과 짝이 돼서 전후 비교에 나와요</span><div class="rph">${R.before.map((o, j) => th(o, k, 1, j)).join('')}${add(k, 1)}</div></div>
+      <div class="irow"><span><button class="sub sm" data-a="rup" data-k="${k}">↑</button><button class="sub sm" data-a="rdn" data-k="${k}">↓</button><button class="sub sm" data-a="rdel" data-k="${k}">공간 삭제</button></span></div>
+    </div>`).join('') + `<div class="card"><b>＋ 공간 추가</b> <span class="muted">이름을 누르면 칸이 생겨요</span><div class="chips">${ROOMS.filter(x => !L.some(R => R.name === x)).map(x => `<button class="rchip" data-a="radd" data-n="${x}">${x}</button>`).join('')}<button class="rchip" data-a="radd">＋ 직접 적기</button></div></div>`;
+}
+const LOOK_PIC = { a: '<rect x="2" y="2" width="56" height="20" rx="2"/><rect x="2" y="25" width="27" height="13" rx="2"/><rect x="31" y="25" width="27" height="13" rx="2"/>',
+  b: '<rect x="2" y="4" width="27" height="32" rx="2" opacity=".35"/><rect x="31" y="4" width="27" height="32" rx="2"/><circle cx="30" cy="20" r="6" fill="#fff" stroke="currentColor" stroke-width="2"/>',
+  c: '<rect x="9" y="8" width="48" height="30" rx="2" opacity=".35"/><rect x="3" y="2" width="48" height="30" rx="2"/><rect x="7" y="6" width="14" height="22" fill="#fff"/>' };
+function pfLooks() { // 같은 사진으로 모양 셋 — 눌러서 보고, 보는 화면에서 링크 보내기 · PDF로 저장
+  const ba = roomsOf(cur).some(R => R.before.length && R.photos.length), T = { a: ['① 사진집', '공간별 큰 사진 · 링크로 보내요'], b: ['② 전후 비교', ba ? '밀어서 보는 공사 전·후 · 링크로 보내요' : '공사 전 사진을 넣으면 쓸 수 있어요'], c: ['③ 책자 (PDF)', 'A4 가로 · PDF로 저장해서 내요'] };
+  return `<div class="sec">④ 모양 골라서 뽑기</div><div class="card"><span class="muted">같은 사진으로 세 가지 모양이 나와요 · 눌러서 보고, 마음에 드는 모양을 링크로 보내거나 PDF로 저장하세요</span>
+    <div class="looks">${Object.keys(T).map(v => `<button class="look" data-a="pfview" data-v="${v}"${v === 'b' && !ba ? ' disabled' : ''}><svg viewBox="0 0 60 40" fill="currentColor" aria-hidden="true">${LOOK_PIC[v]}</svg><b>${T[v][0]}</b><small>${T[v][1]}</small></button>`).join('')}</div>
+    <div class="muted" style="margin-top:10px">책자는 컴퓨터·인쇄용이에요 · 폰으로 보낼 때는 사진집이나 전후 비교가 보기 편해요</div></div>`;
 }
 // 순위 칸: 빈 칸이면 놓을 자리, 사진이 있으면 제품 카드
 const slotBox = (i, r) => `<div class="drop slot" role="button" tabindex="0" data-a="add" data-i="${i}" data-r="${r}">${r ? `<span class="rk rk${r}">${r}순위</span>` : ''}<span class="d-only">사진을 여기로<br>끌어다 놓기</span><span class="m-only">＋ 사진</span></div>`;
@@ -587,26 +701,25 @@ const optCard = (o, i, j) => `<div class="eopt slot ${o.rank ? 'r' + o.rank : ''
       </div>`;
 function drawPrep() {
   const S0 = $('.strip'), J0 = $('.jump'), at = [S0?.scrollLeft, S0?.scrollTop, J0?.scrollLeft]; // 다시 그려도 서랍은 보던 자리 그대로
-  // 맨 위 카드: 선택표·템플릿 = 사진 서랍 / 포트폴리오 = 완공 사진
-  const top2 = cur.pf ? `<div class="card" data-tray><b>완공 사진</b> <span class="muted">공개 화면 맨 위에 크게 보여요 · 첫 장이 대표 사진이에요</span>
-      ${(cur.photos || []).length ? `<div class="grid2 opts" style="margin-top:10px">${cur.photos.map((u, j) => `<div class="eopt"><button class="del" data-a="delph" data-i="${j}">×</button><div class="img" data-a="zoom" data-src="${esc(u)}" style="background-image:url('${u}')"></div></div>`).join('')}</div>` : ''}
-      <div class="drop" data-a="addph" style="margin:10px 0 0"><b>📷 완공 사진 넣기</b>여러 장 한 번에 · 여기로 끌어다 놓아도 돼요</div></div>` : trayHTML();
-  $('#app').innerHTML = boardHead() + `
-    <div class="card">${cur.tpl ? '' : `<div class="muted">고객 이름</div><input data-f="cust" placeholder="예) 김종태 선생님" list="names" value="${esc(cur.cust)}" style="margin-bottom:8px"><datalist id="names">${allNames().map(n => `<option value="${esc(n)}">`).join('')}</datalist>`}<div class="muted">제목</div><input data-f="title" value="${esc(cur.title)}">
-      <div class="muted" style="margin-top:8px">${cur.pf ? '한 줄 소개 (선택)' : '고객에게 한마디 (선택)'}</div><input data-f="intro" placeholder="${cur.pf ? '예) 화이트 톤에 무광 수전으로 맞춘 욕실' : '예) 제가 직접 설치해 보고 고른 순서예요'}" value="${esc(cur.intro)}">
-      ${cur.pf ? '<div class="muted" style="margin-top:8px">고객 이름과 가격은 공개 화면에 안 나와요 · 가격은 ‘이걸로 새 선택표’를 만들 때만 따라가요</div>' : ''}
+  const pf = cur.pf, fld = (f, l, ph) => `<div><div class="muted">${l}</div><input data-f="${f}" placeholder="예) ${ph}" value="${esc(cur[f])}"></div>`;
+  $('#app').innerHTML = boardHead() + `${pf ? '<div class="sec">① 제목과 현장 소개</div>' : ''}
+    <div class="card">${cur.tpl ? '' : `<div class="muted">고객 이름</div><input data-f="cust" placeholder="예) 김종태 선생님" list="names" value="${esc(cur.cust)}" style="margin-bottom:8px"><datalist id="names">${allNames().map(n => `<option value="${esc(n)}">`).join('')}</datalist>`}<div class="muted">제목</div><input data-f="title" value="${esc(cur.title)}"${pf ? ' placeholder="예) 죽전 50평 · 확장하지 않고 넓게 쓰는 집"' : ''}>
+      <div class="muted" style="margin-top:8px">${pf ? '한 줄 소개 (선택)' : '고객에게 한마디 (선택)'}</div><input data-f="intro" placeholder="${pf ? '예) 원래 가진 장점을 살리고, 사는 분께 맞춘 집' : '예) 제가 직접 설치해 보고 고른 순서예요'}" value="${esc(cur.intro)}">
+      ${pf ? `<div class="pfin">${fld('where', '위치 · 평수', '용인 죽전 · 50평대 아파트')}${fld('when', '마감 시기', '2026년 11월')}${fld('did', '공사한 곳 (바꾼 것)', '주방 · 욕실 2곳 · 현관 중문')}${fld('kept', '그대로 둔 곳 (살린 것)', '발코니 · 샷시')}</div>
+        <details class="pfwhy"${cur.want || cur.site || cur.call ? ' open' : ''}><summary>왜 이렇게 고쳤는지 적기 (선택 · 전후 비교와 책자에 나와요)</summary><div class="pfin">${fld('want', '고객이 원하신 것', '정해진 예산 안에서 신혼집답게')}${fld('site', '현장 상태', '주방 가구와 샷시는 그대로 쓸 수 있었습니다')}${fld('call', '최고집 판단', '둘은 살리고, 예산을 욕실·도배·조명에 썼습니다')}</div></details>
+        <div class="muted" style="margin-top:8px">적은 칸만 나와요 · 고객 이름과 가격은 공개 화면에 안 나와요 · 사진에 얼굴·주소가 안 보이는지, 고객이 공개해도 된다고 했는지 확인해 주세요</div>` : ''}
       ${cur.tpl ? '' : `<div class="muted" style="margin-top:8px">언제까지 골라야 하나요? (선택 · 고객 화면 맨 위에 D-day로 보여요)</div><div class="duerow"><input type="date" data-f="due" value="${esc(cur.due)}"><input data-f="dueWhy" placeholder="이유 한 줄 · 예) 타일·도기 발주가 이날 나가요" value="${esc(cur.dueWhy)}"></div>`}</div>
-    ${top2}
+    ${pf ? '<div class="sec">② 사진을 공간별로 나누기 · 공간마다 첫 사진이 크게 나와요</div>' : ''}${trayHTML()}${pf ? pfRooms() + '<div class="sec">③ 들어간 자재 (선택) · 제품 사진과 이름</div>' : ''}
     ${cur.items.map((it, i) => { const top = cur.pf ? [] : [1, 2, 3].map(r => it.opts.find(o => o.rank === r)), C = o => optCard(o, i, it.opts.indexOf(o)); return `<div class="card" data-item="${i}">
-      <div class="ihead" style="--ic:${ic(i)}"><span class="num">${i + 1}</span><input data-f="name" data-i="${i}" placeholder="고를 것 (예: 변기)" value="${esc(it.name)}" style="font-weight:800;font-size:1.1rem"></div>
+      <div class="ihead" style="--ic:${ic(i)}"><span class="num">${i + 1}</span><input data-f="name" data-i="${i}" placeholder="${pf ? '자재 (예: 주방 상판)' : '고를 것 (예: 변기)'}" value="${esc(it.name)}" style="font-weight:800;font-size:1.1rem"></div>
       ${cur.pf ? '' : `<div class="pw base"><span>견적에 넣은 금액</span><input data-f="base" data-i="${i}" inputmode="decimal" placeholder="선택" value="${esc(it.base)}"><span>만원</span><small>넣으면 고객에게 '견적에 포함 · +추가금'이 보여요</small></div>`}
       <div class="slots">${top.map((o, k) => o ? C(o) : slotBox(i, k + 1)).join('')}${it.opts.filter(o => !top.includes(o)).map(C).join('')}${cur.pf ? slotBox(i, 0) : ''}</div>
       <div class="irow"><button class="sub sm" data-a="lib" data-i="${i}">📚 전에 쓴 제품</button><button class="sub sm" data-a="url" data-i="${i}">🔗 사진 주소로 넣기</button><span><button class="sub sm" data-a="up" data-i="${i}">↑</button><button class="sub sm" data-a="dn" data-i="${i}">↓</button><button class="sub sm" data-a="delitem" data-i="${i}">항목 삭제</button></span></div>
     </div>`; }).join('')}
-    <button class="sub" style="width:100%" data-a="additem">＋ 고를 것 추가</button>
-    ${cur.pf ? '' : `<div class="card" style="margin-top:10px"><div class="muted">항목 한 번에 넣기 (이미 있는 건 건너뛰어요 · 안 쓰는 건 '항목 삭제')</div><div class="chips" style="margin-top:6px">${Object.keys(PRESETS).map(p => `<button class="rchip" data-a="preset" data-p="${esc(p)}">${esc(p)} ${PRESETS[p].length}개</button>`).join('')}</div></div>`}
+    <button class="sub" style="width:100%" data-a="additem">＋ ${pf ? '자재 추가' : '고를 것 추가'}</button>
+    ${pf ? pfLooks() : `<div class="card" style="margin-top:10px"><div class="muted">항목 한 번에 넣기 (이미 있는 건 건너뛰어요 · 안 쓰는 건 '항목 삭제')</div><div class="chips" style="margin-top:6px">${Object.keys(PRESETS).map(p => `<button class="rchip" data-a="preset" data-p="${esc(p)}">${esc(p)} ${PRESETS[p].length}개</button>`).join('')}</div></div>`}
     <div style="text-align:center;margin-top:24px;display:flex;gap:8px;justify-content:center">${cur.pf ? `<button class="sub sm" data-a="fromtpl" data-id="${cur.id}">이걸로 새 선택표</button>` : cur.tpl ? '' : '<button class="sub sm" data-a="astpl">템플릿으로 저장</button>'}<button class="sub sm" data-a="delboard">이 ${kind(cur)} 삭제</button></div>`;
-  $('#layer').innerHTML = `<div class="bar"><div class="in">${cur.pf ? '<button class="sub" data-a="pfview">공개 화면 보기</button><button class="rose" data-a="pfshare">링크 보내기</button>' : `<button class="sub" data-a="preview">고객 화면 보기</button>${cur.tpl ? `<button class="rose" data-a="fromtpl" data-id="${cur.id}">이 템플릿으로 고객 선택표</button>` : '<button class="rose" data-a="send">고객에게 보내기</button>'}`}</div></div>`;
+  $('#layer').innerHTML = `<div class="bar"><div class="in">${pf ? '<button class="rose" data-a="pfview">모양 골라서 보기 · 보내기</button>' : `<button class="sub" data-a="preview">고객 화면 보기</button>${cur.tpl ? `<button class="rose" data-a="fromtpl" data-id="${cur.id}">이 템플릿으로 고객 선택표</button>` : '<button class="rose" data-a="send">고객에게 보내기</button>'}`}</div></div>`;
   growAll(); retryImgs($('#app'));
   const S = $('.strip'), J = $('.jump'); if (S) { S.scrollLeft = at[0] || 0; S.scrollTop = at[1] || 0; $('.th.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } if (J) J.scrollLeft = at[2] || 0;
 }
@@ -756,15 +869,15 @@ function copyOne() {
 }
 
 // ═════════ 사진 ═════════ 끌어다 놓기: 사진 서랍 → 항목의 1·2·3순위 칸 (칸·항목 이름에 바로 놓아도 됨). 끌기 대신 사진 누르기 → 칸 누르기도 됨
-async function upImg(f, b = cur) { const d = (await shrink(f)).split(',')[1], go = () => gas('photo', d, b.title, 'image/jpeg'); return go().catch(() => sleep(3000).then(go)); } // 끊기면 한 번 더
+async function upImg(f, b = cur) { const d = (await shrink(f, b.pf ? 2000 : 1000)).split(',')[1], go = () => gas('photo', d, b.title, 'image/jpeg'); return go().catch(() => sleep(3000).then(go)); } // 끊기면 한 번 더
 const newOpt = (img, name = '') => ({ id: uid(), img, name, price: '', why: '', rank: 0 });
 const iname = (it, i) => (it.name || '').trim() || `${i + 1}번`;
 // 손으로 붙인 파일 이름만 제품명으로 (카톡·폰·캡처가 붙인 이름은 버림)
 const fname = (f, it) => { const b = f.name.replace(/\.[^.]+$/, ''); return /[가-힣]/.test(b) && !/^(스크린샷|화면 ?캡처|KakaoTalk|Screenshot|IMG|photo)/i.test(b) ? b.replace((it?.name || '').trim(), '').replace(/[_-]+/g, ' ').trim() : ''; };
 const TOUCH = matchMedia('(pointer:coarse)').matches;
 let SEL = null; // 눌러서 고른 서랍 사진
-const inTray = o => (cur.tray || []).includes(o), findOpt = id => [...(cur.tray || []), ...cur.items.flatMap(it => it.opts)].find(o => o.id === id);
-const take = (b, o) => { b.tray = (b.tray || []).filter(x => x !== o); b.items.forEach(it => { it.opts = it.opts.filter(x => x !== o); }); };
+const inTray = o => (cur.tray || []).includes(o), findOpt = id => [...(cur.tray || []), ...cur.items.flatMap(it => it.opts), ...(cur.rooms || []).flatMap(R => [...R.photos, ...R.before])].find(o => o.id === id);
+const take = (b, o) => { b.tray = (b.tray || []).filter(x => x !== o); b.items.forEach(it => { it.opts = it.opts.filter(x => x !== o); }); (b.rooms || []).forEach(R => { R.photos = R.photos.filter(x => x !== o); R.before = R.before.filter(x => x !== o); }); };
 const picked = o => cur.recips.some(r => Object.values(r.picks || {}).includes(o.id)), PICKED = '고객이 이미 고른 사진이에요.\n빼면 고객이 다시 골라야 해요. 뺄까요?';
 /** 사진 o 를 항목 i 의 r 순위 칸에 (i 없음 = 서랍, i 가 끝 번호 다음 = 새 항목, r 없음 = 빈 순위부터). 그 칸에 있던 사진은 없어지지 않고 자리만 바뀜 */
 function place(o, i, r) {
@@ -776,37 +889,39 @@ function place(o, i, r) {
   if (!r) { o.rank = o.rank || free(); return; }
   const had = it.opts.find(x => x !== o && x.rank === r); o.rank = r; if (had) had.rank = was || free();
 }
-function goItem(i) { const c = $(`.card[data-item="${i}"]`); if (!c) return; if (!cur.items[i].name) c.querySelector('input').focus({ preventScroll: true });
+function goItem(i, a = 'item') { const c = $(`.card[data-${a}="${i}"]`); if (!c) return; if (!(a === 'item' ? cur.items : roomsOf(cur))[i].name) c.querySelector('input').focus({ preventScroll: true }); // a = 'room' 이면 공간 칸으로
   scrollTo({ top: c.getBoundingClientRect().top + scrollY - ($('.tray')?.offsetHeight || 0) - 10, behavior: 'smooth' }); }
 function put(i, msg, fn) { const n = cur.items.length; fn(); saveBoard(); draw(); if (cur.items.length > n) goItem(n); toast(msg()); } // 넣기 → 저장 → 다시 그리기. 새 항목이면 이름 적는 칸으로
 const spotName = (o, i) => i == null ? '서랍' : iname(cur.items[i], i) + (cur.pf ? '' : o.rank ? ` ${o.rank}순위` : ' (순위 없음)');
 function moveTo(o, i, r, p) { // 우리 사진 옮기기: 서랍 → 칸, 칸 ↔ 칸, 칸 → 서랍. p = 이 제품의 설치 사진으로
   const from = cur.items.findIndex(it => it.opts.includes(o)), k = (cur.tray || []).indexOf(o);
-  if (from < 0 ? i == null : !p && from === i && (!r || r === o.rank)) return; // 제자리
+  if (from < 0 ? i == null && inTray(o) : !p && from === i && (!r || r === o.rank)) return; // 제자리
   if (p && up(o)) return toast('아직 올리는 중이에요 · 잠깐 뒤에 다시 놓아 주세요');
   if (from >= 0 && from !== i && picked(o) && !confirm(PICKED)) return;
   put(i, () => p ? '설치 사진으로 넣었어요' : `${spotName(o, i)}${i == null ? '으로 뺐어요' : '에 넣었어요'}`, () => {
     if (p) { p.inst = o.img; take(cur, o); } else place(o, i, r);
     if (SEL === o.id) SEL = (cur.tray[k] || cur.tray[0])?.id || null; }); // 눌러서 넣을 때는 다음 사진이 이어서 골라짐
 }
+/** 포트폴리오: 사진 o 를 공간 k 의 완성 사진(bf = 공사 전 사진) 칸으로. at = 몇 번째 자리(없으면 맨 뒤), k 가 끝 번호 다음이면 새 공간 */
+function intoRoom(o, k, bf, at) { const L = roomsOf(cur), key = bf ? 'before' : 'photos'; if (k === L.length) L.push(newRoom()); const was = L[k][key].indexOf(o); take(cur, o); L[k][key].splice(at == null ? L[k][key].length : at - (was >= 0 && was < at), 0, o); }
+function toRoom(o, k, bf, at) { const n = roomsOf(cur).length, t = (cur.tray || []).indexOf(o);
+  put(null, () => `${rname(roomsOf(cur)[k], k)}${bf ? ' 공사 전 칸' : ''}에 넣었어요`, () => { intoRoom(o, k, bf, at); if (SEL === o.id) SEL = t < 0 ? null : (cur.tray[t] || cur.tray[0])?.id || null; }); // 눌러서 넣을 때는 서랍의 다음 사진이 이어서 골라짐
+  if (roomsOf(cur).length > n) goItem(n, 'room'); }
 // 사진 파일: 화면에 먼저 보이고(흐리게) 뒤에서 한 장씩 올라감. 그동안 끌어 옮겨도 됨
 let UP = Promise.resolve(), upN = 0;
 addEventListener('beforeunload', e => { if (upN) e.preventDefault(); });
-function addFiles(files, i, r, name) {
-  const b = cur, F = [...files].filter(f => f.type.startsWith('image/')); if (!F.length) return toast('사진 파일만 넣을 수 있어요');
-  const L = F.map((f, n) => newOpt(URL.createObjectURL(f), (!n && name) || fname(f, cur.items[i])));
-  if (i == null && TOUCH) SEL = L[0].id;
-  put(i, () => F.length > 1 ? `${i == null ? '서랍' : iname(cur.items[i], i)}에 ${F.length}장 넣었어요` : `${spotName(L[0], i)}에 넣었어요`, () => L.forEach((o, n) => place(o, i, n ? 0 : r)));
+function addFiles(files, i, r, name, room) { // room = [공간 번호, 공사 전 칸인가, 몇 번째 자리] (포트폴리오)
+  const b = cur, F = [...files].filter(f => f.type.startsWith('image/')), n0 = room ? roomsOf(b).length : 0; if (!F.length) return toast('사진 파일만 넣을 수 있어요');
+  const L = F.map((f, n) => newOpt(URL.createObjectURL(f), (!n && name) || fname(f, cur.items[i]))); if (b.pf) L.forEach(ratio);
+  if (i == null && !room && TOUCH) SEL = L[0].id;
+  put(i, () => room ? `${rname(roomsOf(b)[room[0]], room[0])}${room[1] ? ' 공사 전 칸' : ''}에 ${F.length}장 넣었어요` : F.length > 1 ? `${i == null ? '서랍' : iname(cur.items[i], i)}에 ${F.length}장 넣었어요` : `${spotName(L[0], i)}에 넣었어요`,
+    () => L.forEach((o, n) => room ? intoRoom(o, room[0], room[1], room[2] == null ? null : room[2] + n) : place(o, i, n ? 0 : r)));
+  if (room && roomsOf(b).length > n0) goItem(n0, 'room');
   L.forEach((o, n) => { upN++; pending++; badge();
     UP = UP.then(() => upImg(F[n], b)).then(u => { o.img = u; document.querySelectorAll(`[data-oid="${o.id}"]`).forEach(x => x.classList.remove('up')); }, e => { take(b, o); if (b === cur) draw(); toast('사진을 못 올렸어요: ' + e.message, 5000); })
       .then(() => { upN--; pending--; badge(); if (MEM.includes(b)) saveB(b); }); });
 }
 async function setPhoto(o, k, f) { const b = cur; toast('사진 올리는 중…'); try { o[k] = await upImg(f, b); saveB(b); if (b === cur) draw(); toast('넣었어요'); } catch (e) { toast('사진을 못 올렸어요: ' + e.message, 5000); } } // 있던 사진 바꾸기 · 설치 사진
-async function addPf(files) { // 포트폴리오 완공 사진
-  const b = cur; let n = 0; files = [...files].filter(f => f.type.startsWith('image/')); if (!files.length) return toast('사진 파일만 넣을 수 있어요');
-  for (const f of files) { toast(`사진 올리는 중 ${n}/${files.length}`); try { (b.photos = b.photos || []).push(await upImg(f)); n++; } catch (e) { toast('사진을 못 올렸어요: ' + e.message); break; } }
-  if (n) { saveB(b); draw(); toast(`완공 사진 ${n}장 넣었어요`); }
-}
 // 인터넷 사진 주소: 짧게 쓰는 거라 저장하지 않고 주소 그대로 (쇼핑몰이 사진을 지우면 안 보일 수 있음). 안 열리는 주소는 고객에게도 안 보이니 넣지 않음
 const isUrl = t => /^https?:\/\/\S+$/.test(String(t || '').trim()), opens = u => new Promise(res => { const im = new Image(); im.onload = () => res(true); im.onerror = () => res(false); im.src = u; });
 async function addUrls(i, urls, name = '', r = 0, p = null) {
@@ -822,16 +937,16 @@ const altFrom = dt => { const m = (dt.getData('text/html') || '').match(/<img[^>
 const urlsFrom = dt => { const l = (dt.getData('text/uri-list') || '').split(/\r?\n/).filter(x => x && x[0] !== '#'), h = (dt.getData('text/html') || '').match(/<img[^>]+src="([^"]+)"/i);
   return h ? [h[1].replace(/&amp;/g, '&')] : l.length ? l : [dt.getData('text/plain')]; };
 let fileTarget = null, lastItem = null, DRAG = null; // lastItem = 마지막으로 만진 항목(붙여넣기 자리, 없으면 서랍) · DRAG = 끌고 있는 우리 사진
-$('#file').onchange = e => { const f = e.target.files, t = fileTarget; if (!f.length || !t) return; t.ph ? addPf(f) : t.o ? setPhoto(t.o, t.k, f[0]) : addFiles(f, t.i, t.r); };
+$('#file').onchange = e => { const f = e.target.files, t = fileTarget; if (!f.length || !t) return; t.room ? addFiles(f, null, 0, '', t.room) : t.o ? setPhoto(t.o, t.k, f[0]) : addFiles(f, t.i, t.r); };
 document.addEventListener('focusin', e => { const c = e.target.closest?.('[data-item]'); if (c) lastItem = +c.dataset.item; });
-const canDrop = () => view === 'board' && tab === 'prep' && !document.querySelector('.ov');
+const canDrop = () => view === 'board' && tab === 'prep' && !document.querySelector('.ov,.pfo'); // 포트폴리오 미리 보는 중에는 안 받음
 document.addEventListener('paste', e => { if (!canDrop()) return; const i = cur.items[lastItem] ? lastItem : null, f = [...e.clipboardData.files];
   if (f.some(x => x.type.startsWith('image/'))) { e.preventDefault(); return addFiles(f, i); }
   const t = e.clipboardData.getData('text'); if (isUrl(t) && !document.activeElement?.matches('input,textarea')) { e.preventDefault(); addUrls(i, [t]); } });
-/** 놓을 자리: el = 표시할 곳, i = 항목(null = 서랍), r = 순위 칸(0 = 빈 순위부터), p = 설치 사진을 넣을 제품 */
+/** 놓을 자리: el = 표시할 곳, i = 항목(null = 서랍), r = 순위 칸(0 = 빈 순위부터), p = 설치 사진을 넣을 제품 · 포트폴리오: k = 공간, bf = 공사 전 칸, at = 그 사진 앞으로 */
 function spot(t) {
-  const c = t.closest?.('[data-item]'), s = t.closest?.('.slot'), n = !DRAG || inTray(DRAG) ? t.closest?.('.inst') : null; // 칸에 있던 사진은 설치 사진으로 바꾸지 않음(이름·가격이 없어지니까)
-  return { el: n || s || c || t.closest?.('[data-tray]'), i: c ? +c.dataset.item : null, r: +s?.dataset.r || 0, p: n ? cur.items[+s.dataset.i].opts[+s.dataset.o] : null };
+  const c = t.closest?.('[data-item]'), s = t.closest?.('.slot'), n = !DRAG || inTray(DRAG) ? t.closest?.('.inst') : null, R = t.closest?.('[data-room]'), z = t.closest?.('[data-bf]'), h = t.closest?.('.rth'); // 칸에 있던 사진은 설치 사진으로 바꾸지 않음(이름·가격이 없어지니까)
+  return { el: n || h || s || z || c || R || t.closest?.('[data-tray]'), i: c ? +c.dataset.item : null, r: +s?.dataset.r || 0, p: n ? cur.items[+s.dataset.i].opts[+s.dataset.o] : null, k: R ? +R.dataset.room : null, bf: !!z, at: h ? +h.dataset.at : null };
 }
 const isText = e => !DRAG && e.target.matches?.('input,textarea') && ![...e.dataTransfer.types].some(t => t === 'Files' || t === 'text/uri-list'); // 제품명 같은 글자를 칸에 끌어 넣는 건 브라우저에 맡김
 const unOver = () => { document.body.classList.remove('dragging'); document.querySelectorAll('.over').forEach(x => x.classList.remove('over')); };
@@ -842,18 +957,21 @@ document.addEventListener('dragover', e => { if (isText(e)) return; e.preventDef
   const ms = Math.min(60, e.timeStamp - dragT), to = e.clientY > innerHeight - ($('.bar')?.offsetHeight || 0) ? 1 : e.clientY < 14 ? -1 : 0; dragT = e.timeStamp; if (to) scrollBy(0, to * ms * .8); });
 document.addEventListener('dragleave', e => { if (!e.relatedTarget) unOver(); });
 document.addEventListener('drop', e => {
-  if (isText(e)) return unOver(); e.preventDefault(); const ok = canDrop(), { el, i, r, p } = ok ? spot(e.target) : {}, o = DRAG, dt = e.dataTransfer; DRAG = null; unOver(); if (!ok) return;
-  if (o) return el && moveTo(o, i, r, p);
-  if (cur.pf && i == null) return dt.files.length && addPf(dt.files); // 포트폴리오: 항목 밖 = 완공 사진
+  if (isText(e)) return unOver(); e.preventDefault(); const ok = canDrop(), { el, i, r, p, k, bf, at } = ok ? spot(e.target) : {}, o = DRAG, dt = e.dataTransfer; DRAG = null; unOver(); if (!ok) return;
+  if (o) return el && (k != null ? toRoom(o, k, bf, at) : moveTo(o, i, r, p));
+  if (k != null && dt.files.length) return addFiles(dt.files, null, 0, '', [k, bf, at]); // 포트폴리오: 공간 칸에 파일을 바로
   if (dt.files.length) p ? setPhoto(p, 'inst', dt.files[0]) : addFiles(dt.files, i, r, altFrom(dt)); else addUrls(i, urlsFrom(dt), altFrom(dt), r, p); });
 const grow = el => { el.style.height = 'auto'; el.style.height = el.scrollHeight + 2 + 'px'; };
 const growAll = () => document.querySelectorAll('textarea.ag').forEach(grow);
 window.addEventListener('resize', growAll);
 document.addEventListener('input', e => { // 글자 입력: 다시 그리지 않고 값만 저장
+  const ba = e.target.closest?.('.pf-ba'); if (ba) return ba.style.setProperty('--v', e.target.value); // 포트폴리오 전후 비교: 밀기
   if (e.target.classList?.contains('ag')) { e.target.value = e.target.value.replace(/\n/g, ' '); grow(e.target); }
   if (view !== 'board' || tab !== 'prep') return; const el = e.target, f = el.dataset.f; if (!f) return;
   const c = el.closest('.eopt'), i = +(c?.dataset.i ?? el.dataset.i);
-  if (['title', 'intro', 'cust', 'due', 'dueWhy'].includes(f)) cur[f] = el.value; else if (f === 'name') { cur.items[i].name = el.value; const t = $(`.jump [data-i="${i}"]`); if (t) t.firstChild.data = iname(cur.items[i], i); } else if (f === 'base') cur.items[i].base = el.value.replace(/[^\d.]/g, '');
+  if (['title', 'intro', 'cust', 'due', 'dueWhy', 'where', 'when', 'did', 'kept', 'want', 'site', 'call'].includes(f)) cur[f] = el.value;
+  else if (f === 'rname' || f === 'rsay') { const k = +el.dataset.k, R = roomsOf(cur)[k]; R[f === 'rname' ? 'name' : 'say'] = el.value; const t = f === 'rname' && $(`.jump [data-k="${k}"]`); if (t) t.firstChild.data = rname(R, k); }
+  else if (f === 'name') { cur.items[i].name = el.value; const t = $(`.jump [data-i="${i}"]`); if (t) t.firstChild.data = iname(cur.items[i], i); } else if (f === 'base') cur.items[i].base = el.value.replace(/[^\d.]/g, '');
   else { const o = cur.items[i].opts[+c.dataset.o]; if (f === 'oname') o.name = el.value; else if (f === 'price') o.price = el.value.replace(/[^\d.]/g, ''); else o.why = el.value; }
   saveBoard();
 });
@@ -907,19 +1025,71 @@ function cWrite(mut, msg, op) { // 화면 먼저, 서버엔 그 동작만
   queue(...op).then(v => { if (v && !pending) { CB = v; cRefresh(); } });
 }
 
-// ═════════ 포트폴리오 공개 화면 (?p=ID · 고객 이름·가격 없음. 서버 pget 과 같은 모양) ═════════
-const pfPublic = b => ({ title: b.title, intro: b.intro, photos: b.photos || [], items: b.items.filter(it => it.opts.length).map(it => ({ name: it.name, opts: it.opts.map(o => ({ name: o.name, why: o.why, img: o.img, inst: o.inst })) })) });
-function portfolio(P, preview) {
-  const zo = u => `data-a="pzoom" data-src="${esc(u)}" style="background-image:url('${u}');cursor:zoom-in"`;
+// ═════════ 포트폴리오 공개 화면 (?p=ID&v=모양 · 고객 이름·가격 없음. 서버 pget 과 같은 모양) ═════════
+// 모양 셋 — a 사진집: 공간별 큰 사진 · b 전후 비교: 밀어서 보는 공사 전·후 · c 책자: A4 가로 쪽(PDF로 저장)
+const LOOKS = { a: '사진집', b: '전후 비교', c: '책자' }; let PV = 'a'; // PV = 지금 보고 있는 모양
+const pfPublic = b => { const shots = L => L.map(o => ({ img: o.img, r: o.r })); return { title: b.title, intro: b.intro, where: b.where, did: b.did, kept: b.kept, when: b.when, want: b.want, site: b.site, call: b.call, photos: b.photos || [],
+  rooms: roomsOf(b).map(R => ({ name: R.name, say: R.say, photos: shots(R.photos), before: shots(R.before) })),
+  items: b.items.filter(it => it.opts.length).map(it => ({ name: it.name, opts: it.opts.map(o => ({ name: o.name, why: o.why, img: o.img, inst: o.inst })) })) }; };
+// 사진을 자르지 않고 가로줄에 꽉 차게: 한 줄의 사진 비율(가로÷세로) 합이 2.7 을 넘거나 3장이면 다음 줄
+const pfRows = L => { const out = []; let c = [], w = 0; for (const p of L) { c.push(p); w += p.r; if (w >= 2.7 || c.length === 3) { out.push(c); c = []; w = 0; } } if (c.length) out.push(c); return out; };
+/** 책자 한 쪽의 사진 배치: 자르지 않고 상자(W×H mm)에 가장 크게. 사진을 차례로 세로 단에 1~2장씩 넣고 단 높이를 맞춘 배치 가운데 사진 넓이가 가장 큰 것 → { cols: [[사진 번호…]…], w: [단 너비…] } */
+function pfFit(R, W, H, g = 2.5) {
+  let best = null;
+  (function go(i, cols) {
+    if (i < R.length) { go(i + 1, [...cols, [i]]); if (i + 1 < R.length) go(i + 2, [...cols, [i, i + 1]]); return; }
+    const A = cols.map(c => c.length === 1 ? [R[c[0]], 0] : [1 / (1 / R[c[0]] + 1 / R[c[1]]), g]); // 단 너비 = k × (단 높이 − d)
+    const h = Math.min(H, (W - (cols.length - 1) * g + A.reduce((t, [k, d]) => t + k * d, 0)) / A.reduce((t, [k]) => t + k, 0)), w = A.map(([k, d]) => k * (h - d));
+    const area = cols.reduce((t, c, j) => t + c.reduce((u, q) => u + w[j] * w[j] / R[q], 0), 0);
+    if (!best || area > best.area * 1.001) best = { cols, w, area }; // 넓이가 같으면 먼저 나온 배치 (첫 사진이 크게)
+  })(0, []);
+  return best;
+}
+async function portfolio(P, look, preview) {
+  const rooms = (P.rooms || [{ photos: (P.photos || []).map(u => ({ img: u })), before: [] }]).map(R => ({ ...R, name: (R.name || '').trim(), say: (R.say || '').trim() })).filter(R => R.photos.length || R.before.length || R.say); // 서버가 예전 버전이면 사진만 한 묶음으로
+  const pairs = rooms.flatMap(R => R.photos.length ? R.before.map((b, i) => ({ R, b, a: R.photos[Math.min(i, R.photos.length - 1)] })) : []); // 공사 전 i번째 ↔ 완성 사진 i번째
+  look = LOOKS[look] && (look !== 'b' || pairs.length) ? look : 'a'; PV = look;
+  const big = u => String(u).replace(/=s\d+$/, look === 'c' || innerWidth * devicePixelRatio > 1300 ? '=s2000' : '=s1200'), all = [...new Set(rooms.flatMap(R => [...R.photos, ...R.before]))], miss = all.filter(p => !p.r);
+  if (miss.length) await Promise.race([sleep(8000), Promise.all(miss.map(p => new Promise(res => { const im = new Image(); im.onload = () => { p.r = im.naturalWidth / im.naturalHeight; res(); }; im.onerror = res; im.src = big(p.img); })))]); // 비율을 모르는 사진(예전에 넣은 것)은 먼저 읽어서 잼
+  all.forEach(p => { p.r = +(+p.r || 1.5).toFixed(3); });
+  const T = esc(P.title) || '시공 사례', tx = t => esc((t || '').trim()), lazy = look === 'c' ? '' : ' loading="lazy"';
+  const img = (p, alt, lz) => `<img src="${esc(big(p.img))}" alt="${esc(alt)}" data-a="pzoom" data-src="${esc(big(p.img))}"${lz ? lazy : ''}>`, fig = (p, alt, lz, more = '') => `<figure style="--r:${p.r}">${img(p, alt, lz)}${more}</figure>`;
+  const rows = (L, alt) => { const [h, ...rest] = L; return (L.length > 2 && h.r >= 1.2 ? [[h], ...pfRows(rest)] : pfRows(L)).map(c => `<div class="pf-row" style="--s:${c.reduce((t, p) => t + p.r, 0).toFixed(3)}">${c.map(p => fig(p, alt, 1)).join('')}</div>`).join(''); }; // 공간의 첫 사진은 한 줄을 혼자 씀
+  const info = [['공사한 곳', P.did], ['그대로 둔 곳', P.kept], ['마감', P.when]].filter(x => tx(x[1])), dl = info.length ? `<dl>${info.map(([k, v]) => `<div><dt>${k}</dt><dd>${tx(v)}</dd></div>`).join('')}</dl>` : '';
+  const why = [['원하신 것', P.want], ['현장', P.site], ['최고집 판단', P.call, 'me']].filter(x => tx(x[1])), whyHTML = `<ol class="pf-why">${why.map(([k, v, c]) => `<li class="${c || ''}"><b>${k}</b><p>${tx(v)}</p></li>`).join('')}</ol>`;
+  const where = t => t ? `<p class="pf-where">${tx(t)}</p>` : '', say = P.intro ? `<p class="pf-say">${tx(P.intro)}</p>` : '';
+  const mats = P.items.flatMap(it => it.opts.filter(o => o.img || o.name).map(o => ({ it: it.name, ...o })));
+  const mat = m => `<li><figure class="${m.img && m.inst ? 'two' : ''}">${[m.img, m.inst].filter(Boolean).map((u, j) => `<img src="${esc(u)}" alt="${esc(j ? '설치한 모습' : m.name || m.it)}" data-a="pzoom" data-src="${esc(u)}"${lazy}>`).join('')}</figure><small>${esc(m.it)}</small><b>${esc(m.name)}</b>${m.why ? `<p>${esc(m.why)}</p>` : ''}</li>`;
+  const matSec = mats.length ? `<section class="pf-sp" id="pfm"><header><h2>들어간 자재</h2><p>이 집에 실제로 들어간 자재입니다.</p></header><ul class="pf-mat">${mats.map(mat).join('')}</ul></section>` : '';
+  const foot = '<footer class="pf-foot"><h2>최고집</h2><p>최고집이 직접 시공한 집이에요</p></footer>', nm = R => R.name || P.title || '';
+  const cover = rooms.find(R => R.photos.length)?.photos[0], secs = rooms.map(R => ({ ...R, list: R.photos.filter(p => p !== cover), pairs: pairs.filter(x => x.R === R) })); // 표지 = 첫 공간의 첫 사진 (그 공간에서는 빼고 보여 줌)
+  const A = () => { const S = secs.filter(R => R.list.length || R.say), nav = S.filter(R => R.name);
+    return `${cover ? `<header class="pf-cover">${fig(cover, P.title || '')}</header>` : ''}
+      <section class="pf-lead ${dl ? '' : 'one'}"><div>${where(P.where)}<h1>${T}</h1>${say}</div>${dl}</section>
+      ${nav.length > 1 ? `<nav class="pf-nav">${nav.map(R => `<a href="#pf${S.indexOf(R)}">${esc(R.name)}</a>`).join('')}${mats.length ? '<a href="#pfm">들어간 자재</a>' : ''}</nav>` : ''}
+      ${S.map((R, k) => `<section class="pf-sp" id="pf${k}">${R.name || R.say ? `<header><h2>${esc(R.name)}</h2><p>${esc(R.say)}</p></header>` : ''}${rows(R.list, nm(R))}</section>`).join('')}${matSec}${foot}`; };
+  const B = () => { const [hero, ...more] = pairs, used = new Set(pairs.map(x => x.a)), rest = rooms.flatMap(R => R.photos.filter(p => !used.has(p))), G = [...new Set(more.map(x => x.R))];
+    const pr = (x, lo, hi) => Math.min(hi, Math.max(lo, Math.min(x.b.r, x.a.r))).toFixed(3), t0 = '<span class="pf-t">공사 전</span>', t1 = '<span class="pf-t a">공사 후</span>'; // 전·후를 같은 크기 상자에 (둘 중 좁은 쪽 비율)
+    const col = (h, t) => { const L = String(t || '').split(/\s*[·,]\s*/).filter(Boolean); return L.length ? `<div><h2>${h}</h2><ul>${L.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''; };
+    return `<section class="pf-hero"><div><div class="pf-ba" style="--r:${pr(hero, .9, 1.45)}">${img(hero.a, '공사 후 ' + nm(hero.R))}<div class="bf">${img(hero.b, '공사 전 ' + nm(hero.R))}</div>${t0}${t1}<input type="range" min="0" max="100" value="50" aria-label="공사 전후 비교"><i></i></div>
+        <p class="pf-tip">${hero.R.name ? `<b>${esc(hero.R.name)}</b> · ` : ''}가운데 동그라미를 좌우로 밀어 보세요</p></div>
+      <div class="tx">${where([P.where, P.when].filter(tx).join(' · '))}<h1>${T}</h1>${say}${why.length ? whyHTML : ''}</div></section>
+      ${G.map(R => `<section class="pf-cmp"><div><h2>${esc(R.name)}</h2>${R.say ? `<p>${esc(R.say)}</p>` : ''}</div><div>${more.filter(x => x.R === R).map(x => `<div class="pf-two" style="--r:${pr(x, .8, 1.25)}"><figure>${img(x.b, '공사 전 ' + nm(R), 1)}${t0}</figure><figure>${img(x.a, '공사 후 ' + nm(R), 1)}${t1}</figure></div>`).join('')}</div></section>`).join('')}
+      ${tx(P.did) || tx(P.kept) ? `<section class="pf-sum">${col('바꾼 것', P.did)}${col('살린 것', P.kept)}</section>` : ''}
+      ${rest.length ? `<section class="pf-done"><h2>완성</h2>${rows(rest, P.title || '')}</section>` : ''}${matSec}${foot}`; };
+  const C = () => { let no = 1; const U = n => `calc(${(+n).toFixed(2)}*var(--u))`, H = 158, run = `<span class="pf-run">최고집 · ${T}</span>`; // 쪽 안의 길이는 전부 u (= 인쇄하면 mm)
+    const fit = (L, alt, tags = []) => { const f = pfFit(L.map(p => p.r), 265, H); return `<div class="pf-fit" style="height:${U(H)}">${f.cols.map((c, j) => `<div style="width:${U(f.w[j])}">${c.map(q => fig(L[q], alt, 0, tags[q] || '')).join('')}</div>`).join('')}</div>`; };
+    const pg = (h, p, body) => `<section class="pf-pg"><div class="in"><header><h2>${h}</h2><p>${p}</p></header>${body}</div>${run}<span class="pno">${++no}</span></section>`;
+    const cut = (L, m, even) => { const n = Math.ceil(L.length / m), out = []; for (let j = 0, i = 0; j < n; j++) out.push(L.slice(i, i += even ? Math.floor(L.length / n) + (j < L.length % n) : m)); return out; }; // 한 쪽에 m 개까지 (even = 쪽마다 고르게)
+    return `<style>@page{size:297mm 210mm;margin:0}</style><section class="pf-pg first"><div class="pf-ct"><b class="k">최고집 시공 포트폴리오</b><div>${where(P.where)}<h1>${T}</h1>${say}</div>${dl}</div>${cover ? fig(cover, P.title || '') : '<figure></figure>'}</section>
+      ${why.length ? pg('이렇게 고친 이유', '', whyHTML) : ''}
+      ${secs.filter(R => R.list.length || R.pairs.length).map(R => cut(R.list, 3).map((L, j) => pg(esc(R.name), j ? '' : esc(R.say), fit(L, nm(R)))).join('') + R.pairs.map(x => pg(`${esc(R.name)}${R.name ? ' · ' : ''}공사 전과 후`, R.list.length ? '' : esc(R.say), fit([x.b, x.a], nm(R), ['<span class="pf-t">공사 전</span>', '<span class="pf-t a">공사 후</span>']))).join('')).join('')}
+      ${cut(mats, 8, 1).map((L, j) => pg('들어간 자재', j ? '' : '이 집에 실제로 들어간 자재입니다.', `<ul class="pf-mat">${L.map(mat).join('')}</ul>`)).join('')}`; };
   if (!preview) document.title = `${P.title || '시공 사례'} · 최고집`;
-  $('#app').innerHTML = `${preview ? '<div class="top"><button class="sub sm" data-a="back">← 돌아가기</button><span class="muted">링크를 받은 분이 보는 화면 (미리보기)</span></div>' : ''}
-    <div class="c-head"><div class="kicker">최고집 시공 사례</div><h1>${esc(P.title)}</h1>${P.intro ? `<div style="font-size:.95rem;opacity:.9">${esc(P.intro)}</div>` : ''}</div>
-    ${P.photos.length ? `<div class="pfph">${P.photos.map((u, i) => `<div class="img ${i ? '' : 'big'}" ${zo(u)}></div>`).join('')}</div>` : ''}
-    <div class="sec">이 집에 들어간 것 ${P.items.length}가지</div>
-    <div class="cols">${P.items.map((it, i) => `<div class="card"><div class="tagc" style="--ic:${ic(i)}">${esc(it.name) || '제품'}</div>${it.opts.map(o => `<div class="srow" style="margin-top:8px"><div class="img" ${o.img ? zo(o.img) : ''}></div>
-      <div><div style="font-weight:800">${esc(o.name)}</div>${o.why ? `<div class="muted">${esc(o.why)}</div>` : ''}</div>${o.inst ? `<div style="text-align:center"><div class="img" ${zo(o.inst)}></div><small class="muted">설치 모습</small></div>` : '<span></span>'}</div>`).join('')}</div>`).join('')}</div>
-    <div class="muted" style="text-align:center;margin-top:18px">최고집이 직접 시공한 집이에요</div>`;
-  $('#layer').innerHTML = ''; retryImgs($('#app'));
+  document.body.classList.add('pfv');
+  $('#app').innerHTML = (preview ? `<div class="pftool noprint"><button class="sub sm" data-a="back">← 고치기</button><div class="seg">${Object.keys(LOOKS).map(v => `<button class="${v === look ? 'on' : ''}" data-a="pfview" data-v="${v}"${v === 'b' && !pairs.length ? ' disabled title="공사 전 사진을 넣은 공간이 있어야 해요"' : ''}>${LOOKS[v]}</button>`).join('')}</div><span class="muted d-only">링크를 받은 분이 보는 화면이에요</span><i></i>${look === 'c' ? '<button class="sub" data-a="pfprint">PDF로 저장</button>' : ''}<button class="rose" data-a="pfshare">링크 보내기</button></div>` : '')
+    + `<div class="pfo pf${look}">${preview ? '' : `<div class="pf-top noprint"><b>최고집</b><span>시공 사례</span>${look === 'c' ? '<button class="sub sm" data-a="pfprint">PDF로 저장</button>' : ''}</div>`}${{ a: A, b: B, c: C }[look]()}</div>`;
+  $('#layer').innerHTML = '';
 }
 
 // ═════════ 버튼 ═════════
@@ -929,7 +1099,7 @@ document.addEventListener('click', e => {
     return cWrite(b => { if (nid) b.picks[it.id] = nid; else delete b.picks[it.id]; }, '저장됐어요 ✓', ['cpick', CID, it.id, nid]); }
   const a = e.target.closest('[data-a]'); if (!a) return; const act = a.dataset.a, i = +a.dataset.i, k = a.dataset.k;
   const op = a.closest('.eopt'), oi = op ? +op.dataset.i : i, oj = op ? +op.dataset.o : 0, opt = op && cur?.items?.[oi]?.opts[oj], sel = SEL && cur?.items && findOpt(SEL); // opt = 누른 제품 카드 · sel = 눌러 둔 서랍 사진
-  if (upN && ['new', 'newfor', 'padd', 'pmk', 'create', 'fromtpl', 'astpl', 'mktpl', 'send', 'mkrecip', 'crename', 'cdel'].includes(act)) return toast(`사진 ${upN}장 올리는 중이에요 · 끝나면 다시 눌러 주세요`, 3500); // 복사·보내기는 사진이 다 올라간 뒤
+  if (upN && ['new', 'newfor', 'padd', 'pmk', 'create', 'fromtpl', 'astpl', 'mktpl', 'send', 'mkrecip', 'crename', 'cdel', 'pfshare', 'pfprint'].includes(act)) return toast(`사진 ${upN}장 올리는 중이에요 · 끝나면 다시 눌러 주세요`, 3500); // 복사·보내기는 사진이 다 올라간 뒤
   const re = () => { saveBoard(); draw(); };
   const pick = (multi, t) => { fileTarget = t; $('#file').multiple = multi; $('#file').value = ''; $('#file').click(); };
   ({
@@ -946,7 +1116,7 @@ document.addEventListener('click', e => {
       if (await custDo(a, '고객을 지웠어요', 'cdel', n)) home(); },
     ctab: () => { const n = a.dataset.n, c = custs().find(x => x.name === n); if (a.dataset.t === 'talk') return openTalk(n); if (a.dataset.t === 'proc') return openProc(n); if (c?.sends.length) openRecip(c.sends[0].b.id, c.sends[0].r.key, 'cust'); },
     // 공정 탭
-    popen: () => k ? openRecip(a.dataset.id, k, 'cust') : openBoard(a.dataset.id, 'prep'), pedit: () => procEdit(a.dataset.id), padd: () => procDialog(a.dataset.n), pfnew: () => pfDialog(a.dataset.id, k),
+    popen: () => k ? openRecip(a.dataset.id, k, 'cust') : openBoard(a.dataset.id, 'prep'), pedit: () => procEdit(a.dataset.id), padd: () => procDialog(a.dataset.n), pfnew: () => pfDialog(a.dataset.id, k, a.dataset.n),
     pdone: () => { const b = MEM.find(x => x.id === a.dataset.id); if (!b) return; if (b.doneAt) delete b.doneAt; else b.doneAt = Date.now(); saveB(b); draw(); if (b.doneAt) toast('완료로 표시했어요 · 포트폴리오나 템플릿으로 등록할 수 있어요', 3500); },
     psave: () => { const b = MEM.find(x => x.id === a.dataset.id), t = $('#p_title').value.trim(); if (!b) return; if (!t) return toast('이름을 적어 주세요');
       b.title = t; b.memo = $('#p_memo').value.trim(); if (!b.memo) delete b.memo; saveB(b); $('#layer').innerHTML = ''; draw(); toast('고쳤어요'); },
@@ -959,17 +1129,25 @@ document.addEventListener('click', e => {
       if (!T.length && !names.length) return toast('템플릿을 고르거나 이름을 적어 주세요');
       const ttl = t => T.filter(x => (x.place || x.title) === (t.place || t.title)).length > 1 ? t.title : t.place || t.title, N = [...T.map(t => newBoard(n, ttl(t), t)), ...names.map(x => newBoard(n, x))];
       N.forEach((b, i) => { b.createdAt += i; MEM.unshift(b); saveB(b); }); $('#layer').innerHTML = ''; openProc(n); toast(`공정 ${N.length}개를 만들었어요 · 이름을 눌러 사진을 넣고 보내세요`, 3500); },
-    pfmk: () => { const b = MEM.find(x => x.id === a.dataset.id), r = b?.recips.find(x => x.key === k); if (!r) return;
-      const p = { id: uid(), tpl: true, pf: true, title: $('#f_title').value.trim() || b.title, intro: $('#f_intro').value.trim(), photos: [], src: b.id, createdAt: Date.now(), recips: [],
-        items: b.items.filter(it => pickOf(it, r)).map(it => ({ id: uid(), name: it.name, opts: [{ ...pickOf(it, r), id: uid(), rank: 1 }] })) };
-      b.pfId = p.id; MEM.unshift(p); saveB(p); saveB(b); $('#layer').innerHTML = ''; openBoard(p.id, 'prep'); toast('포트폴리오로 등록했어요 · 완공 사진을 넣어 주세요', 3500); },
-    // 포트폴리오
-    addph: () => pick(true, { ph: true }), delph: () => { if (confirm('이 사진을 뺄까요?')) { cur.photos.splice(i, 1); re(); } },
-    pfview: () => { flush(); portfolio(pfPublic(cur), true); scrollTo(0, 0); },
+    pfmk: () => { const id = a.dataset.id, n = a.dataset.n, S = pfSrc(id, k, n), b = id && S[0]?.b, title = $('#f_title').value.trim() || b?.title; if (id && !b) return; if (!title) return toast('제목을 적어 주세요');
+      const names = S.map(x => x.b.title).join(' ').replace(/베란다/g, '발코니'), R = ROOMS.filter(x => names.includes(x)).map(x => newRoom(x)); // 공정 이름에 들어 있는 공간(거실·주방…)을 미리 만들어 둠
+      const p = { id: uid(), tpl: true, pf: true, title, intro: $('#f_intro').value.trim(), photos: [], rooms: R.length || !b ? R : [newRoom(b.title)], ...(b ? { src: b.id } : n ? { cust: n } : {}), createdAt: Date.now(), recips: [],
+        items: S.flatMap(x => x.b.items.filter(it => pickOf(it, x.r)).map(it => ({ id: uid(), name: it.name, opts: [{ ...pickOf(it, x.r), id: uid(), rank: 1 }] }))) };
+      if (b) { b.pfId = p.id; saveB(b); } MEM.unshift(p); saveB(p); $('#layer').innerHTML = ''; openBoard(p.id, 'prep'); toast('포트폴리오를 만들었어요 · 끝난 현장 사진을 서랍에 넣어 주세요', 3500); },
+    // 포트폴리오: 공간 칸 · 모양 골라서 보기
+    radd: () => { const L = roomsOf(cur); if (sel) return toRoom(sel, L.length); L.push(newRoom(a.dataset.n)); re(); goItem(L.length - 1, 'room'); },
+    rdel: () => { const L = roomsOf(cur), R = L[+k], Ph = [...R.photos, ...R.before]; if (Ph.length && !confirm(`'${rname(R, +k)}' 공간을 지울까요?\n넣은 사진 ${Ph.length}장은 서랍으로 돌아가요.`)) return; (cur.tray = cur.tray || []).push(...Ph); L.splice(+k, 1); re(); },
+    rup: () => { const L = roomsOf(cur), j = +k; if (j > 0) { [L[j - 1], L[j]] = [L[j], L[j - 1]]; re(); } }, rdn: () => { const L = roomsOf(cur), j = +k; if (j < L.length - 1) { [L[j + 1], L[j]] = [L[j], L[j + 1]]; re(); } },
+    rjump: () => sel ? toRoom(sel, +k) : goItem(+k, 'room'), rpick: () => sel ? toRoom(sel, +k, !!a.dataset.b) : pick(true, { room: [+k, !!a.dataset.b] }),
+    rback: () => { const o = findOpt(a.dataset.oid); take(cur, o); cur.tray.push(o); re(); }, // × = 서랍으로 (지우는 건 서랍에서)
+    rfirst: () => { const o = findOpt(a.dataset.oid), R = roomsOf(cur).find(x => x.photos.includes(o)); R.photos = [o, ...R.photos.filter(x => x !== o)]; re(); },
+    pfview: () => { const v = a.dataset.v || cur.look || 'a'; if (cur.look !== v) { cur.look = v; saveBoard(); } flush(); portfolio(pfPublic(cur), v, true).then(() => scrollTo(0, 0)); },
+    pfprint: () => { const t = document.title; if (cur) document.title = `${cur.title || '시공 사례'} · 최고집`; print(); document.title = t; }, // PDF 파일 이름이 제목으로
     pzoom: () => { $('#layer').innerHTML = `<div class="ov" data-a="unzoom"><img class="zoom" src="${esc(a.dataset.src)}"></div>`; }, unzoom: () => { $('#layer').innerHTML = ''; },
-    pfshare: async () => { const b = cur; flush(); await QQ;
-      try { await gas('pget', b.id); } catch (e) { return toast(/no such/.test(e.message) ? '공개 링크는 서버(Apps Script)를 새 버전으로 올린 뒤부터 열려요' : '아직 저장 중이에요 · 잠깐 뒤에 다시 눌러 주세요', 5000); }
-      linkDialog(esc(b.title), linkFor(b.id, 'p'), `최고집 시공 사례입니다.\n${b.title} 👇`, '공개 화면 열어보기', draw); },
+    pfshare: async () => { const b = cur, v = PV; saveBoard(true); await QQ; let got; // 예전 포트폴리오도 공간(rooms) 모양으로 한 번 저장한 뒤 보냄
+      try { got = await gas('pget', b.id); } catch (e) { return toast(/no such/.test(e.message) ? '공개 링크는 서버(Apps Script)를 새 버전으로 올린 뒤부터 열려요' : '아직 저장 중이에요 · 잠깐 뒤에 다시 눌러 주세요', 5000); }
+      linkDialog(`${esc(b.title)} · ${LOOKS[v]}`, linkFor(b.id, 'p') + '&v=' + v, `최고집 시공 사례입니다.\n${b.title} 👇`, '공개 화면 열어보기', () => portfolio(pfPublic(b), v, true));
+      if (!got.rooms) toast('서버(Apps Script)가 예전 버전이라 링크에는 사진만 나와요 · Code.gs 새 버전을 올리면 공간 이름·전후 비교까지 나와요', 7000); },
     newfor: () => newDialog(null, a.dataset.n), fin: () => openTalk(a.dataset.n, true),
     talkonly: () => { const n = $('#n_cust').value.trim(); if (!n) return toast('고객 이름을 적어주세요'); $('#layer').innerHTML = ''; openTalk(n); },
     edit: () => openBoard(a.dataset.id, 'prep'),
@@ -1029,7 +1207,7 @@ setInterval(() => { if (!CID && !PID && view === 'home' && !document.querySelect
 
 (async () => {
   if (PID) { $('#app').innerHTML = '<div class="card muted" style="text-align:center;margin-top:40px">불러오는 중…</div>';
-    try { portfolio(await gas('pget', PID)); } catch (e) { $('#app').innerHTML = `<div class="card" style="text-align:center;margin-top:40px">${/no such/.test(e.message) ? '아직 준비 중인 링크예요.' : esc(e.message)}<br>최고집에 다시 물어봐 주세요.</div>`; }
+    try { await portfolio(await gas('pget', PID), Q.get('v')); } catch (e) { $('#app').innerHTML = `<div class="card" style="text-align:center;margin-top:40px">${/no such/.test(e.message) ? '아직 준비 중인 링크예요.' : esc(e.message)}<br>최고집에 다시 물어봐 주세요.</div>`; }
     return; }
   if (CID) {
     if (!API_URL) return $('#app').innerHTML = '<div class="card" style="text-align:center;margin-top:40px">링크가 잘못됐어요.<br>대표님께 다시 받아주세요.</div>';
